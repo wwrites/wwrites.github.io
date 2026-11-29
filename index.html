@@ -1,571 +1,558 @@
 
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071b16">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08182e">
+<meta name="description" content="W.Writes — A World of Words, Knowledge & Ideas. Discover Urdu and English poetry, stories, Islamic words, education and knowledge.">
+<meta name="keywords" content="W.Writes, Urdu Poetry, Love Quotes, Sad Poetry, Islamic Words, Stories, Knowledge, Education">
+<meta name="author" content="W.Writes">
 
 <title>W.Writes | Words That Touch the World</title>
-<meta name="description" content="W.Writes — اردو اور انگریزی شاعری، اقوال، علم، تعلیم، صحت، اسلامی معلومات، کہانیاں اور زندگی سے متعلق مفید تحریریں۔">
-<meta name="keywords" content="W.Writes, World Writes, Urdu Poetry, Knowledge, Education, Medical Information, Urdu Stories, Islamic Words, English Quotes">
-<meta name="author" content="W.Writes">
-<meta property="og:title" content="W.Writes | Words That Touch the World">
-<meta property="og:description" content="A world of words, ideas, knowledge and stories. الفاظ، خیالات، علم اور کہانیاں۔">
-<meta property="og:type" content="website">
 
+<link rel="icon" href="wwrites-logo-master.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root{
-  --bg:#061812;
-  --bg2:#0a2119;
-  --panel:#102b21;
-  --panel2:#0d251c;
-  --gold:#d8b66a;
-  --gold-light:#f1dda5;
-  --white:#f8f5ed;
-  --muted:#b9c9bf;
-  --line:rgba(216,182,106,.22);
-  --shadow:0 16px 45px rgba(0,0,0,.25);
-  --radius:20px;
+  --navy:#08182e;
+  --navy2:#102746;
+  --navy3:#183656;
+  --gold:#d7b46a;
+  --goldlight:#f0dba8;
+  --white:#ffffff;
+  --muted:#b4c0cf;
+  --border:rgba(215,180,106,.25);
+  --success:#70c99b;
+  --danger:#ef8888;
 }
 
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:100px}
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
+}
 
 body{
-  margin:0;
-  background:
-    radial-gradient(ellipse at 50% -15%,#1c4935 0%,transparent 48%),
-    var(--bg);
-  color:var(--white);
-  font-family:Inter,"Noto Nastaliq Urdu",sans-serif;
-  line-height:1.8;
+  background:var(--navy);
+  color:#f5f5f5;
+  font-family:Inter,sans-serif;
+  line-height:1.7;
+  min-height:100vh;
 }
 
-a{color:inherit;text-decoration:none}
-button,input,select{font:inherit}
-.container{width:min(1160px,92%);margin:auto}
+body.urdu-mode{
+  direction:rtl;
+}
 
-/* HEADER */
+a{
+  text-decoration:none;
+  color:inherit;
+}
+
+button,input,select{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+.container{
+  width:min(1120px,92%);
+  margin:auto;
+}
 
 header{
   position:sticky;
   top:0;
-  z-index:100;
-  background:rgba(6,24,18,.96);
-  backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--line);
+  z-index:20;
+  background:rgba(8,24,46,.97);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(12px);
 }
 
 .nav{
   min-height:78px;
   display:flex;
-  justify-content:space-between;
   align-items:center;
-  gap:20px;
+  justify-content:space-between;
+  gap:15px;
 }
 
-.brand{
+.logo{
+  width:175px;
+  max-height:65px;
+  object-fit:contain;
+}
+
+.navlinks{
   display:flex;
   align-items:center;
-  gap:10px;
-  direction:ltr;
+  gap:22px;
+  font-size:12px;
+  color:#e2e7ef;
+}
+
+.navlinks a:hover{
+  color:var(--gold);
+}
+
+.langbtn{
+  border:1px solid var(--gold);
+  background:transparent;
+  color:var(--goldlight);
+  padding:8px 15px;
+  border-radius:25px;
   white-space:nowrap;
 }
 
-.brand-symbol{
-  width:43px;
-  height:43px;
-  display:grid;
-  place-items:center;
-  border:1px solid var(--gold);
-  border-radius:50%;
-  color:var(--gold-light);
-  font-size:26px;
-  font-weight:800;
-  line-height:1;
-}
-
-.brand-name{
-  font-size:25px;
-  font-weight:800;
-  letter-spacing:-1px;
-}
-
-.brand-name span{color:var(--gold)}
-
-nav{
-  display:flex;
-  align-items:center;
-  justify-content:flex-end;
-  gap:17px;
-  flex-wrap:wrap;
-}
-
-nav a{
-  color:var(--muted);
-  font-size:13px;
-  transition:.2s;
-}
-
-nav a:hover{color:var(--gold-light)}
-
-/* HERO */
-
 .hero{
-  position:relative;
-  overflow:hidden;
   text-align:center;
-  padding:90px 20px 75px;
-  margin-top:25px;
-  border:1px solid var(--line);
-  border-radius:30px;
+  padding:75px 15px 70px;
   background:
-    radial-gradient(circle at 50% 0%,rgba(216,182,106,.12),transparent 48%),
-    linear-gradient(145deg,#123728,#091d15 75%);
-  box-shadow:var(--shadow);
+    radial-gradient(ellipse at top,rgba(215,180,106,.16),transparent 65%),
+    linear-gradient(180deg,#102746,#08182e);
 }
 
-.hero::before{
-  content:"W";
-  position:absolute;
-  left:50%;
-  top:5px;
-  transform:translateX(-50%);
-  font-family:Inter,sans-serif;
-  font-size:250px;
-  font-weight:800;
-  line-height:1;
-  color:rgba(216,182,106,.035);
-  pointer-events:none;
+.hero img{
+  width:210px;
+  max-width:75%;
+  max-height:150px;
+  object-fit:contain;
+  margin-bottom:22px;
 }
-
-.hero-content{position:relative;z-index:1}
 
 .eyebrow{
-  direction:ltr;
   color:var(--gold);
-  letter-spacing:3px;
-  font-size:12px;
-  font-weight:800;
+  letter-spacing:4px;
+  font-size:11px;
 }
 
 .hero h1{
-  margin:18px 0 8px;
-  color:var(--gold-light);
-  font-family:"Noto Nastaliq Urdu",serif;
-  font-size:clamp(35px,6vw,58px);
-  line-height:1.8;
+  font-size:clamp(30px,6vw,55px);
+  line-height:1.3;
+  margin:12px 0;
 }
 
-.hero-tagline{
-  direction:ltr;
-  color:var(--white);
-  font-size:clamp(19px,3vw,27px);
-  font-weight:700;
-  letter-spacing:.2px;
-  margin:8px 0;
+.hero h1 span{
+  color:var(--gold);
 }
 
-.hero-urdu-tagline{
-  color:var(--gold-light);
-  font-family:"Noto Nastaliq Urdu",serif;
-  font-size:19px;
-  margin:5px 0 18px;
+.urdu{
+  font-family:'Noto Nastaliq Urdu',serif;
+  direction:rtl;
+  line-height:2.3;
 }
 
-.hero-description{
-  max-width:760px;
-  margin:0 auto;
+.hero .urdu{
+  font-size:21px;
+  color:var(--goldlight);
+  margin:12px 0;
+}
+
+.hero p{
+  max-width:650px;
+  margin:18px auto;
   color:var(--muted);
-  font-size:15px;
-}
-
-.hero-actions{
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-top:28px;
-}
-
-.btn{
-  display:inline-flex;
-  justify-content:center;
-  align-items:center;
-  padding:11px 22px;
-  border:1px solid var(--gold);
-  border-radius:999px;
-  background:var(--gold);
-  color:#15251b;
   font-size:14px;
+}
+
+.goldline{
+  width:65px;
+  height:2px;
+  background:var(--gold);
+  margin:25px auto;
+}
+
+.primary{
+  display:inline-block;
+  background:var(--gold);
+  color:var(--navy);
+  padding:12px 25px;
+  border-radius:4px;
   font-weight:800;
-  cursor:pointer;
+  font-size:12px;
   transition:.2s;
 }
 
-.btn:hover{transform:translateY(-2px);background:var(--gold-light)}
-
-.btn.secondary{
-  background:transparent;
-  color:var(--gold-light);
+.primary:hover{
+  background:var(--goldlight);
+  transform:translateY(-2px);
 }
 
-.btn.secondary:hover{background:rgba(216,182,106,.12)}
+.section{
+  padding:55px 0;
+}
 
-/* SECTIONS */
-
-.section{padding:62px 0 12px}
-
-.section-head{
+.heading{
   text-align:center;
   margin-bottom:28px;
 }
 
-.section-head h2{
-  color:var(--gold-light);
-  font-family:"Noto Nastaliq Urdu",serif;
-  font-size:29px;
-  margin:0 0 5px;
+.heading h2{
+  color:var(--goldlight);
+  font-size:26px;
 }
 
-.section-head p{
+.heading p{
   color:var(--muted);
-  font-size:14px;
-  margin:0;
+  font-size:12px;
+  margin-top:5px;
 }
-
-/* DAILY THOUGHT */
 
 .daily{
-  max-width:880px;
+  max-width:850px;
   margin:auto;
-  padding:32px 25px;
   text-align:center;
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  background:linear-gradient(135deg,rgba(216,182,106,.13),var(--panel));
-  box-shadow:var(--shadow);
+  padding:32px 22px;
+  background:linear-gradient(135deg,#132e4d,#0b1d34);
+  border:1px solid var(--border);
+  border-radius:10px;
 }
 
-.daily-label{
+.daily small{
   color:var(--gold);
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:2px;
-  direction:ltr;
+  letter-spacing:3px;
 }
 
-.daily blockquote{
-  font-family:"Noto Nastaliq Urdu",serif;
-  color:var(--white);
-  font-size:clamp(20px,3vw,28px);
-  line-height:2.1;
-  margin:18px 0;
+.daily .quote{
+  font-size:21px;
+  line-height:2.3;
+  margin:15px 0;
 }
 
-.daily-actions{
-  display:flex;
-  justify-content:center;
-  gap:10px;
-  flex-wrap:wrap;
-}
-
-/* CATEGORY INTRO */
-
-.category-intro{
-  text-align:center;
+.daily .translation{
+  font-size:13px;
   color:var(--muted);
-  font-size:14px;
-  max-width:760px;
-  margin:0 auto 25px;
 }
-
-/* SEARCH */
-
-.tools{
-  display:flex;
-  justify-content:center;
-  gap:12px;
-  flex-wrap:wrap;
-  margin:25px auto;
-}
-
-input,select{
-  background:var(--panel);
-  color:var(--white);
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:12px 15px;
-  outline:none;
-}
-
-input{width:min(440px,100%)}
-select{min-width:155px}
-input::placeholder{color:#91a69a}
-input:focus,select:focus{border-color:var(--gold)}
-
-/* CATEGORY CHIPS */
 
 .categories{
   display:flex;
+  flex-wrap:wrap;
   justify-content:center;
   gap:9px;
-  flex-wrap:wrap;
-  margin:25px 0 30px;
+  margin:25px 0;
 }
 
-.chip{
-  background:transparent;
-  color:var(--muted);
-  border:1px solid var(--line);
-  border-radius:999px;
-  padding:8px 15px;
-  font-size:13px;
-  cursor:pointer;
+.cat{
+  background:#102746;
+  border:1px solid var(--border);
+  color:#e4e9f0;
+  padding:9px 15px;
+  border-radius:25px;
+  font-size:12px;
   transition:.2s;
 }
 
-.chip:hover,.chip.active{
+.cat.active,.cat:hover{
   background:var(--gold);
-  color:#15251b;
+  color:var(--navy);
   border-color:var(--gold);
 }
 
-/* CONTENT CARDS */
+.filters{
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-bottom:25px;
+}
+
+.filters input,.filters select{
+  background:#102746;
+  border:1px solid var(--border);
+  color:white;
+  border-radius:5px;
+  padding:12px 14px;
+  min-width:210px;
+  outline:none;
+}
+
+.filters option{
+  background:var(--navy2);
+  color:white;
+}
+
+.filters input::placeholder{
+  color:#aab7c8;
+}
 
 .grid{
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-columns:repeat(3,1fr);
   gap:18px;
 }
 
-.quote-card{
-  min-width:0;
-  min-height:225px;
+.card{
+  background:linear-gradient(145deg,#122b49,#0c1e35);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:21px;
   display:flex;
   flex-direction:column;
-  padding:22px;
-  border:1px solid var(--line);
-  border-radius:18px;
-  background:linear-gradient(145deg,#123326,#0b2119);
-  box-shadow:var(--shadow);
-  transition:transform .2s,border-color .2s;
+  min-height:230px;
+  transition:.2s;
+  overflow-wrap:anywhere;
 }
 
-.quote-card:hover{
-  transform:translateY(-3px);
-  border-color:rgba(216,182,106,.55);
+.card:hover{
+  transform:translateY(-4px);
+  border-color:var(--gold);
 }
 
-.meta{
-  display:flex;
-  justify-content:space-between;
-  gap:8px;
+.card .category{
+  font-size:10px;
+  letter-spacing:1.5px;
   color:var(--gold);
-  font-size:11px;
+  margin-bottom:10px;
+  text-transform:uppercase;
+}
+
+.card h3{
+  font-size:16px;
+  color:white;
   margin-bottom:12px;
 }
 
-.quote-card h3{
-  color:var(--gold-light);
-  font-family:"Noto Nastaliq Urdu",serif;
-  font-size:17px;
-  margin:0 0 10px;
-}
-
-.quote-card p{
-  color:var(--white);
-  font-family:"Noto Nastaliq Urdu",serif;
-  font-size:17px;
-  line-height:2.05;
+.card .body{
+  font-size:13px;
+  color:#c8d1dc;
   white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  margin:0 0 20px;
+  line-height:2;
+  flex:1;
 }
 
-.quote-card p.latin{
-  font-family:Inter,sans-serif;
-  font-size:14px;
-  line-height:1.9;
+.card .body.urdu,.card h3.urdu{
+  font-size:16px;
+  line-height:2.5;
 }
 
-.card-actions{
+.actions{
   display:flex;
   gap:8px;
-  flex-wrap:wrap;
-  margin-top:auto;
+  margin-top:17px;
+  padding-top:13px;
+  border-top:1px solid rgba(255,255,255,.08);
 }
 
-.small-btn{
+.actions button{
+  flex:1;
+  padding:8px;
   background:transparent;
-  border:1px solid var(--line);
-  border-radius:9px;
-  color:var(--gold-light);
-  padding:7px 13px;
-  font-size:12px;
-  cursor:pointer;
+  color:var(--goldlight);
+  border:1px solid var(--border);
+  border-radius:4px;
+  font-size:11px;
 }
 
-.small-btn:hover{background:rgba(216,182,106,.12)}
+.actions button:hover{
+  background:var(--gold);
+  color:var(--navy);
+}
 
 .empty{
   grid-column:1/-1;
   text-align:center;
-  padding:35px 20px;
-  border:1px dashed var(--line);
-  border-radius:16px;
   color:var(--muted);
+  padding:35px 15px;
+  border:1px dashed var(--border);
+  border-radius:8px;
 }
 
-.status{
-  min-height:25px;
+.about{
+  background:#0c2039;
+  border-block:1px solid var(--border);
+}
+
+.aboutbox{
   text-align:center;
-  color:var(--muted);
-  font-size:12px;
-  margin:12px 0;
-}
-
-/* BRAND AREAS */
-
-.brand-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:16px;
-}
-
-.brand-card{
-  text-align:center;
-  padding:23px 17px;
-  background:var(--panel2);
-  border:1px solid var(--line);
-  border-radius:17px;
-}
-
-.brand-card .symbol{
-  color:var(--gold);
-  font-size:25px;
-}
-
-.brand-card h3{
-  color:var(--gold-light);
-  font-family:"Noto Nastaliq Urdu",serif;
-  font-size:19px;
-  margin:5px 0;
-}
-
-.brand-card p{
-  color:var(--muted);
-  font-size:13px;
-  margin:0;
-}
-
-/* ABOUT & CONTACT */
-
-.about-box,.contact-box{
-  max-width:880px;
+  max-width:760px;
   margin:auto;
-  padding:30px;
-  text-align:center;
-  color:var(--muted);
-  background:var(--panel2);
-  border:1px solid var(--line);
-  border-radius:var(--radius);
 }
 
-.about-box h2,.contact-box h2{
-  color:var(--gold-light);
-  font-family:"Noto Nastaliq Urdu",serif;
-  margin:0 0 15px;
-}
-
-.about-box p,.contact-box p{
+.aboutbox p{
+  color:#c2ccd9;
   font-size:14px;
-  line-height:2.1;
+  margin-top:15px;
 }
 
-.about-english{
-  direction:ltr;
-  font-family:Inter,sans-serif;
-  line-height:1.9!important;
+.aboutbox .urdu{
+  color:var(--goldlight);
+  font-size:17px;
 }
 
-.contact-email{
-  display:inline-block;
-  direction:ltr;
-  color:var(--gold-light);
-  font-size:18px;
-  font-weight:700;
-  margin:10px 0 18px;
+.values{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:10px;
+  margin-top:28px;
 }
 
-/* FOOTER */
-
-footer{
-  margin-top:65px;
-  padding:28px 0;
-  text-align:center;
-  border-top:1px solid var(--line);
-  color:var(--muted);
-  font-size:12px;
+.value{
+  padding:14px 5px;
+  border:1px solid var(--border);
+  border-radius:5px;
+  color:var(--goldlight);
+  font-size:11px;
 }
 
-.footer-links{
+.social-links{
   display:flex;
   justify-content:center;
   flex-wrap:wrap;
-  gap:18px;
-  margin-bottom:15px;
+  gap:12px;
+  margin-top:22px;
 }
 
-.footer-links a{color:var(--gold-light)}
-.footer-links a:hover{color:white}
-
-.footer-brand{
-  color:var(--gold-light);
-  direction:ltr;
-  display:inline-block;
-  font-weight:800;
+.social-links a{
+  color:var(--goldlight);
+  border:1px solid var(--border);
+  padding:9px 16px;
+  border-radius:5px;
+  font-size:12px;
 }
 
-.footer-tagline{
-  color:var(--gold-light);
-  font-family:"Noto Nastaliq Urdu",serif;
-  margin-top:8px;
+.social-links a:hover{
+  background:var(--gold);
+  color:var(--navy);
 }
 
-/* RESPONSIVE */
+footer{
+  background:#051121;
+  text-align:center;
+  padding:32px 0;
+}
 
-@media(max-width:900px){
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .brand-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .nav{padding:12px 0;align-items:flex-start;flex-direction:column}
-  nav{justify-content:flex-start}
+footer img{
+  width:170px;
+  max-height:75px;
+  object-fit:contain;
+  margin-bottom:10px;
+}
+
+.tagline{
+  color:var(--gold);
+  font-size:13px;
+}
+
+.footerlinks{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+  margin:18px;
+  font-size:11px;
+  color:#b9c4d2;
+}
+
+.footerlinks a:hover{
+  color:var(--gold);
+}
+
+.copy{
+  font-size:10px;
+  color:#8391a4;
+}
+
+#notice{
+  display:none;
+  position:fixed;
+  bottom:18px;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--gold);
+  color:var(--navy);
+  padding:10px 18px;
+  border-radius:5px;
+  font-size:12px;
+  z-index:99;
+  width:max-content;
+  max-width:90%;
+  text-align:center;
+}
+
+#notice.error{
+  background:var(--danger);
+}
+
+.loading{
+  color:var(--goldlight);
+}
+
+@media(max-width:800px){
+  .grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .navlinks{
+    gap:12px;
+  }
+
+  .values{
+    grid-template-columns:repeat(3,1fr);
+  }
 }
 
 @media(max-width:560px){
-  .container{width:92%}
-  .hero{padding:55px 16px 45px;margin-top:15px;border-radius:22px}
-  .hero h1{font-size:35px}
-  .hero-description{font-size:13px}
-  .section{padding-top:43px}
-  .section-head h2{font-size:25px}
-  .grid,.brand-grid{grid-template-columns:1fr}
-  .daily{padding:23px 15px}
-  .quote-card{min-height:unset}
-  .nav{gap:9px}
-  nav{gap:10px 14px}
-  nav a{font-size:12px}
-  .brand-name{font-size:23px}
-  .brand-symbol{width:39px;height:39px}
-  .about-box,.contact-box{padding:22px 16px}
-  .contact-email{font-size:16px}
+  .nav{
+    min-height:68px;
+    gap:8px;
+  }
+
+  .logo{
+    width:105px;
+  }
+
+  .navlinks{
+    gap:9px;
+    font-size:10px;
+  }
+
+  .langbtn{
+    padding:7px 10px;
+    font-size:11px;
+  }
+
+  .hero{
+    padding:55px 12px;
+  }
+
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  .values{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .filters{
+    flex-direction:column;
+  }
+
+  .filters input,.filters select{
+    width:100%;
+  }
+
+  .section{
+    padding:42px 0;
+  }
+
+  .heading h2{
+    font-size:22px;
+  }
+
+  .daily .quote{
+    font-size:18px;
+  }
 }
 </style>
 </head>
@@ -575,252 +562,245 @@ footer{
 <header>
   <div class="container nav">
 
-    <a class="brand" href="#home" aria-label="W.Writes Home">
-      <span class="brand-symbol">W</span>
-      <span class="brand-name">W<span>.</span>Writes</span>
+    <a href="#home" aria-label="W.Writes Home">
+      <img class="logo" src="wwrites-logo-master.png" alt="W.Writes Official Logo">
     </a>
 
-    <nav aria-label="Main navigation">
-      <a href="#home">ہوم</a>
-      <a href="#daily">آج کا خیال</a>
-      <a href="#content">مواد</a>
-      <a href="#about">ہمارے بارے میں</a>
-      <a href="#contact">رابطہ</a>
+    <nav class="navlinks">
+      <a href="#home" data-en="Home" data-ur="صفحہ اول">Home</a>
+      <a href="#explore" data-en="Explore" data-ur="دریافت کریں">Explore</a>
+      <a href="#about" data-en="About" data-ur="تعارف">About</a>
+      <a href="#contact" data-en="Contact" data-ur="رابطہ">Contact</a>
     </nav>
+
+    <button class="langbtn" id="langToggle" type="button">اردو</button>
 
   </div>
 </header>
 
 <main>
 
-<!-- HERO -->
+<section class="hero" id="home">
 
-<section class="hero container" id="home">
-  <div class="hero-content">
+  <div class="container">
 
-    <div class="eyebrow">A WORLD OF WORDS & IDEAS</div>
+    <img src="wwrites-logo-master.png" alt="W.Writes Official Logo">
 
-    <h1>دنیا کے الفاظ، دنیا کے لیے</h1>
+    <div class="eyebrow">A WORLD OF WORDS</div>
 
-    <div class="hero-tagline">
-      Words That Touch the World.
+    <h1>
+      A World of <span>Words</span>
+    </h1>
+
+    <div class="urdu">
+      الفاظ، علم اور خیالات کی ایک دنیا۔
     </div>
 
-    <div class="hero-urdu-tagline">
-      الفاظ جو دل میں اتر جائیں۔
-    </div>
-
-    <p class="hero-description">
-      W.Writes ایک ایسا پلیٹ فارم ہے جہاں شاعری، خیالات، علم،
-      تعلیم، صحت، اسلامی معلومات اور کہانیاں اردو اور انگریزی
-      میں آپ تک پہنچائی جاتی ہیں۔
+    <p data-en="Discover meaningful words, inspiring poetry, knowledge, stories and ideas from a world built around expression and understanding."
+       data-ur="معنی خیز الفاظ، متاثر کن شاعری، علم، کہانیاں اور خیالات کی ایک ایسی دنیا دریافت کریں جو اظہار اور شعور کے گرد قائم ہے۔">
+      Discover meaningful words, inspiring poetry, knowledge, stories and ideas from a world built around expression and understanding.
     </p>
 
-    <div class="hero-actions">
-      <a class="btn" href="#content">Explore Content</a>
-      <a class="btn secondary" href="#about">Discover W.Writes</a>
-    </div>
+    <div class="goldline"></div>
 
-  </div>
-</section>
-
-<!-- DAILY THOUGHT -->
-
-<section class="section container" id="daily">
-
-  <div class="section-head">
-    <h2>آج کا خوبصورت خیال</h2>
-    <p>ہر دن ایک نیا لفظ، ایک نیا خیال</p>
-  </div>
-
-  <div class="daily">
-    <div class="daily-label">THOUGHT OF THE DAY</div>
-
-    <blockquote id="dailyText">
-      زندگی خوبصورت تب بنتی ہے جب ہم دوسروں کے لیے آسانیاں پیدا کرتے ہیں۔
-    </blockquote>
-
-    <div class="daily-actions">
-      <button class="btn" id="dailyCopy" type="button">کاپی کریں</button>
-      <button class="btn secondary" id="dailyShare" type="button">شیئر کریں</button>
-    </div>
-  </div>
-
-</section>
-
-<!-- BRAND CATEGORIES -->
-
-<section class="section container" id="areas">
-
-  <div class="section-head">
-    <h2>Explore W.Writes</h2>
-    <p>ایک پلیٹ فارم، علم اور اظہار کے کئی موضوعات</p>
-  </div>
-
-  <div class="brand-grid">
-
-    <article class="brand-card">
-      <div class="symbol">✦</div>
-      <h3>شاعری اور اقوال</h3>
-      <p>Poetry, Quotes & Emotions</p>
-    </article>
-
-    <article class="brand-card">
-      <div class="symbol">◈</div>
-      <h3>علم اور معلومات</h3>
-      <p>Knowledge & General Information</p>
-    </article>
-
-    <article class="brand-card">
-      <div class="symbol">✧</div>
-      <h3>تعلیم</h3>
-      <p>Education & Learning</p>
-    </article>
-
-    <article class="brand-card">
-      <div class="symbol">+</div>
-      <h3>صحت اور میڈیکل</h3>
-      <p>Health & Medical Information</p>
-    </article>
-
-    <article class="brand-card">
-      <div class="symbol">❖</div>
-      <h3>اسلامی باتیں</h3>
-      <p>Islamic Knowledge & Values</p>
-    </article>
-
-    <article class="brand-card">
-      <div class="symbol">◎</div>
-      <h3>کہانیاں اور زندگی</h3>
-      <p>Stories, Life & Society</p>
-    </article>
-
-  </div>
-</section>
-
-<!-- CONTENT -->
-
-<section class="section container" id="content">
-
-  <div class="section-head">
-    <h2>الفاظ، علم اور خیالات</h2>
-    <p>اپنی پسند کا موضوع تلاش کریں</p>
-  </div>
-
-  <p class="category-intro">
-    اردو اور انگریزی میں مختلف موضوعات پر تحریریں، معلومات اور خیالات پڑھیں۔
-  </p>
-
-  <div class="tools">
-
-    <input
-      id="searchInput"
-      type="search"
-      placeholder="تحریر یا موضوع تلاش کریں..."
-      aria-label="Search content"
-    >
-
-    <select id="languageFilter" aria-label="Language filter">
-      <option value="all">تمام زبانیں</option>
-      <option value="ur">اردو</option>
-      <option value="en">English</option>
-    </select>
-
-  </div>
-
-  <div class="categories" id="categoryButtons">
-
-    <button class="chip active" data-category="All">تمام</button>
-    <button class="chip" data-category="Love">محبت</button>
-    <button class="chip" data-category="Sad">اداس شاعری</button>
-    <button class="chip" data-category="Life">زندگی</button>
-    <button class="chip" data-category="Motivation">حوصلہ افزائی</button>
-    <button class="chip" data-category="Poetry">اردو شاعری</button>
-    <button class="chip" data-category="Islamic">اسلامی باتیں</button>
-    <button class="chip" data-category="Stories">کہانیاں</button>
-    <button class="chip" data-category="Knowledge">علم و معلومات</button>
-    <button class="chip" data-category="Education">تعلیم</button>
-    <button class="chip" data-category="Medical">صحت و میڈیکل</button>
-
-  </div>
-
-  <div class="status" id="loadStatus" aria-live="polite">
-    مواد لوڈ ہو رہا ہے...
-  </div>
-
-  <div class="grid" id="contentGrid"></div>
-
-</section>
-
-<!-- ABOUT -->
-
-<section class="section container" id="about">
-
-  <div class="about-box">
-
-    <h2>W.Writes — ہمارے بارے میں</h2>
-
-    <p>
-      W.Writes ایک وسیع ڈیجیٹل پلیٹ فارم ہے جس کا مقصد دنیا بھر کے
-      لوگوں تک الفاظ، خیالات، علم، معلومات اور کہانیاں پہنچانا ہے۔
-    </p>
-
-    <p>
-      ہمارے نام میں W کا مطلب World ہے، جبکہ Writes اس بات کی نمائندگی
-      کرتا ہے کہ دنیا کیا لکھتی، سوچتی، محسوس کرتی اور دوسروں کے ساتھ
-      شیئر کرتی ہے۔
-    </p>
-
-    <p>
-      ہمارا مقصد صرف شاعری یا اقوال تک محدود نہیں۔ ہم تعلیم،
-      عمومی معلومات، صحت، اسلامی موضوعات، مثبت سوچ اور کہانیوں
-      سمیت مختلف موضوعات پر معیاری مواد فراہم کرنا چاہتے ہیں۔
-    </p>
-
-    <p class="about-english">
-      W.Writes is a platform for words, ideas, knowledge, education,
-      stories and meaningful information — connecting people through
-      what the world writes and shares.
-    </p>
-
-    <p style="color:var(--gold-light);font-family:'Noto Nastaliq Urdu',serif">
-      الفاظ جو دل میں اتر جائیں۔
-    </p>
-
-    <p style="color:var(--gold-light);direction:ltr;font-weight:700">
-      Words That Touch the World.
-    </p>
-
-  </div>
-
-</section>
-
-<!-- CONTACT -->
-
-<section class="section container" id="contact">
-
-  <div class="section-head">
-    <h2>ہم سے رابطہ کریں</h2>
-    <p>آپ کی رائے، تجاویز اور تعاون ہمارے لیے اہم ہیں</p>
-  </div>
-
-  <div class="contact-box">
-
-    <h2>Contact W.Writes</h2>
-
-    <p>
-      کسی سوال، تجویز، اصلاح یا تعاون کے لیے ہم سے رابطہ کریں۔
-    </p>
-
-    <a class="contact-email" href="mailto:wwrts57@gmail.com">
-      wwrts57@gmail.com
+    <a class="primary" href="#explore"
+       data-en="EXPLORE W.WRITES"
+       data-ur="W.WRITES دریافت کریں">
+      EXPLORE W.WRITES
     </a>
 
-    <br>
+  </div>
 
-    <a class="btn" href="mailto:wwrts57@gmail.com?subject=W.Writes%20Contact">
-      Send Email
-    </a>
+</section>
+
+
+<section class="section">
+
+  <div class="container">
+
+    <div class="heading">
+      <h2 data-en="Thought of the Day" data-ur="آج کی خوبصورت سوچ">
+        Thought of the Day
+      </h2>
+
+      <p data-en="A meaningful thought for every day"
+         data-ur="ہر دن کے لیے ایک بامعنی خیال">
+        A meaningful thought for every day
+      </p>
+    </div>
+
+    <div class="daily">
+
+      <small>DAILY THOUGHT</small>
+
+      <div class="quote urdu">
+        زندگی خوبصورت تب بنتی ہے جب ہم دوسروں کے لیے آسانیاں پیدا کرتے ہیں۔
+      </div>
+
+      <div class="translation">
+        Life becomes beautiful when we make things easier for others.
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<section class="section" id="explore">
+
+  <div class="container">
+
+    <div class="heading">
+
+      <h2 data-en="Explore Our World" data-ur="ہماری دنیا دریافت کریں">
+        Explore Our World
+      </h2>
+
+      <p data-en="Words • Knowledge • Stories • Ideas"
+         data-ur="الفاظ • علم • کہانیاں • خیالات">
+        Words • Knowledge • Stories • Ideas
+      </p>
+
+    </div>
+
+
+    <div class="categories" id="categories">
+
+      <button class="cat active" data-cat="All" data-en="All" data-ur="تمام">All</button>
+
+      <button class="cat" data-cat="Love" data-en="Love" data-ur="محبت">Love</button>
+
+      <button class="cat" data-cat="Sad" data-en="Sad Poetry" data-ur="اداس شاعری">Sad Poetry</button>
+
+      <button class="cat" data-cat="Life" data-en="Life Reality" data-ur="زندگی کی حقیقت">Life Reality</button>
+
+      <button class="cat" data-cat="Motivation" data-en="Motivation" data-ur="حوصلہ افزائی">Motivation</button>
+
+      <button class="cat" data-cat="Poetry" data-en="Urdu Poetry" data-ur="اردو شاعری">Urdu Poetry</button>
+
+      <button class="cat" data-cat="Islamic" data-en="Islamic Words" data-ur="اسلامی باتیں">Islamic Words</button>
+
+      <button class="cat" data-cat="Stories" data-en="Stories" data-ur="کہانیاں">Stories</button>
+
+      <button class="cat" data-cat="Knowledge" data-en="Knowledge" data-ur="علم">Knowledge</button>
+
+      <button class="cat" data-cat="Education" data-en="Education" data-ur="تعلیم">Education</button>
+
+      <button class="cat" data-cat="Medical" data-en="Medical" data-ur="طبی معلومات">Medical</button>
+
+    </div>
+
+
+    <div class="filters">
+
+      <input
+        type="search"
+        id="search"
+        data-en-placeholder="Search content..."
+        data-ur-placeholder="مواد تلاش کریں..."
+        placeholder="Search content..."
+        aria-label="Search content">
+
+      <select id="language" aria-label="Select content language">
+
+        <option value="All" data-en="All Languages" data-ur="تمام زبانیں">All Languages</option>
+
+        <option value="ur" data-en="Urdu" data-ur="اردو">Urdu</option>
+
+        <option value="en" data-en="English" data-ur="انگریزی">English</option>
+
+      </select>
+
+    </div>
+
+
+    <div class="grid" id="contentGrid">
+
+      <div class="empty loading" data-en="Loading content..." data-ur="مواد لوڈ ہو رہا ہے...">
+        Loading content...
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<section class="section about" id="about">
+
+  <div class="container">
+
+    <div class="heading">
+
+      <h2 data-en="About W.Writes" data-ur="W.Writes کے بارے میں">
+        About W.Writes
+      </h2>
+
+      <p>A World of Words, Knowledge & Ideas</p>
+
+    </div>
+
+
+    <div class="aboutbox">
+
+      <img
+        src="wwrites-logo-master.png"
+        alt="W.Writes Logo"
+        style="width:190px;max-width:75%;max-height:100px;object-fit:contain">
+
+      <p data-en="W.Writes is a world of words, knowledge and ideas. Our purpose is to share meaningful content that inspires hearts, expands understanding and brings positive thoughts into everyday life."
+         data-ur="W.Writes الفاظ، علم اور خیالات کی ایک دنیا ہے۔ ہمارا مقصد ایسا بامعنی مواد پیش کرنا ہے جو دلوں کو متاثر کرے، شعور کو وسعت دے اور روزمرہ زندگی میں مثبت سوچ پیدا کرے۔">
+        W.Writes is a world of words, knowledge and ideas. Our purpose is to share meaningful content that inspires hearts, expands understanding and brings positive thoughts into everyday life.
+      </p>
+
+      <p class="urdu">
+        W.Writes کا مقصد خوبصورت الفاظ کے ساتھ علم، شعور، مثبت خیالات اور بامقصد معلومات کو دنیا تک پہنچانا ہے۔
+      </p>
+
+
+      <div class="values">
+
+        <div class="value">Global</div>
+        <div class="value">Premium</div>
+        <div class="value">Intellectual</div>
+        <div class="value">Emotional</div>
+        <div class="value">Trustworthy</div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<section class="section" id="contact">
+
+  <div class="container">
+
+    <div class="heading">
+
+      <h2 data-en="Stay Connected" data-ur="ہمارے ساتھ جڑے رہیں">
+        Stay Connected
+      </h2>
+
+      <p>Words That Touch the World.</p>
+
+      <a class="primary" href="https://wwrites.github.io/">
+        VISIT W.WRITES
+      </a>
+
+      <div class="social-links">
+
+        <!-- Add official social media links here when ready -->
+
+      </div>
+
+    </div>
 
   </div>
 
@@ -828,578 +808,595 @@ footer{
 
 </main>
 
-<!-- FOOTER -->
 
 <footer>
 
-  <div class="container">
+  <img src="wwrites-logo-master.png" alt="W.Writes Official Logo">
 
-    <div class="footer-links">
-      <a href="#home">Home</a>
-      <a href="#areas">Explore</a>
-      <a href="#content">Content</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-      <a href="mailto:wwrts57@gmail.com">Email Us</a>
-    </div>
+  <div class="tagline">
+    Words That Touch the World.
+  </div>
 
-    <div>
-      © <span id="year"></span>
-      <span class="footer-brand">W.Writes</span>
-      — All Rights Reserved
-    </div>
+  <div class="footerlinks">
 
-    <div class="footer-tagline">
-      الفاظ جو دل میں اتر جائیں۔
-    </div>
+    <a href="#home" data-en="Home" data-ur="صفحہ اول">Home</a>
 
-    <div style="direction:ltr;margin-top:5px">
-      Words That Touch the World.
-    </div>
+    <a href="#explore" data-en="Explore" data-ur="دریافت کریں">Explore</a>
 
+    <a href="#about" data-en="About" data-ur="تعارف">About</a>
+
+    <a href="#contact" data-en="Contact" data-ur="رابطہ">Contact</a>
+
+  </div>
+
+  <div class="copy">
+    © <span id="year"></span> W.Writes. All rights reserved.
   </div>
 
 </footer>
 
-<script>
-"use strict";
 
-/* =========================================
-   SUPABASE PUBLIC CONFIGURATION
-   Publishable key only.
-   Never use a secret/service_role key here.
-========================================= */
+<div id="notice" role="status" aria-live="polite"></div>
+
+
+<script type="module">
+
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+
+/* =====================================
+   SUPABASE CONFIGURATION
+===================================== */
 
 const SUPABASE_URL =
-  "https://szfzkihvlshkqhbugwpk.supabase.co";
+'https://szfzkihvlshqbugwpk.supabase.co';
 
 const SUPABASE_KEY =
-  "sb_publishable_LFVdebe2bhscimYCwkIv8Q_FfOU2vFH";
+'sb_publishable_LFVdebe2bhscimYCwkIv8Q_FfOU2vFH';
+
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
 
-/* =========================================
-   CATEGORY LABELS
-========================================= */
+/* =====================================
+   CATEGORY CONFIGURATION
+===================================== */
 
-const categories = {
-  Love:"محبت",
-  Sad:"اداس شاعری",
-  Life:"زندگی کی حقیقت",
-  Motivation:"حوصلہ افزائی",
-  Poetry:"اردو شاعری",
-  Islamic:"اسلامی باتیں",
-  Stories:"کہانیاں",
-  Knowledge:"علم و معلومات",
-  Education:"تعلیم",
-  Medical:"صحت و میڈیکل"
+const categoryLabels = {
+
+  Love: {en:'Love',ur:'محبت'},
+  Sad: {en:'Sad Poetry',ur:'اداس شاعری'},
+  Life: {en:'Life Reality',ur:'زندگی کی حقیقت'},
+  Motivation: {en:'Motivation',ur:'حوصلہ افزائی'},
+  Poetry: {en:'Urdu Poetry',ur:'اردو شاعری'},
+  Islamic: {en:'Islamic Words',ur:'اسلامی باتیں'},
+  Stories: {en:'Stories',ur:'کہانیاں'},
+  Knowledge: {en:'Knowledge',ur:'علم'},
+  Education: {en:'Education',ur:'تعلیم'},
+  Medical: {en:'Medical',ur:'طبی معلومات'}
 };
 
 
-/* =========================================
-   CATEGORY NORMALIZATION
-   Supports old and new category names.
-========================================= */
+function normalizeCategory(value){
 
-function normalizeCategory(value) {
-
-  const v = String(value || "").trim().toLowerCase();
+  const key = String(value || '')
+    .toLowerCase()
+    .trim();
 
   const map = {
 
-    "love":"Love",
-    "محبت":"Love",
+    love:'Love',
 
-    "sad":"Sad",
-    "sad poetry":"Sad",
-    "اداس":"Sad",
-    "اداس شاعری":"Sad",
+    sad:'Sad',
+    'sad poetry':'Sad',
 
-    "life":"Life",
-    "life reality":"Life",
-    "زندگی":"Life",
-    "زندگی کی حقیقت":"Life",
+    life:'Life',
+    'life reality':'Life',
 
-    "motivation":"Motivation",
-    "حوصلہ افزائی":"Motivation",
+    motivation:'Motivation',
 
-    "poetry":"Poetry",
-    "urdu poetry":"Poetry",
-    "شاعری":"Poetry",
-    "اردو شاعری":"Poetry",
+    poetry:'Poetry',
+    'urdu poetry':'Poetry',
 
-    "islamic":"Islamic",
-    "islamic words":"Islamic",
-    "islamic information":"Islamic",
-    "اسلامی":"Islamic",
-    "اسلامی باتیں":"Islamic",
+    islamic:'Islamic',
+    'islamic words':'Islamic',
 
-    "stories":"Stories",
-    "story":"Stories",
-    "کہانیاں":"Stories",
-    "کہانی":"Stories",
+    story:'Stories',
+    stories:'Stories',
 
-    "knowledge":"Knowledge",
-    "general knowledge":"Knowledge",
-    "information":"Knowledge",
-    "علم":"Knowledge",
-    "معلومات":"Knowledge",
-    "علم و معلومات":"Knowledge",
+    knowledge:'Knowledge',
+    education:'Education',
+    medical:'Medical'
 
-    "education":"Education",
-    "تعلیم":"Education",
-    "تعلیمی":"Education",
-
-    "medical":"Medical",
-    "health":"Medical",
-    "health and medical":"Medical",
-    "صحت":"Medical",
-    "میڈیکل":"Medical",
-    "صحت و میڈیکل":"Medical"
   };
 
-  return map[v] || String(value || "Other").trim();
+  return map[key] || 'Other';
 }
 
 
-/* =========================================
-   LANGUAGE NORMALIZATION
-========================================= */
+function normalizeLanguage(value){
 
-function normalizeLanguage(value) {
+  return String(value || 'en')
+    .toLowerCase()
+    .startsWith('ur') ? 'ur' : 'en';
 
-  const v = String(value || "").trim().toLowerCase();
-
-  if (["en","english"].includes(v)) return "en";
-
-  if (["ur","urdu","اردو"].includes(v)) return "ur";
-
-  return "ur";
 }
 
 
-/* =========================================
-   SAMPLE CONTENT
-   Existing sample content retained.
-========================================= */
+/* =====================================
+   GLOBAL VARIABLES
+===================================== */
 
-const quotes = [
+let content = [];
 
-  {cat:"Love",lang:"ur",title:"محبت",text:"محبت وہ احساس ہے جو لفظوں کا محتاج نہیں ہوتا۔"},
-  {cat:"Love",lang:"ur",title:"خوبصورت احساس",text:"محبت صرف لفظوں کا نام نہیں، یہ احساس، خلوص اور وفا کا نام ہے۔"},
-  {cat:"Love",lang:"en",title:"True Love",text:"True love is felt in little things, not only in big promises."},
+let selectedCategory = 'All';
 
-  {cat:"Sad",lang:"ur",title:"خاموش درد",text:"کچھ درد ایسے ہوتے ہیں جو مسکراہٹ کے پیچھے چھپ جاتے ہیں۔"},
-  {cat:"Sad",lang:"en",title:"Silent Pain",text:"Sometimes silence carries the loudest pain."},
+let urduMode = false;
 
-  {cat:"Life",lang:"ur",title:"زندگی کی حقیقت",text:"زندگی ہر روز ہمیں ایک نیا سبق سکھاتی ہے، بس سیکھنے کا حوصلہ ہونا چاہیے۔"},
-  {cat:"Life",lang:"en",title:"Life Lesson",text:"Life teaches us something new every day. Stay willing to learn."},
-
-  {cat:"Motivation",lang:"ur",title:"حوصلہ",text:"ہر خواب اپنے وقت پر کھلتا ہے؛ خود کو دوسروں کی رفتار سے مت پرکھو۔"},
-  {cat:"Motivation",lang:"en",title:"Keep Going",text:"Small steps every day can lead to extraordinary journeys."},
-
-  {cat:"Poetry",lang:"ur",title:"اردو شاعری",text:"لفظوں میں چھپی ہوتی ہیں دل کی ہزاروں کہانیاں۔"},
-  {cat:"Poetry",lang:"en",title:"Words",text:"Words can express what the heart struggles to say."},
-
-  {cat:"Islamic",lang:"ur",title:"اللہ پر بھروسہ",text:"اللہ پر بھروسہ رکھیں، بے شک ہر مشکل کے بعد آسانی ہے۔"},
-  {cat:"Islamic",lang:"ur",title:"شکر",text:"شکر ادا کرنے والا دل ہمیشہ سکون کے قریب رہتا ہے۔"},
-  {cat:"Islamic",lang:"en",title:"Gratitude",text:"A grateful heart finds blessings even in simple moments."},
-
-  {cat:"Stories",lang:"ur",title:"ایک چھوٹی سی نیکی",text:"ایک شخص نے راستے سے پتھر ہٹا دیا تاکہ کسی کو تکلیف نہ ہو۔ اسے معلوم نہیں تھا کہ اس کی یہی چھوٹی سی نیکی کسی دوسرے کے لیے کتنی بڑی آسانی بن جائے گی۔"},
-  {cat:"Stories",lang:"en",title:"A Small Kindness",text:"A small act of kindness can make someone's entire day brighter."}
-
-];
+let noticeTimer = null;
 
 
-/* =========================================
-   APP STATE
-========================================= */
+const grid = document.getElementById('contentGrid');
 
-let allContent = [...quotes];
-let activeCategory = "All";
+const search = document.getElementById('search');
 
-const contentGrid = document.getElementById("contentGrid");
-const searchInput = document.getElementById("searchInput");
-const languageFilter = document.getElementById("languageFilter");
-const loadStatus = document.getElementById("loadStatus");
+const language = document.getElementById('language');
+
+const notice = document.getElementById('notice');
 
 
-/* =========================================
-   CATEGORY DISPLAY
-========================================= */
+document.getElementById('year').textContent =
+new Date().getFullYear();
 
-function categoryName(cat) {
-  return categories[cat] || cat || "W.Writes";
+
+/* =====================================
+   NOTIFICATION
+===================================== */
+
+function message(text,error=false){
+
+  notice.textContent = text;
+
+  notice.classList.toggle('error',error);
+
+  notice.style.display = 'block';
+
+  clearTimeout(noticeTimer);
+
+  noticeTimer = setTimeout(()=>{
+
+    notice.style.display = 'none';
+
+  },2500);
+
 }
 
 
-/* =========================================
-   REMOVE DUPLICATES
-========================================= */
+/* =====================================
+   UI LANGUAGE
+===================================== */
 
-function removeDuplicates(items) {
+function updateLanguage(){
 
-  const seen = new Set();
+  document.documentElement.lang =
+    urduMode ? 'ur' : 'en';
 
-  return items.filter(item => {
+  document.documentElement.dir =
+    urduMode ? 'rtl' : 'ltr';
 
-    const signature = [
-      item.cat,
-      item.lang,
-      item.title,
-      item.text
-    ].join("|").toLowerCase();
-
-    if (seen.has(signature)) return false;
-
-    seen.add(signature);
-    return true;
-  });
-}
+  document.body.classList.toggle(
+    'urdu-mode',
+    urduMode
+  );
 
 
-/* =========================================
-   RENDER CONTENT
-========================================= */
+  document.querySelectorAll('[data-en][data-ur]')
+    .forEach(element=>{
 
-function renderContent() {
+      element.textContent =
+        urduMode
+          ? element.dataset.ur
+          : element.dataset.en;
 
-  const search = searchInput.value.trim().toLowerCase();
-  const lang = languageFilter.value;
-
-  const filtered = allContent.filter(item => {
-
-    const categoryMatch =
-      activeCategory === "All" || item.cat === activeCategory;
-
-    const languageMatch =
-      lang === "all" || item.lang === lang;
-
-    const searchableText =
-      `${item.title || ""} ${item.text || ""} ${categoryName(item.cat)}`.toLowerCase();
-
-    return categoryMatch &&
-           languageMatch &&
-           searchableText.includes(search);
-  });
-
-  contentGrid.replaceChildren();
-
-  if (!filtered.length) {
-
-    const empty = document.createElement("div");
-    empty.className = "empty";
-    empty.textContent =
-      "معذرت! اس موضوع پر فی الحال کوئی تحریر موجود نہیں۔";
-
-    contentGrid.appendChild(empty);
-    return;
-  }
-
-  filtered.forEach(item => {
-
-    const card = document.createElement("article");
-    card.className = "quote-card";
-
-    const meta = document.createElement("div");
-    meta.className = "meta";
-
-    const category = document.createElement("span");
-    category.textContent = categoryName(item.cat);
-
-    const language = document.createElement("span");
-    language.textContent =
-      item.lang === "en" ? "English" : "اردو";
-
-    meta.append(category,language);
-
-    const heading = document.createElement("h3");
-    heading.textContent =
-      item.title || categoryName(item.cat);
-
-    const paragraph = document.createElement("p");
-    paragraph.textContent = String(item.text || "");
-
-    if (item.lang === "en") {
-      paragraph.classList.add("latin");
-      paragraph.dir = "ltr";
-    } else {
-      paragraph.dir = "rtl";
-    }
-
-    const actions = document.createElement("div");
-    actions.className = "card-actions";
-
-    const copyButton = document.createElement("button");
-    copyButton.className = "small-btn";
-    copyButton.type = "button";
-    copyButton.textContent = "کاپی کریں";
-
-    copyButton.addEventListener("click",() => {
-      copyText(
-        `${item.title ? item.title + "\n" : ""}${item.text}\n\n— W.Writes`
-      );
     });
 
-    const shareButton = document.createElement("button");
-    shareButton.className = "small-btn";
-    shareButton.type = "button";
-    shareButton.textContent = "شیئر کریں";
 
-    shareButton.addEventListener("click",() => {
-      shareContent(
-        `${item.title ? item.title + "\n" : ""}${item.text}\n\n— W.Writes`
-      );
+  document.querySelectorAll('[data-en-placeholder]')
+    .forEach(element=>{
+
+      element.placeholder =
+        urduMode
+          ? element.dataset.urPlaceholder
+          : element.dataset.enPlaceholder;
+
     });
 
-    actions.append(copyButton,shareButton);
 
-    card.append(meta,heading,paragraph,actions);
+  document.getElementById('langToggle').textContent =
+    urduMode ? 'English' : 'اردو';
 
-    contentGrid.appendChild(card);
-  });
+
+  render();
+
 }
 
 
-/* =========================================
-   COPY TEXT
-========================================= */
+document.getElementById('langToggle')
+  .addEventListener('click',()=>{
 
-async function copyText(text) {
+    urduMode = !urduMode;
 
-  try {
+    updateLanguage();
 
-    if (navigator.clipboard && window.isSecureContext) {
+  });
 
-      await navigator.clipboard.writeText(text);
 
-    } else {
+/* =====================================
+   CONTENT CARD
+===================================== */
 
-      const area = document.createElement("textarea");
+function createCard(item){
 
-      area.value = text;
-      area.style.position = "fixed";
-      area.style.opacity = "0";
+  const card = document.createElement('article');
 
-      document.body.appendChild(area);
-      area.focus();
-      area.select();
+  card.className = 'card';
 
-      const success = document.execCommand("copy");
 
-      area.remove();
+  const category = document.createElement('div');
 
-      if (!success) throw new Error("Copy failed");
+  category.className = 'category';
+
+  const categoryInfo = categoryLabels[item.category];
+
+  category.textContent = categoryInfo
+    ? (urduMode ? categoryInfo.ur : categoryInfo.en)
+    : item.category;
+
+
+  const title = document.createElement('h3');
+
+  title.textContent = item.title || 'W.Writes';
+
+
+  const body = document.createElement('p');
+
+  body.className = 'body';
+
+  body.textContent = item.text || '';
+
+
+  if(item.language === 'ur'){
+
+    title.classList.add('urdu');
+
+    body.classList.add('urdu');
+
+  }
+
+
+  const actions = document.createElement('div');
+
+  actions.className = 'actions';
+
+
+  /* COPY BUTTON */
+
+  const copy = document.createElement('button');
+
+  copy.type = 'button';
+
+  copy.textContent = urduMode ? 'کاپی کریں' : 'Copy';
+
+  copy.addEventListener('click',async()=>{
+
+    const text =
+      `${item.title}\n\n${item.text}\n\nW.Writes`;
+
+    try{
+
+      await copyText(text);
+
+      message(urduMode
+        ? 'مواد کاپی ہو گیا!'
+        : 'Copied successfully!');
+
+    }catch(error){
+
+      message(urduMode
+        ? 'کاپی نہیں ہو سکا۔'
+        : 'Copy unavailable in this browser.',true);
+
     }
 
-    showStatus("متن کامیابی سے کاپی ہو گیا۔");
-
-  } catch(error) {
-
-    showStatus("کاپی نہیں ہو سکا۔ دوبارہ کوشش کریں۔");
-  }
-}
+  });
 
 
-/* =========================================
-   SHARE CONTENT
-========================================= */
+  /* SHARE BUTTON */
 
-async function shareContent(text) {
+  const share = document.createElement('button');
 
-  if (navigator.share) {
+  share.type = 'button';
 
-    try {
+  share.textContent = urduMode ? 'شیئر کریں' : 'Share';
 
-      await navigator.share({
-        title:"W.Writes",
-        text:text
-      });
+  share.addEventListener('click',async()=>{
 
-    } catch(error) {
+    const text =
+      `${item.title}\n\n${item.text}\n\nW.Writes`;
 
-      if (error.name !== "AbortError") {
-        showStatus("شیئر نہیں ہو سکا۔");
+    try{
+
+      if(navigator.share){
+
+        await navigator.share({
+
+          title:item.title,
+
+          text:text,
+
+          url:'https://wwrites.github.io/'
+
+        });
+
+      }else{
+
+        await copyText(
+          text + '\nhttps://wwrites.github.io/'
+        );
+
+        message(urduMode
+          ? 'شیئر کرنے کا متن کاپی ہو گیا!'
+          : 'Share text copied!');
+
       }
+
+    }catch(error){
+
+      if(error.name !== 'AbortError'){
+
+        message(urduMode
+          ? 'شیئر نہیں ہو سکا۔'
+          : 'Sharing unavailable.',true);
+
+      }
+
     }
 
-  } else {
+  });
 
-    await copyText(text);
-    showStatus("متن کاپی کر دیا گیا ہے۔");
+
+  actions.append(copy,share);
+
+  card.append(category,title,body,actions);
+
+  return card;
+
+}
+
+
+/* =====================================
+   CLIPBOARD FALLBACK
+===================================== */
+
+async function copyText(text){
+
+  if(navigator.clipboard && window.isSecureContext){
+
+    return navigator.clipboard.writeText(text);
+
   }
+
+  const textarea = document.createElement('textarea');
+
+  textarea.value = text;
+
+  textarea.style.position = 'fixed';
+
+  textarea.style.opacity = '0';
+
+  document.body.appendChild(textarea);
+
+  textarea.select();
+
+  const successful = document.execCommand('copy');
+
+  textarea.remove();
+
+  if(!successful){
+
+    throw new Error('Copy failed');
+
+  }
+
 }
 
 
-/* =========================================
-   STATUS MESSAGE
-========================================= */
+/* =====================================
+   RENDER CONTENT
+===================================== */
 
-function showStatus(message) {
-  loadStatus.textContent = message;
-}
+function render(){
+
+  const term = search.value.toLowerCase().trim();
+
+  const lang = language.value;
 
 
-/* =========================================
-   CATEGORY FILTER
-========================================= */
+  const results = content.filter(item=>{
 
-document
-  .getElementById("categoryButtons")
-  .addEventListener("click",event => {
+    const categoryOK =
+      selectedCategory === 'All' ||
+      item.category === selectedCategory;
 
-    const button = event.target.closest("button[data-category]");
+    const languageOK =
+      lang === 'All' ||
+      item.language === lang;
 
-    if (!button) return;
+    const text =
+      `${item.title} ${item.text} ${item.category}`
+      .toLowerCase();
 
-    activeCategory = button.dataset.category;
+    return categoryOK && languageOK &&
+      text.includes(term);
 
-    document.querySelectorAll(".chip").forEach(chip => {
-      chip.classList.toggle("active",chip === button);
-    });
-
-    renderContent();
   });
 
 
-/* =========================================
-   SEARCH AND LANGUAGE
-========================================= */
-
-searchInput.addEventListener("input",renderContent);
-languageFilter.addEventListener("change",renderContent);
+  grid.replaceChildren();
 
 
-/* =========================================
-   DAILY THOUGHT BUTTONS
-========================================= */
+  if(!results.length){
 
-document
-  .getElementById("dailyCopy")
-  .addEventListener("click",() => {
+    const empty = document.createElement('div');
 
-    copyText(
-      document.getElementById("dailyText").textContent +
-      "\n\n— W.Writes"
-    );
-  });
+    empty.className = 'empty';
 
-document
-  .getElementById("dailyShare")
-  .addEventListener("click",() => {
+    empty.textContent = urduMode
+      ? 'کوئی مواد نہیں ملا۔ براہ کرم دوبارہ تلاش کریں۔'
+      : 'No content found. Please try another search.';
 
-    shareContent(
-      document.getElementById("dailyText").textContent +
-      "\n\n— W.Writes"
-    );
-  });
+    grid.appendChild(empty);
 
-
-/* =========================================
-   FOOTER YEAR
-========================================= */
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-
-/* =========================================
-   DAILY THOUGHT
-========================================= */
-
-const dailyQuote = quotes[
-  new Date().getDate() % quotes.length
-];
-
-document.getElementById("dailyText").textContent =
-  dailyQuote.text;
-
-
-/* =========================================
-   LOAD PUBLISHED CONTENT FROM SUPABASE
-
-   Existing database table: content
-   Existing fields:
-   id, category, language, title, body, status
-
-   Reads published records only.
-========================================= */
-
-async function loadPublishedContent() {
-
-  if (!window.supabase) {
-
-    loadStatus.textContent =
-      "نمونہ مواد دکھایا جا رہا ہے۔";
-
-    renderContent();
     return;
+
   }
 
-  try {
 
-    const db = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
-    );
+  results.forEach(item=>{
 
-    const {data,error} = await db
-      .from("content")
-      .select("id, category, language, title, body, status")
-      .eq("status","published");
+    grid.appendChild(createCard(item));
 
-    if (error) throw error;
+  });
 
-    const databaseContent = (data || []).map(row => ({
+}
 
-      id:row.id,
 
-      cat:normalizeCategory(row.category),
+/* =====================================
+   LOAD CONTENT FROM SUPABASE
+===================================== */
 
-      lang:normalizeLanguage(row.language),
+async function loadContent(){
 
-      title:row.title || "",
+  grid.innerHTML =
+    '<div class="empty loading">Loading content...</div>';
 
-      text:row.body || ""
+
+  try{
+
+    const {data,error} = await supabase
+      .from('content')
+      .select('id,category,language,title,body,status')
+      .eq('status','published');
+
+
+    if(error){
+
+      throw error;
+
+    }
+
+
+    content = (data || []).map(item=>({
+
+      id:String(item.id),
+
+      category:normalizeCategory(item.category),
+
+      language:normalizeLanguage(item.language),
+
+      title:item.title || '',
+
+      text:item.body || ''
 
     }));
 
-    /*
-      Keep database records and existing sample content.
-      Duplicate records are displayed only once.
-    */
 
-    allContent = removeDuplicates([
-      ...databaseContent,
-      ...quotes
-    ]);
+    render();
 
-    loadStatus.textContent = databaseContent.length
-      ? `ڈیٹابیس سے ${databaseContent.length} شائع شدہ تحریریں لوڈ ہو گئیں۔`
-      : "ڈیٹابیس میں ابھی شائع شدہ تحریریں موجود نہیں۔ نمونہ مواد دکھایا جا رہا ہے۔";
 
-    renderContent();
+    if(content.length === 0){
 
-  } catch(error) {
+      const empty = document.querySelector('.empty');
 
-    console.error("Supabase content load error:",error);
+      if(empty){
 
-    loadStatus.textContent =
-      "Database Error: " +
-      (error?.message || String(error));
+        empty.textContent = urduMode
+          ? 'ابھی کوئی شائع شدہ مواد موجود نہیں ہے۔'
+          : 'No published content available yet.';
 
-    allContent = [...quotes];
+      }
 
-    renderContent();
+    }
+
+
+  }catch(error){
+
+    console.error('W.Writes Supabase Error:',error);
+
+    content = [];
+
+    render();
+
+    const empty = document.querySelector('.empty');
+
+    if(empty){
+
+      empty.textContent = urduMode
+        ? 'مواد لوڈ نہیں ہو سکا۔ براہ کرم بعد میں کوشش کریں۔'
+        : 'Unable to load content. Please try again later.';
+
+    }
+
   }
+
 }
 
 
-/* =========================================
-   INITIAL LOAD
-========================================= */
+/* =====================================
+   CATEGORY FILTERS
+===================================== */
 
-renderContent();
-loadPublishedContent();
+document.querySelectorAll('.cat')
+  .forEach(button=>{
+
+    button.addEventListener('click',()=>{
+
+      document.querySelectorAll('.cat')
+        .forEach(item=>{
+
+          item.classList.remove('active');
+
+        });
+
+
+      button.classList.add('active');
+
+      selectedCategory = button.dataset.cat;
+
+      render();
+
+    });
+
+  });
+
+
+/* =====================================
+   SEARCH AND LANGUAGE FILTER
+===================================== */
+
+search.addEventListener('input',render);
+
+language.addEventListener('change',render);
+
+
+/* =====================================
+   INITIALIZE WEBSITE
+===================================== */
+
+loadContent();
 
 </script>
 
