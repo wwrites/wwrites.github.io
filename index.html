@@ -1283,7 +1283,6 @@ async function loadContent(){
   grid.innerHTML =
     '<div class="empty loading">Loading content...</div>';
 
-
   try{
 
     const {data,error} = await supabase
@@ -1291,63 +1290,41 @@ async function loadContent(){
       .select('id,category,language,title,body,status')
       .eq('status','published');
 
-
-    if(error){
-
-      throw error;
-
-    }
-
+    if(error) throw error;
 
     content = (data || []).map(item=>({
-
       id:String(item.id),
-
       category:normalizeCategory(item.category),
-
       language:normalizeLanguage(item.language),
-
       title:item.title || '',
-
       text:item.body || ''
-
     }));
-
 
     render();
 
-
     if(content.length === 0){
-
       const empty = document.querySelector('.empty');
-
       if(empty){
-
         empty.textContent = urduMode
           ? 'ابھی کوئی شائع شدہ مواد موجود نہیں ہے۔'
           : 'No published content available yet.';
-
       }
-
     }
-
 
   }catch(error){
 
     console.error('W.Writes Supabase Error:',error);
 
     content = [];
-
     render();
 
     const empty = document.querySelector('.empty');
 
     if(empty){
-
+      const detail = error?.message || String(error);
       empty.textContent = urduMode
-        ? 'مواد لوڈ نہیں ہو سکا۔ براہ کرم بعد میں کوشش کریں۔'
-        : 'Unable to load content. Please try again later.';
-
+        ? 'اصل خرابی: ' + detail
+        : 'Error details: ' + detail;
     }
 
   }
