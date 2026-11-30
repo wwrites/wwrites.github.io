@@ -5,19 +5,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#08182e">
-<meta name="description" content="W.Writes — A World of Words, Knowledge & Ideas. Discover Urdu and English poetry, stories, Islamic words, education and knowledge.">
-<meta name="keywords" content="W.Writes, Urdu Poetry, Love Quotes, Sad Poetry, Islamic Words, Stories, Knowledge, Education">
-<meta name="author" content="W.Writes">
 
 <title>W.Writes | Words That Touch the World</title>
 
-<link rel="icon" href="wwrites-logo-master.png">
+<meta name="description" content="W.Writes — A World of Words, Knowledge & Ideas. Explore Urdu and English poetry, stories, Islamic words, education and knowledge.">
+<meta name="keywords" content="W.Writes, Urdu Poetry, Love Quotes, Sad Poetry, Islamic Words, Stories, Knowledge, Education">
+<meta name="author" content="W.Writes">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://wwrites.github.io/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="W.Writes | Words That Touch the World">
+<meta property="og:description" content="A World of Words, Knowledge & Ideas.">
+<meta property="og:url" content="https://wwrites.github.io/">
+<meta property="og:site_name" content="W.Writes">
+
+<link rel="icon" type="image/png" href="wwrites-logo-master.png">
+<link rel="apple-touch-icon" href="wwrites-logo-master.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root{
+:root {
   --navy:#08182e;
   --navy2:#102746;
   --navy3:#183656;
@@ -30,18 +41,18 @@
   --danger:#ef8888;
 }
 
-*{
+* {
   box-sizing:border-box;
   margin:0;
   padding:0;
 }
 
-html{
+html {
   scroll-behavior:smooth;
-  scroll-padding-top:90px;
+  scroll-padding-top:100px;
 }
 
-body{
+body {
   background:var(--navy);
   color:#f5f5f5;
   font-family:Inter,sans-serif;
@@ -49,38 +60,49 @@ body{
   min-height:100vh;
 }
 
-body.urdu-mode{
+body.urdu-mode {
   direction:rtl;
+  font-family:'Noto Nastaliq Urdu',serif;
 }
 
-a{
+button,input,select {
+  font:inherit;
+}
+
+button,a {
+  -webkit-tap-highlight-color:transparent;
+}
+
+button {
+  cursor:pointer;
+}
+
+a {
   text-decoration:none;
   color:inherit;
 }
 
-button,input,select{
-  font:inherit;
+img {
+  max-width:100%;
 }
 
-button{
-  cursor:pointer;
-}
-
-.container{
+.container {
   width:min(1120px,92%);
   margin:auto;
 }
 
-header{
+/* HEADER */
+
+header {
   position:sticky;
   top:0;
-  z-index:20;
+  z-index:50;
   background:rgba(8,24,46,.97);
   border-bottom:1px solid var(--border);
   backdrop-filter:blur(12px);
 }
 
-.nav{
+.nav {
   min-height:78px;
   display:flex;
   align-items:center;
@@ -88,13 +110,13 @@ header{
   gap:15px;
 }
 
-.logo{
-  width:175px;
+.logo {
+  width:160px;
   max-height:65px;
   object-fit:contain;
 }
 
-.navlinks{
+.navlinks {
   display:flex;
   align-items:center;
   gap:22px;
@@ -102,11 +124,12 @@ header{
   color:#e2e7ef;
 }
 
-.navlinks a:hover{
+.navlinks a:hover,
+.footerlinks a:hover {
   color:var(--gold);
 }
 
-.langbtn{
+.langbtn {
   border:1px solid var(--gold);
   background:transparent;
   color:var(--goldlight);
@@ -115,7 +138,14 @@ header{
   white-space:nowrap;
 }
 
-.hero{
+.langbtn:hover {
+  background:var(--gold);
+  color:var(--navy);
+}
+
+/* HERO */
+
+.hero {
   text-align:center;
   padding:75px 15px 70px;
   background:
@@ -123,7 +153,7 @@ header{
     linear-gradient(180deg,#102746,#08182e);
 }
 
-.hero img{
+.hero-logo {
   width:210px;
   max-width:75%;
   max-height:150px;
@@ -131,49 +161,49 @@ header{
   margin-bottom:22px;
 }
 
-.eyebrow{
+.eyebrow {
   color:var(--gold);
   letter-spacing:4px;
   font-size:11px;
 }
 
-.hero h1{
+.hero h1 {
   font-size:clamp(30px,6vw,55px);
   line-height:1.3;
   margin:12px 0;
 }
 
-.hero h1 span{
+.hero h1 span {
   color:var(--gold);
 }
 
-.urdu{
+.urdu {
   font-family:'Noto Nastaliq Urdu',serif;
   direction:rtl;
-  line-height:2.3;
+  line-height:2.4;
 }
 
-.hero .urdu{
+.hero .urdu {
   font-size:21px;
   color:var(--goldlight);
   margin:12px 0;
 }
 
-.hero p{
-  max-width:650px;
+.hero p {
+  max-width:680px;
   margin:18px auto;
   color:var(--muted);
   font-size:14px;
 }
 
-.goldline{
+.goldline {
   width:65px;
   height:2px;
   background:var(--gold);
   margin:25px auto;
 }
 
-.primary{
+.primary {
   display:inline-block;
   background:var(--gold);
   color:var(--navy);
@@ -184,32 +214,36 @@ header{
   transition:.2s;
 }
 
-.primary:hover{
+.primary:hover {
   background:var(--goldlight);
   transform:translateY(-2px);
 }
 
-.section{
-  padding:55px 0;
+/* SECTIONS */
+
+.section {
+  padding:58px 0;
 }
 
-.heading{
+.heading {
   text-align:center;
-  margin-bottom:28px;
+  margin-bottom:30px;
 }
 
-.heading h2{
+.heading h2 {
   color:var(--goldlight);
   font-size:26px;
 }
 
-.heading p{
+.heading p {
   color:var(--muted);
   font-size:12px;
-  margin-top:5px;
+  margin-top:7px;
 }
 
-.daily{
+/* DAILY THOUGHT */
+
+.daily {
   max-width:850px;
   margin:auto;
   text-align:center;
@@ -219,23 +253,27 @@ header{
   border-radius:10px;
 }
 
-.daily small{
+.daily small {
   color:var(--gold);
   letter-spacing:3px;
+  font-size:11px;
 }
 
-.daily .quote{
+.daily .quote {
   font-size:21px;
-  line-height:2.3;
-  margin:15px 0;
+  line-height:2.5;
+  margin:18px 0;
+  color:var(--goldlight);
 }
 
-.daily .translation{
+.daily .translation {
   font-size:13px;
   color:var(--muted);
 }
 
-.categories{
+/* CATEGORIES */
+
+.categories {
   display:flex;
   flex-wrap:wrap;
   justify-content:center;
@@ -243,7 +281,7 @@ header{
   margin:25px 0;
 }
 
-.cat{
+.cat {
   background:#102746;
   border:1px solid var(--border);
   color:#e4e9f0;
@@ -253,13 +291,16 @@ header{
   transition:.2s;
 }
 
-.cat.active,.cat:hover{
+.cat.active,
+.cat:hover {
   background:var(--gold);
   color:var(--navy);
   border-color:var(--gold);
 }
 
-.filters{
+/* FILTERS */
+
+.filters {
   display:flex;
   gap:12px;
   justify-content:center;
@@ -267,7 +308,8 @@ header{
   margin-bottom:25px;
 }
 
-.filters input,.filters select{
+.filters input,
+.filters select {
   background:#102746;
   border:1px solid var(--border);
   color:white;
@@ -277,22 +319,29 @@ header{
   outline:none;
 }
 
-.filters option{
+.filters input:focus,
+.filters select:focus {
+  border-color:var(--gold);
+}
+
+.filters option {
   background:var(--navy2);
   color:white;
 }
 
-.filters input::placeholder{
+.filters input::placeholder {
   color:#aab7c8;
 }
 
-.grid{
+/* CONTENT CARDS */
+
+.grid {
   display:grid;
-  grid-template-columns:repeat(3,1fr);
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:18px;
 }
 
-.card{
+.card {
   background:linear-gradient(145deg,#122b49,#0c1e35);
   border:1px solid var(--border);
   border-radius:9px;
@@ -304,12 +353,12 @@ header{
   overflow-wrap:anywhere;
 }
 
-.card:hover{
+.card:hover {
   transform:translateY(-4px);
   border-color:var(--gold);
 }
 
-.card .category{
+.card .category {
   font-size:10px;
   letter-spacing:1.5px;
   color:var(--gold);
@@ -317,13 +366,13 @@ header{
   text-transform:uppercase;
 }
 
-.card h3{
+.card h3 {
   font-size:16px;
   color:white;
   margin-bottom:12px;
 }
 
-.card .body{
+.card .body {
   font-size:13px;
   color:#c8d1dc;
   white-space:pre-wrap;
@@ -331,12 +380,13 @@ header{
   flex:1;
 }
 
-.card .body.urdu,.card h3.urdu{
+.card .body.urdu,
+.card h3.urdu {
   font-size:16px;
-  line-height:2.5;
+  line-height:2.6;
 }
 
-.actions{
+.actions {
   display:flex;
   gap:8px;
   margin-top:17px;
@@ -344,9 +394,9 @@ header{
   border-top:1px solid rgba(255,255,255,.08);
 }
 
-.actions button{
+.actions button {
   flex:1;
-  padding:8px;
+  padding:9px 6px;
   background:transparent;
   color:var(--goldlight);
   border:1px solid var(--border);
@@ -354,12 +404,12 @@ header{
   font-size:11px;
 }
 
-.actions button:hover{
+.actions button:hover {
   background:var(--gold);
   color:var(--navy);
 }
 
-.empty{
+.empty {
   grid-column:1/-1;
   text-align:center;
   color:var(--muted);
@@ -368,36 +418,48 @@ header{
   border-radius:8px;
 }
 
-.about{
+.loading {
+  color:var(--goldlight);
+}
+
+/* ABOUT */
+
+.about {
   background:#0c2039;
   border-block:1px solid var(--border);
 }
 
-.aboutbox{
+.aboutbox {
   text-align:center;
   max-width:760px;
   margin:auto;
 }
 
-.aboutbox p{
-  color:#c2ccd9;
-  font-size:14px;
-  margin-top:15px;
+.about-logo {
+  width:190px;
+  max-height:100px;
+  object-fit:contain;
 }
 
-.aboutbox .urdu{
+.aboutbox p {
+  color:#c2ccd9;
+  font-size:14px;
+  margin-top:17px;
+}
+
+.aboutbox .urdu {
   color:var(--goldlight);
   font-size:17px;
 }
 
-.values{
+.values {
   display:grid;
   grid-template-columns:repeat(5,1fr);
   gap:10px;
   margin-top:28px;
 }
 
-.value{
+.value {
   padding:14px 5px;
   border:1px solid var(--border);
   border-radius:5px;
@@ -405,7 +467,9 @@ header{
   font-size:11px;
 }
 
-.social-links{
+/* CONTACT AND SOCIAL */
+
+.social-links {
   display:flex;
   justify-content:center;
   flex-wrap:wrap;
@@ -413,7 +477,7 @@ header{
   margin-top:22px;
 }
 
-.social-links a{
+.social-links a {
   color:var(--goldlight);
   border:1px solid var(--border);
   padding:9px 16px;
@@ -421,30 +485,32 @@ header{
   font-size:12px;
 }
 
-.social-links a:hover{
+.social-links a:hover {
   background:var(--gold);
   color:var(--navy);
 }
 
-footer{
+/* FOOTER */
+
+footer {
   background:#051121;
   text-align:center;
   padding:32px 0;
 }
 
-footer img{
+footer img {
   width:170px;
   max-height:75px;
   object-fit:contain;
   margin-bottom:10px;
 }
 
-.tagline{
+.tagline {
   color:var(--gold);
   font-size:13px;
 }
 
-.footerlinks{
+.footerlinks {
   display:flex;
   justify-content:center;
   gap:20px;
@@ -454,16 +520,14 @@ footer img{
   color:#b9c4d2;
 }
 
-.footerlinks a:hover{
-  color:var(--gold);
-}
-
-.copy{
+.copy {
   font-size:10px;
   color:#8391a4;
 }
 
-#notice{
+/* NOTIFICATION */
+
+#notice {
   display:none;
   position:fixed;
   bottom:18px;
@@ -471,7 +535,7 @@ footer img{
   transform:translateX(-50%);
   background:var(--gold);
   color:var(--navy);
-  padding:10px 18px;
+  padding:11px 18px;
   border-radius:5px;
   font-size:12px;
   z-index:99;
@@ -480,78 +544,86 @@ footer img{
   text-align:center;
 }
 
-#notice.error{
+#notice.error {
   background:var(--danger);
 }
 
-.loading{
-  color:var(--goldlight);
-}
+/* RESPONSIVE */
 
-@media(max-width:800px){
-  .grid{
-    grid-template-columns:repeat(2,1fr);
+@media(max-width:800px) {
+  .grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
   }
 
-  .navlinks{
+  .navlinks {
     gap:12px;
   }
 
-  .values{
+  .values {
     grid-template-columns:repeat(3,1fr);
   }
 }
 
-@media(max-width:560px){
-  .nav{
+@media(max-width:560px) {
+  .nav {
     min-height:68px;
     gap:8px;
   }
 
-  .logo{
-    width:105px;
+  .logo {
+    width:95px;
   }
 
-  .navlinks{
+  .navlinks {
     gap:9px;
     font-size:10px;
   }
 
-  .langbtn{
+  .langbtn {
     padding:7px 10px;
     font-size:11px;
   }
 
-  .hero{
+  .hero {
     padding:55px 12px;
   }
 
-  .grid{
+  .grid {
     grid-template-columns:1fr;
   }
 
-  .values{
+  .values {
     grid-template-columns:repeat(2,1fr);
   }
 
-  .filters{
+  .filters {
     flex-direction:column;
   }
 
-  .filters input,.filters select{
+  .filters input,
+  .filters select {
     width:100%;
   }
 
-  .section{
-    padding:42px 0;
+  .section {
+    padding:43px 0;
   }
 
-  .heading h2{
+  .heading h2 {
     font-size:22px;
   }
 
-  .daily .quote{
+  .daily .quote {
     font-size:18px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior:auto!important;
+    transition:none!important;
   }
 }
 </style>
@@ -566,7 +638,7 @@ footer img{
       <img class="logo" src="wwrites-logo-master.png" alt="W.Writes Official Logo">
     </a>
 
-    <nav class="navlinks">
+    <nav class="navlinks" aria-label="Main navigation">
       <a href="#home" data-en="Home" data-ur="صفحہ اول">Home</a>
       <a href="#explore" data-en="Explore" data-ur="دریافت کریں">Explore</a>
       <a href="#about" data-en="About" data-ur="تعارف">About</a>
@@ -581,10 +653,9 @@ footer img{
 <main>
 
 <section class="hero" id="home">
-
   <div class="container">
 
-    <img src="wwrites-logo-master.png" alt="W.Writes Official Logo">
+    <img class="hero-logo" src="wwrites-logo-master.png" alt="W.Writes Official Logo">
 
     <div class="eyebrow">A WORLD OF WORDS</div>
 
@@ -610,12 +681,9 @@ footer img{
     </a>
 
   </div>
-
 </section>
 
-
 <section class="section">
-
   <div class="container">
 
     <div class="heading">
@@ -630,7 +698,6 @@ footer img{
     </div>
 
     <div class="daily">
-
       <small>DAILY THOUGHT</small>
 
       <div class="quote urdu">
@@ -640,20 +707,15 @@ footer img{
       <div class="translation">
         Life becomes beautiful when we make things easier for others.
       </div>
-
     </div>
 
   </div>
-
 </section>
 
-
 <section class="section" id="explore">
-
   <div class="container">
 
     <div class="heading">
-
       <h2 data-en="Explore Our World" data-ur="ہماری دنیا دریافت کریں">
         Explore Our World
       </h2>
@@ -662,36 +724,23 @@ footer img{
          data-ur="الفاظ • علم • کہانیاں • خیالات">
         Words • Knowledge • Stories • Ideas
       </p>
-
     </div>
-
 
     <div class="categories" id="categories">
 
       <button class="cat active" data-cat="All" data-en="All" data-ur="تمام">All</button>
-
       <button class="cat" data-cat="Love" data-en="Love" data-ur="محبت">Love</button>
-
       <button class="cat" data-cat="Sad" data-en="Sad Poetry" data-ur="اداس شاعری">Sad Poetry</button>
-
       <button class="cat" data-cat="Life" data-en="Life Reality" data-ur="زندگی کی حقیقت">Life Reality</button>
-
       <button class="cat" data-cat="Motivation" data-en="Motivation" data-ur="حوصلہ افزائی">Motivation</button>
-
       <button class="cat" data-cat="Poetry" data-en="Urdu Poetry" data-ur="اردو شاعری">Urdu Poetry</button>
-
       <button class="cat" data-cat="Islamic" data-en="Islamic Words" data-ur="اسلامی باتیں">Islamic Words</button>
-
       <button class="cat" data-cat="Stories" data-en="Stories" data-ur="کہانیاں">Stories</button>
-
       <button class="cat" data-cat="Knowledge" data-en="Knowledge" data-ur="علم">Knowledge</button>
-
       <button class="cat" data-cat="Education" data-en="Education" data-ur="تعلیم">Education</button>
-
       <button class="cat" data-cat="Medical" data-en="Medical" data-ur="طبی معلومات">Medical</button>
 
     </div>
-
 
     <div class="filters">
 
@@ -704,52 +753,39 @@ footer img{
         aria-label="Search content">
 
       <select id="language" aria-label="Select content language">
-
         <option value="All" data-en="All Languages" data-ur="تمام زبانیں">All Languages</option>
-
         <option value="ur" data-en="Urdu" data-ur="اردو">Urdu</option>
-
         <option value="en" data-en="English" data-ur="انگریزی">English</option>
-
       </select>
 
     </div>
 
-
-    <div class="grid" id="contentGrid">
-
+    <div class="grid" id="contentGrid" aria-live="polite">
       <div class="empty loading" data-en="Loading content..." data-ur="مواد لوڈ ہو رہا ہے...">
         Loading content...
       </div>
-
     </div>
 
   </div>
-
 </section>
 
-
 <section class="section about" id="about">
-
   <div class="container">
 
     <div class="heading">
-
       <h2 data-en="About W.Writes" data-ur="W.Writes کے بارے میں">
         About W.Writes
       </h2>
 
       <p>A World of Words, Knowledge & Ideas</p>
-
     </div>
-
 
     <div class="aboutbox">
 
       <img
+        class="about-logo"
         src="wwrites-logo-master.png"
-        alt="W.Writes Logo"
-        style="width:190px;max-width:75%;max-height:100px;object-fit:contain">
+        alt="W.Writes Official Logo">
 
       <p data-en="W.Writes is a world of words, knowledge and ideas. Our purpose is to share meaningful content that inspires hearts, expands understanding and brings positive thoughts into everyday life."
          data-ur="W.Writes الفاظ، علم اور خیالات کی ایک دنیا ہے۔ ہمارا مقصد ایسا بامعنی مواد پیش کرنا ہے جو دلوں کو متاثر کرے، شعور کو وسعت دے اور روزمرہ زندگی میں مثبت سوچ پیدا کرے۔">
@@ -760,30 +796,22 @@ footer img{
         W.Writes کا مقصد خوبصورت الفاظ کے ساتھ علم، شعور، مثبت خیالات اور بامقصد معلومات کو دنیا تک پہنچانا ہے۔
       </p>
 
-
       <div class="values">
-
         <div class="value">Global</div>
         <div class="value">Premium</div>
         <div class="value">Intellectual</div>
         <div class="value">Emotional</div>
         <div class="value">Trustworthy</div>
-
       </div>
 
     </div>
-
   </div>
-
 </section>
 
-
 <section class="section" id="contact">
-
   <div class="container">
 
     <div class="heading">
-
       <h2 data-en="Stay Connected" data-ur="ہمارے ساتھ جڑے رہیں">
         Stay Connected
       </h2>
@@ -795,19 +823,14 @@ footer img{
       </a>
 
       <div class="social-links">
-
-        <!-- Add official social media links here when ready -->
-
+        <!-- Official social media links can be added here later. -->
       </div>
-
     </div>
 
   </div>
-
 </section>
 
 </main>
-
 
 <footer>
 
@@ -818,15 +841,10 @@ footer img{
   </div>
 
   <div class="footerlinks">
-
     <a href="#home" data-en="Home" data-ur="صفحہ اول">Home</a>
-
     <a href="#explore" data-en="Explore" data-ur="دریافت کریں">Explore</a>
-
     <a href="#about" data-en="About" data-ur="تعارف">About</a>
-
     <a href="#contact" data-en="Contact" data-ur="رابطہ">Contact</a>
-
   </div>
 
   <div class="copy">
@@ -835,9 +853,7 @@ footer img{
 
 </footer>
 
-
 <div id="notice" role="status" aria-live="polite"></div>
-
 
 <script type="module">
 
@@ -850,7 +866,7 @@ import { createClient } from
 ===================================== */
 
 const SUPABASE_URL =
-'const SUPABASE_URL = 'https://szfzkihvlshkqhbugwpk.supabase.co';';
+'https://szfzkihvlshkqhbugwpk.supabase.co';
 
 const SUPABASE_KEY =
 'sb_publishable_LFVdebe2bhscimYCwkIv8Q_FfOU2vFH';
@@ -866,63 +882,46 @@ const supabase = createClient(
 ===================================== */
 
 const categoryLabels = {
-
-  Love: {en:'Love',ur:'محبت'},
-  Sad: {en:'Sad Poetry',ur:'اداس شاعری'},
-  Life: {en:'Life Reality',ur:'زندگی کی حقیقت'},
-  Motivation: {en:'Motivation',ur:'حوصلہ افزائی'},
-  Poetry: {en:'Urdu Poetry',ur:'اردو شاعری'},
-  Islamic: {en:'Islamic Words',ur:'اسلامی باتیں'},
-  Stories: {en:'Stories',ur:'کہانیاں'},
-  Knowledge: {en:'Knowledge',ur:'علم'},
-  Education: {en:'Education',ur:'تعلیم'},
-  Medical: {en:'Medical',ur:'طبی معلومات'}
+  Love:{en:'Love',ur:'محبت'},
+  Sad:{en:'Sad Poetry',ur:'اداس شاعری'},
+  Life:{en:'Life Reality',ur:'زندگی کی حقیقت'},
+  Motivation:{en:'Motivation',ur:'حوصلہ افزائی'},
+  Poetry:{en:'Urdu Poetry',ur:'اردو شاعری'},
+  Islamic:{en:'Islamic Words',ur:'اسلامی باتیں'},
+  Stories:{en:'Stories',ur:'کہانیاں'},
+  Knowledge:{en:'Knowledge',ur:'علم'},
+  Education:{en:'Education',ur:'تعلیم'},
+  Medical:{en:'Medical',ur:'طبی معلومات'}
 };
 
-
-function normalizeCategory(value){
-
-  const key = String(value || '')
-    .toLowerCase()
-    .trim();
+function normalizeCategory(value) {
+  const key = String(value || '').toLowerCase().trim();
 
   const map = {
-
     love:'Love',
-
     sad:'Sad',
     'sad poetry':'Sad',
-
     life:'Life',
     'life reality':'Life',
-
     motivation:'Motivation',
-
     poetry:'Poetry',
     'urdu poetry':'Poetry',
-
     islamic:'Islamic',
     'islamic words':'Islamic',
-
     story:'Stories',
     stories:'Stories',
-
     knowledge:'Knowledge',
     education:'Education',
     medical:'Medical'
-
   };
 
   return map[key] || 'Other';
 }
 
-
-function normalizeLanguage(value){
-
-  return String(value || 'en')
-    .toLowerCase()
-    .startsWith('ur') ? 'ur' : 'en';
-
+function normalizeLanguage(value) {
+  return String(value || 'en').toLowerCase().startsWith('ur')
+    ? 'ur'
+    : 'en';
 }
 
 
@@ -931,47 +930,34 @@ function normalizeLanguage(value){
 ===================================== */
 
 let content = [];
-
 let selectedCategory = 'All';
-
 let urduMode = false;
-
 let noticeTimer = null;
-
+let loading = false;
 
 const grid = document.getElementById('contentGrid');
-
 const search = document.getElementById('search');
-
 const language = document.getElementById('language');
-
 const notice = document.getElementById('notice');
 
-
 document.getElementById('year').textContent =
-new Date().getFullYear();
+  new Date().getFullYear();
 
 
 /* =====================================
-   NOTIFICATION
+   NOTIFICATIONS
 ===================================== */
 
-function message(text,error=false){
-
+function message(text,error=false) {
   notice.textContent = text;
-
   notice.classList.toggle('error',error);
-
   notice.style.display = 'block';
 
   clearTimeout(noticeTimer);
 
-  noticeTimer = setTimeout(()=>{
-
+  noticeTimer = setTimeout(() => {
     notice.style.display = 'none';
-
   },2500);
-
 }
 
 
@@ -979,74 +965,79 @@ function message(text,error=false){
    UI LANGUAGE
 ===================================== */
 
-function updateLanguage(){
+function updateLanguage() {
 
-  document.documentElement.lang =
-    urduMode ? 'ur' : 'en';
+  document.documentElement.lang = urduMode ? 'ur' : 'en';
+  document.documentElement.dir = urduMode ? 'rtl' : 'ltr';
 
-  document.documentElement.dir =
-    urduMode ? 'rtl' : 'ltr';
-
-  document.body.classList.toggle(
-    'urdu-mode',
-    urduMode
-  );
-
+  document.body.classList.toggle('urdu-mode',urduMode);
 
   document.querySelectorAll('[data-en][data-ur]')
-    .forEach(element=>{
-
+    .forEach(element => {
       element.textContent =
-        urduMode
-          ? element.dataset.ur
-          : element.dataset.en;
-
+        urduMode ? element.dataset.ur : element.dataset.en;
     });
 
-
   document.querySelectorAll('[data-en-placeholder]')
-    .forEach(element=>{
-
+    .forEach(element => {
       element.placeholder =
         urduMode
           ? element.dataset.urPlaceholder
           : element.dataset.enPlaceholder;
-
     });
-
 
   document.getElementById('langToggle').textContent =
     urduMode ? 'English' : 'اردو';
 
-
   render();
-
 }
 
-
 document.getElementById('langToggle')
-  .addEventListener('click',()=>{
-
+  .addEventListener('click',() => {
     urduMode = !urduMode;
-
     updateLanguage();
-
   });
+
+
+/* =====================================
+   CLIPBOARD
+===================================== */
+
+async function copyText(text) {
+
+  if(navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text);
+  }
+
+  const textarea = document.createElement('textarea');
+
+  textarea.value = text;
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
+
+  document.body.appendChild(textarea);
+  textarea.select();
+
+  const successful = document.execCommand('copy');
+
+  textarea.remove();
+
+  if(!successful) {
+    throw new Error('Copy failed');
+  }
+}
 
 
 /* =====================================
    CONTENT CARD
 ===================================== */
 
-function createCard(item){
+function createCard(item) {
 
   const card = document.createElement('article');
-
   card.className = 'card';
 
-
   const category = document.createElement('div');
-
   category.className = 'category';
 
   const categoryInfo = categoryLabels[item.category];
@@ -1055,94 +1046,64 @@ function createCard(item){
     ? (urduMode ? categoryInfo.ur : categoryInfo.en)
     : item.category;
 
-
   const title = document.createElement('h3');
-
   title.textContent = item.title || 'W.Writes';
 
-
   const body = document.createElement('p');
-
   body.className = 'body';
-
   body.textContent = item.text || '';
 
-
-  if(item.language === 'ur'){
-
+  if(item.language === 'ur') {
     title.classList.add('urdu');
-
     body.classList.add('urdu');
-
   }
 
-
   const actions = document.createElement('div');
-
   actions.className = 'actions';
 
-
-  /* COPY BUTTON */
-
   const copy = document.createElement('button');
-
   copy.type = 'button';
-
   copy.textContent = urduMode ? 'کاپی کریں' : 'Copy';
 
-  copy.addEventListener('click',async()=>{
+  copy.addEventListener('click',async() => {
 
     const text =
       `${item.title}\n\n${item.text}\n\nW.Writes`;
 
-    try{
-
+    try {
       await copyText(text);
 
       message(urduMode
         ? 'مواد کاپی ہو گیا!'
         : 'Copied successfully!');
 
-    }catch(error){
+    } catch(error) {
+      console.error(error);
 
       message(urduMode
         ? 'کاپی نہیں ہو سکا۔'
         : 'Copy unavailable in this browser.',true);
-
     }
-
   });
 
-
-  /* SHARE BUTTON */
-
   const share = document.createElement('button');
-
   share.type = 'button';
-
   share.textContent = urduMode ? 'شیئر کریں' : 'Share';
 
-  share.addEventListener('click',async()=>{
+  share.addEventListener('click',async() => {
 
     const text =
       `${item.title}\n\n${item.text}\n\nW.Writes`;
 
-    try{
+    try {
 
-      if(navigator.share){
-
+      if(navigator.share) {
         await navigator.share({
-
           title:item.title,
-
           text:text,
-
           url:'https://wwrites.github.io/'
-
         });
-
-      }else{
-
+      } else {
         await copyText(
           text + '\nhttps://wwrites.github.io/'
         );
@@ -1150,67 +1111,24 @@ function createCard(item){
         message(urduMode
           ? 'شیئر کرنے کا متن کاپی ہو گیا!'
           : 'Share text copied!');
-
       }
 
-    }catch(error){
+    } catch(error) {
 
-      if(error.name !== 'AbortError'){
+      if(error.name !== 'AbortError') {
+        console.error(error);
 
         message(urduMode
           ? 'شیئر نہیں ہو سکا۔'
           : 'Sharing unavailable.',true);
-
       }
-
     }
-
   });
 
-
   actions.append(copy,share);
-
   card.append(category,title,body,actions);
 
   return card;
-
-}
-
-
-/* =====================================
-   CLIPBOARD FALLBACK
-===================================== */
-
-async function copyText(text){
-
-  if(navigator.clipboard && window.isSecureContext){
-
-    return navigator.clipboard.writeText(text);
-
-  }
-
-  const textarea = document.createElement('textarea');
-
-  textarea.value = text;
-
-  textarea.style.position = 'fixed';
-
-  textarea.style.opacity = '0';
-
-  document.body.appendChild(textarea);
-
-  textarea.select();
-
-  const successful = document.execCommand('copy');
-
-  textarea.remove();
-
-  if(!successful){
-
-    throw new Error('Copy failed');
-
-  }
-
 }
 
 
@@ -1218,14 +1136,12 @@ async function copyText(text){
    RENDER CONTENT
 ===================================== */
 
-function render(){
+function render() {
 
   const term = search.value.toLowerCase().trim();
-
   const lang = language.value;
 
-
-  const results = content.filter(item=>{
+  const results = content.filter(item => {
 
     const categoryOK =
       selectedCategory === 'All' ||
@@ -1241,17 +1157,13 @@ function render(){
 
     return categoryOK && languageOK &&
       text.includes(term);
-
   });
-
 
   grid.replaceChildren();
 
-
-  if(!results.length){
+  if(!results.length) {
 
     const empty = document.createElement('div');
-
     empty.className = 'empty';
 
     empty.textContent = urduMode
@@ -1259,18 +1171,12 @@ function render(){
       : 'No content found. Please try another search.';
 
     grid.appendChild(empty);
-
     return;
-
   }
 
-
-  results.forEach(item=>{
-
+  results.forEach(item => {
     grid.appendChild(createCard(item));
-
   });
-
 }
 
 
@@ -1278,12 +1184,24 @@ function render(){
    LOAD CONTENT FROM SUPABASE
 ===================================== */
 
-async function loadContent(){
+async function loadContent() {
 
-  grid.innerHTML =
-    '<div class="empty loading">Loading content...</div>';
+  if(loading) return;
 
-  try{
+  loading = true;
+
+  grid.replaceChildren();
+
+  const loadingMessage = document.createElement('div');
+  loadingMessage.className = 'empty loading';
+
+  loadingMessage.textContent = urduMode
+    ? 'مواد لوڈ ہو رہا ہے...'
+    : 'Loading content...';
+
+  grid.appendChild(loadingMessage);
+
+  try {
 
     const {data,error} = await supabase
       .from('content')
@@ -1292,7 +1210,7 @@ async function loadContent(){
 
     if(error) throw error;
 
-    content = (data || []).map(item=>({
+    content = (data || []).map(item => ({
       id:String(item.id),
       category:normalizeCategory(item.category),
       language:normalizeLanguage(item.language),
@@ -1302,61 +1220,56 @@ async function loadContent(){
 
     render();
 
-    if(content.length === 0){
-      const empty = document.querySelector('.empty');
-      if(empty){
+    if(content.length === 0) {
+      const empty = grid.querySelector('.empty');
+
+      if(empty) {
         empty.textContent = urduMode
           ? 'ابھی کوئی شائع شدہ مواد موجود نہیں ہے۔'
           : 'No published content available yet.';
       }
     }
 
-  }catch(error){
+  } catch(error) {
 
     console.error('W.Writes Supabase Error:',error);
 
     content = [];
-    render();
+    grid.replaceChildren();
 
-    const empty = document.querySelector('.empty');
+    const empty = document.createElement('div');
+    empty.className = 'empty';
 
-    if(empty){
-      const detail = error?.message || String(error);
-      empty.textContent = urduMode
-        ? 'اصل خرابی: ' + detail
-        : 'Error details: ' + detail;
-    }
+    empty.textContent = urduMode
+      ? 'مواد لوڈ نہیں ہو سکا۔ براہ کرم کچھ دیر بعد دوبارہ کوشش کریں۔'
+      : 'Content could not be loaded. Please try again later.';
 
+    grid.appendChild(empty);
+
+  } finally {
+    loading = false;
   }
-
 }
-loadContent();
+
 
 /* =====================================
    CATEGORY FILTERS
 ===================================== */
 
 document.querySelectorAll('.cat')
-  .forEach(button=>{
+  .forEach(button => {
 
-    button.addEventListener('click',()=>{
+    button.addEventListener('click',() => {
 
       document.querySelectorAll('.cat')
-        .forEach(item=>{
-
-          item.classList.remove('active');
-
-        });
-
+        .forEach(item => item.classList.remove('active'));
 
       button.classList.add('active');
 
       selectedCategory = button.dataset.cat;
 
       render();
-
     });
-
   });
 
 
@@ -1365,7 +1278,6 @@ document.querySelectorAll('.cat')
 ===================================== */
 
 search.addEventListener('input',render);
-
 language.addEventListener('change',render);
 
 
