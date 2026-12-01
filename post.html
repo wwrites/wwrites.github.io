@@ -1,1 +1,393 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>W.Writes | Words That Touch the World</title>
+
+<meta name="theme-color" content="#081522">
+<meta name="description" content="Explore meaningful words, stories, knowledge and ideas at W.Writes.">
+<meta name="robots" content="index, follow">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:#081522;
+  --navy2:#102438;
+  --gold:#d6b46a;
+  --text:#f3f1eb;
+  --muted:#aab6c1;
+  --border:rgba(214,180,106,.22);
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--navy);
+  color:var(--text);
+  font-family:Inter,sans-serif;
+  line-height:1.8;
+}
+
+.urdu {
+  font-family:'Noto Nastaliq Urdu',serif;
+  line-height:2.5;
+  direction:rtl;
+  text-align:right;
+}
+
+.wrap {
+  width:min(900px,92%);
+  margin:auto;
+}
+
+header {
+  border-bottom:1px solid var(--border);
+  background:#081522;
+}
+
+.nav {
+  min-height:85px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  color:white;
+}
+
+.brand-mark {
+  width:43px;
+  height:43px;
+  border:1px solid var(--gold);
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  color:var(--gold);
+  font-size:25px;
+  font-weight:800;
+}
+
+.brand-name {
+  font-weight:800;
+  letter-spacing:3px;
+}
+
+.brand-tag {
+  font-size:9px;
+  letter-spacing:1px;
+  color:var(--gold);
+}
+
+.btn {
+  display:inline-block;
+  padding:9px 17px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  color:var(--gold);
+  background:transparent;
+  text-decoration:none;
+  font:inherit;
+  cursor:pointer;
+}
+
+.btn:hover {
+  background:var(--navy2);
+}
+
+main {
+  min-height:70vh;
+  padding:55px 0;
+}
+
+.article {
+  background:linear-gradient(145deg,#102438,#0b1b2a);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:clamp(22px,5vw,48px);
+  box-shadow:0 15px 50px rgba(0,0,0,.2);
+}
+
+.eyebrow {
+  color:var(--gold);
+  font-size:12px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.meta {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  color:var(--muted);
+  font-size:13px;
+  margin:15px 0 25px;
+}
+
+h1 {
+  font-size:clamp(27px,5vw,42px);
+  line-height:1.4;
+  margin:15px 0;
+}
+
+.article-body {
+  font-size:17px;
+  color:#e1e7eb;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  margin-top:30px;
+}
+
+.article-body.urdu {
+  font-size:19px;
+}
+
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:35px;
+  padding-top:25px;
+  border-top:1px solid var(--border);
+}
+
+.gold { color:#081522; background:var(--gold); }
+
+.loading,.error {
+  text-align:center;
+  padding:50px 15px;
+  color:var(--muted);
+}
+
+footer {
+  border-top:1px solid var(--border);
+  padding:30px 0;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.footer-brand {
+  color:var(--gold);
+  font-weight:800;
+  letter-spacing:3px;
+}
+
+@media(max-width:500px) {
+  .nav { min-height:75px; }
+  .brand-tag { font-size:8px; }
+  .article-body { font-size:16px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <div class="brand-mark">W</div>
+      <div>
+        <div class="brand-name">W.WRITES</div>
+        <span class="brand-tag">WORDS THAT TOUCH THE WORLD</span>
+      </div>
+    </a>
+
+    <a class="btn" href="index.html">Home</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div id="loading" class="loading">
+    Loading W.Writes article...
+  </div>
+
+  <div id="error" class="error" hidden>
+    <h2>Article Not Found</h2>
+    <p>This article may be unavailable or unpublished.</p>
+    <a class="btn gold" href="index.html">Back to Homepage</a>
+  </div>
+
+  <article class="article" id="article" hidden>
+
+    <div class="eyebrow" id="brandLabel">
+      W.WRITES • WORDS THAT TOUCH THE WORLD
+    </div>
+
+    <div class="meta">
+      <span id="category"></span>
+      <span id="language"></span>
+      <span id="date"></span>
+    </div>
+
+    <h1 id="title"></h1>
+
+    <div class="article-body" id="body"></div>
+
+    <div class="actions">
+      <button class="btn" id="copyBtn">Copy Article</button>
+      <button class="btn gold" id="shareBtn">Share Article</button>
+      <a class="btn" href="index.html">Back Home</a>
+    </div>
+
+  </article>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-brand">W.WRITES</div>
+    <p>Words That Touch the World.</p>
+    <p>A World of Words, Knowledge & Ideas.</p>
+    <p>© <span id="year"></span> W.Writes. All rights reserved.</p>
+  </div>
+</footer>
+
+<script type="module">
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL =
+'https://szfzkihvlshkqhbugwpk.supabase.co';
+
+const SUPABASE_KEY =
+'sb_publishable_LFVdebe2bhscimYCwkIv8Q_FfOU2vFH';
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const $ = id => document.getElementById(id);
+
+$('year').textContent = new Date().getFullYear();
+
+const params = new URLSearchParams(location.search);
+const postId = params.get('id');
+
+function showError() {
+  $('loading').hidden = true;
+  $('article').hidden = true;
+  $('error').hidden = false;
+}
+
+async function loadArticle() {
+
+  if (!postId || postId.length > 100) {
+    showError();
+    return;
+  }
+
+  try {
+
+    const { data, error } = await supabase
+      .from('content')
+      .select('id,category,language,title,body,status,created_at')
+      .eq('id', postId)
+      .eq('status', 'published')
+      .maybeSingle();
+
+    if (error || !data) {
+      console.error('Article loading error:', error);
+      showError();
+      return;
+    }
+
+    const isUrdu = String(data.language || '')
+      .toLowerCase().startsWith('ur');
+
+    const title = data.title || 'W.Writes';
+    const body = data.body || '';
+    const category = data.category || 'W.Writes';
+
+    $('title').textContent = title;
+    $('body').textContent = body;
+    $('category').textContent = category;
+    $('language').textContent = isUrdu ? 'اردو' : 'English';
+
+    $('title').classList.toggle('urdu', isUrdu);
+    $('body').classList.toggle('urdu', isUrdu);
+
+    $('article').dir = 'ltr';
+
+    if (data.created_at) {
+      $('date').textContent =
+        new Date(data.created_at).toLocaleDateString();
+    }
+
+    document.documentElement.lang = isUrdu ? 'ur' : 'en';
+
+    document.title = title + ' | W.Writes';
+
+    const description = body.replace(/\s+/g, ' ').slice(0, 155);
+
+    let meta = document.querySelector(
+      'meta[name="description"]'
+    );
+
+    meta.content = description || title;
+
+    const canonical = document.createElement('link');
+    canonical.rel = 'canonical';
+    canonical.href = location.href;
+    document.head.appendChild(canonical);
+
+    $('loading').hidden = true;
+    $('article').hidden = false;
+
+    $('copyBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(
+          title + '\n\n' + body + '\n\nW.Writes'
+        );
+        alert('Article copied successfully.');
+      } catch {
+        alert('Copy is not available in this browser.');
+      }
+    });
+
+    $('shareBtn').addEventListener('click', async () => {
+      const shareData = {
+        title: title,
+        text: title + '\n\n' + body,
+        url: location.href
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+        } catch {}
+      } else {
+        try {
+          await navigator.clipboard.writeText(
+            title + '\n' + location.href
+          );
+          alert('Article link copied.');
+        } catch {
+          alert('Sharing is not available.');
+        }
+      }
+    });
+
+  } catch (err) {
+    console.error(err);
+    showError();
+  }
+}
+
+loadArticle();
+</script>
+
+</body>
+</html>
+
