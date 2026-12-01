@@ -1,302 +1,287 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08172d">
-<meta name="robots" content="noindex,nofollow">
-<title>W.Writes | Admin Dashboard</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-:root{--navy:#08172d;--navy2:#102746;--gold:#d5b15e;--gold-light:#f0d58e;--white:#f7f7f2;--muted:#b9c4d1;--border:#30445e;--green:#245b48;--red:#9e3e48;--card:#10233e}
-*{box-sizing:border-box}
-body{margin:0;background:var(--navy);color:var(--white);font-family:Inter,Arial,sans-serif;line-height:1.6}
-header{background:linear-gradient(135deg,#102746,#08172d);padding:24px 15px;text-align:center;border-bottom:2px solid var(--gold)}
-.logo{width:90px;height:90px;object-fit:contain;margin-bottom:8px}
-header h1{margin:0;color:var(--gold-light);font-size:30px;letter-spacing:2px}
-header p{margin:7px 0 0;color:var(--muted);font-size:13px}
-.container{max-width:900px;margin:25px auto;padding:15px}
-.panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:20px;box-shadow:0 5px 20px rgba(0,0,0,.15)}
-h2{color:var(--gold-light);margin:0 0 16px;font-size:21px}
-p{color:var(--muted)}
-label{display:block;color:#e0e5eb;font-size:14px;margin-top:10px}
-input,select,textarea{width:100%;padding:13px;margin:7px 0 13px;border-radius:8px;border:1px solid var(--border);background:#091a30;color:white;font-family:inherit;font-size:15px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(213,177,94,.15)}
-select option{background:#091a30;color:white}
-textarea{min-height:170px;resize:vertical;line-height:1.8}
-button{border:0;border-radius:8px;padding:12px 17px;background:var(--gold);color:#10213a;font-weight:700;font-size:14px;cursor:pointer;margin:4px;transition:opacity .2s,transform .2s}
-button:hover:not(:disabled){opacity:.9;transform:translateY(-1px)}
-button:disabled{opacity:.5;cursor:not-allowed}
-button.secondary{background:#304968;color:white}
-button.danger{background:var(--red);color:white}
-button.success{background:var(--green);color:white}
-.hidden{display:none!important}
-.item{background:#142d4b;border:1px solid #30445e;padding:17px;border-radius:10px;margin:13px 0;overflow-wrap:anywhere}
-.item h3{color:var(--gold-light);margin:0 0 8px;font-size:17px}
-.item p{color:#e0e5eb;white-space:pre-wrap;line-height:1.9;margin:10px 0}
-.meta{font-size:12px;color:#b9c4d1;margin-bottom:10px}
-.status{display:inline-block;padding:3px 9px;border-radius:20px;background:#304968;color:white;font-size:11px;margin-left:5px}
-.status.published{background:#245b48}.status.draft{background:#705a29}
-.actions{display:flex;flex-wrap:wrap;gap:5px}
-#message{padding:13px;border-radius:8px;margin:15px 0;display:none;overflow-wrap:anywhere;font-size:14px}
-#message.error{background:#702d38;color:white}#message.success{background:#20543c;color:white}
-.empty{text-align:center;padding:25px 10px;color:var(--muted)}
-.form-note{color:var(--muted);font-size:12px;margin-top:-7px;margin-bottom:12px}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.toolbar p{margin:0;font-size:13px}
-.item-actions{display:flex;gap:6px;flex-wrap:wrap}
-footer{text-align:center;color:#9eacbd;padding:25px 15px;border-top:1px solid var(--border);font-size:12px}
-@media(max-width:600px){.container{padding:10px;margin:15px auto}.panel{padding:16px}header h1{font-size:25px}button{padding:11px 13px}.actions button{flex:1}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#081522">
+  <title>W.Writes Admin | Content Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root{--navy:#081522;--panel:#102638;--gold:#d7b46a;--gold2:#f0d79e;--text:#f5f2e9;--muted:#aab7c1;--line:rgba(215,180,106,.22);--red:#e17b7b;--green:#78c69b}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#18354a 0,transparent 35%),var(--navy);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.6}.wrap{width:min(1100px,94%);margin:auto}
+    header{border-bottom:1px solid var(--line);padding:17px 0}.head{display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;align-items:center;gap:12px}.mark{width:43px;height:43px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font: bold 25px Georgia}.brand strong{letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:10px}
+    main{padding:35px 0 60px}.heading h1{font-size:clamp(25px,4vw,36px);margin:0;color:var(--gold2)}.heading p{margin:4px 0 24px;color:var(--muted);font-size:13px}
+    .panel{background:linear-gradient(145deg,#132b3e,#0d1d2c);border:1px solid var(--line);border-radius:17px;padding:24px;margin-bottom:18px;box-shadow:0 14px 40px #0002}.panel h2{font-size:18px;margin:0 0 18px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field-wrap{display:flex;flex-direction:column;gap:6px}.field-wrap.full{grid-column:1/-1}label{font-size:12px;color:var(--gold2);font-weight:600}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#091a29;color:var(--text);padding:12px 13px;font:inherit;font-size:13px;outline:none}textarea{min-height:190px;resize:vertical;line-height:1.8}input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+    .btn{border:1px solid var(--line);background:transparent;color:var(--gold2);padding:10px 15px;border-radius:999px;cursor:pointer;font-weight:700;font-size:12px}.btn:hover{background:#d7b46a18}.btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#152332;border:0}.btn.danger{color:#ffaaaa;border-color:#e17b7b55}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+    .message{display:none;margin:0 0 16px;padding:11px 13px;border-radius:9px;font-size:12px}.message.show{display:block}.message.error{background:#6b292933;color:#ffb3b3;border:1px solid #e17b7b66}.message.success{background:#245b3d33;color:#a7e6c0;border:1px solid #78c69b66}
+    .topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.content-list{display:grid;gap:10px}.item{border:1px solid var(--line);border-radius:12px;padding:15px;background:#0b1c2b}.item-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.item h3{font-size:14px;margin:0 0 5px}.meta{font-size:10px;color:var(--muted)}.preview{font-size:12px;color:#c0cbd2;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:9px;max-height:75px;overflow:hidden}.tag{font-size:10px;border:1px solid var(--line);color:var(--gold2);padding:3px 8px;border-radius:20px;white-space:nowrap}.hidden{display:none!important}.login-box{max-width:440px;margin:45px auto}.hint{font-size:11px;color:var(--muted);margin-top:12px}.empty{color:var(--muted);text-align:center;padding:25px;border:1px dashed var(--line);border-radius:12px}
+    @media(max-width:600px){.form-grid{grid-template-columns:1fr}.field-wrap.full{grid-column:auto}.panel{padding:17px}.item-head{display:block}.item-head .tag{display:inline-block;margin-top:7px}}
+  </style>
 </head>
 <body>
-<header>
- <img src="wwrites-logo-master.png" alt="W.Writes Logo" class="logo" onerror="this.style.display='none'">
- <h1>W.Writes</h1><p>A World of Words, Knowledge &amp; Ideas.</p><p>Admin Content Management System</p>
-</header>
-<main class="container">
- <section id="login" class="panel">
-  <h2>Admin Login</h2>
-  <form id="loginForm">
-   <label for="email">Email Address</label><input id="email" type="email" placeholder="Your admin email" autocomplete="username" required>
-   <label for="password">Password</label><input id="password" type="password" placeholder="Your password" autocomplete="current-password" required>
-   <button type="submit" id="loginBtn">Login to Dashboard</button>
-  </form>
- </section>
- <section id="dashboard" class="hidden">
-  <div class="panel">
-   <div class="toolbar"><div><h2>Welcome to W.Writes</h2><p>Manage your website content from one place.</p></div>
-    <div class="actions"><button class="secondary" id="refreshBtn" type="button">Refresh Content</button><button class="danger" id="logoutBtn" type="button">Logout</button></div>
-   </div>
-  </div>
-  <div class="panel">
-   <h2 id="formTitle">Add New Content</h2>
-   <form id="contentForm">
-    <input type="hidden" id="contentId">
-    <label for="category">Category</label>
-    <select id="category" required>
-     <option value="Love">Love</option><option value="Sad">Sad Poetry</option><option value="Life">Life Reality</option>
-     <option value="Motivation">Motivation</option><option value="Poetry">Urdu Poetry</option><option value="Islamic">Islamic Words</option>
-     <option value="Stories">Stories</option><option value="Knowledge">Knowledge</option><option value="Education">Education</option>
-     <option value="Medical">Medical</option><option value="Anatomy">Anatomy</option>
-    </select>
-    <label for="language">Language</label><select id="language" required><option value="ur">Urdu</option><option value="en">English</option></select>
-    <label for="title">Title (Optional)</label><input id="title" type="text" maxlength="250" placeholder="Enter content title">
-    <label for="body">Content</label><textarea id="body" required maxlength="50000" placeholder="Write your poetry, article, knowledge, medical information or story here..."></textarea>
-    <p class="form-note">Urdu and English are supported. For Medical content, use English as the primary language and add Urdu clarification only when useful.</p>
-    <label for="status">Publication Status</label><select id="status" required><option value="draft">Draft</option><option value="published">Published</option></select>
-    <div class="actions"><button type="submit" id="saveBtn">Save Content</button><button type="button" class="secondary hidden" id="cancelBtn">Cancel Edit</button></div>
-   </form>
-  </div>
-  <div class="panel"><h2>All Website Content</h2><div id="contentList" aria-live="polite">Loading content...</div></div>
- </section>
- <div id="message" role="status" aria-live="polite"></div>
-</main>
-<footer>© W.Writes | Words That Touch the World.</footer>
-<script>
-"use strict";
-const SUPABASE_URL = "https://szfzkihvlshkqhbugwpk.supabase.co";
-const SUPABASE_KEY = "sb_publishable_LFVdebe2bhscimYCwkIv8Q_FfOU2vFH";
-if (!window.supabase) throw new Error("Supabase library failed to load.");
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-const $ = id => document.getElementById(id);
-let contentCache = [];
-let busy = false;
-let messageTimer = null;
+<header><div class="wrap head"><div class="brand"><div class="mark">W</div><div><strong>W.WRITES</strong><small>ADMIN CONTENT MANAGEMENT SYSTEM</small></div></div><button class="btn hidden" id="logoutBtn" type="button">Log out</button></div></header>
+<main class="wrap">
+  <div class="heading"><h1>Content Management</h1><p>Manage W.Writes articles, poetry, stories and educational content.</p></div>
+  <div id="message" class="message" role="status" aria-live="polite"></div>
 
-function message(text, error=false) {
- const box = $("message");
- box.textContent = text;
- box.className = error ? "error" : "success";
- box.style.display = "block";
- clearTimeout(messageTimer);
- messageTimer = setTimeout(() => { box.style.display = "none"; }, 6000);
-}
-function setBusy(value) {
- busy = value;
- ["loginBtn","saveBtn","refreshBtn","logoutBtn"].forEach(id => {
-  const button = $(id);
-  if (button) button.disabled = value;
- });
-}
-function setLoginVisible(visible) {
- $("login").classList.toggle("hidden", !visible);
- $("dashboard").classList.toggle("hidden", visible);
-}
-function resetForm() {
- $("contentForm").reset();
- $("contentId").value = "";
- $("formTitle").textContent = "Add New Content";
- $("saveBtn").textContent = "Save Content";
- $("cancelBtn").classList.add("hidden");
-}
-async function verifyAdmin() {
- const {data:sessionData,error:sessionError} = await db.auth.getSession();
- if (sessionError) throw sessionError;
- if (!sessionData.session) { setLoginVisible(true); return false; }
- const {data,error} = await db.rpc("is_admin");
- if (error) throw error;
- if (data !== true) {
-  await db.auth.signOut();
-  setLoginVisible(true);
-  message("This account is not authorized as an admin.", true);
-  return false;
- }
- setLoginVisible(false);
- return true;
-}
-async function loadContent() {
- $("contentList").textContent = "Loading content...";
- try {
-  const {data,error} = await db.from("content")
-   .select("id,category,language,title,body,status,created_at,updated_at")
-   .order("created_at", {ascending:false});
-  if (error) throw error;
-  contentCache = data || [];
-  renderContent();
- } catch (err) {
-  console.error("Content loading error:", err);
-  $("contentList").textContent = "Unable to load content: " + err.message;
-  message("Content loading failed. Check the table permissions and RLS policies.", true);
- }
-}
-function renderContent() {
- const list = $("contentList");
- if (!contentCache.length) { list.innerHTML = '<div class="empty">No content added yet.</div>'; return; }
- list.replaceChildren();
- contentCache.forEach(item => {
-  const article = document.createElement("article"); article.className = "item";
-  const heading = document.createElement("h3"); heading.textContent = item.title || item.category || "Untitled";
-  const meta = document.createElement("div"); meta.className = "meta";
-  meta.append(document.createTextNode(`${item.category || ""} | ${item.language || ""} | `));
-  const status = document.createElement("span"); status.className = `status ${item.status || ""}`; status.textContent = item.status || "unknown"; meta.append(status);
-  const body = document.createElement("p"); body.textContent = item.body || "";
-  const actions = document.createElement("div"); actions.className = "item-actions";
-  const edit = document.createElement("button"); edit.type = "button"; edit.textContent = "Edit"; edit.dataset.action = "edit"; edit.dataset.id = String(item.id);
-  const del = document.createElement("button"); del.type = "button"; del.className = "danger"; del.textContent = "Delete"; del.dataset.action = "delete"; del.dataset.id = String(item.id);
-  actions.append(edit, del); article.append(heading, meta, body, actions); list.append(article);
- });
-}
-$("loginForm").addEventListener("submit", async event => {
- event.preventDefault();
- if (busy) return;
- const email = $("email").value.trim();
- const password = $("password").value;
- if (!email || !password) { message("Please enter your email and password.", true); return; }
- setBusy(true); $("loginBtn").textContent = "Logging in...";
- try {
-  const {error} = await db.auth.signInWithPassword({email,password});
-  if (error) throw error;
-  const authorized = await verifyAdmin();
-  if (authorized) { $("password").value = ""; await loadContent(); message("Admin login successful."); }
- } catch (err) {
-  console.error("Login error:", err);
-  try { await db.auth.signOut(); } catch (_) {}
-  setLoginVisible(true);
-  message("Login or admin verification failed: " + err.message, true);
- } finally { setBusy(false); $("loginBtn").textContent = "Login to Dashboard"; }
-});
-$("contentForm").addEventListener("submit", async event => {
- event.preventDefault();
- if (busy) return;
- const id = $("contentId").value;
- const record = {
-  category:$("category").value,
-  language:$("language").value,
-  title:$("title").value.trim() || null,
-  body:$("body").value.trim(),
-  status:$("status").value,
-  updated_at:new Date().toISOString()
- };
- if (!record.body) { message("Please enter content before saving.", true); return; }
- setBusy(true); $("saveBtn").textContent = id ? "Updating..." : "Saving...";
- try {
-  let result;
-  if (id) {
-   result = await db.from("content").update(record).eq("id",id).select("id");
-  } else {
-   result = await db.from("content").insert(record).select("id");
+  <section class="panel login-box" id="loginPanel">
+    <h2>Admin Login</h2>
+    <form id="loginForm">
+      <div class="field-wrap"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" required placeholder="Admin email"></div>
+      <div class="field-wrap" style="margin-top:13px"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Your password"></div>
+      <div class="actions"><button class="btn gold" id="loginBtn" type="submit">Sign in</button></div>
+    </form>
+    <p class="hint">Only an authorized W.Writes administrator can access this dashboard.</p>
+  </section>
+
+  <div id="dashboard" class="hidden">
+    <section class="panel">
+      <div class="topline"><h2 id="formHeading">Add New Content</h2><span class="tag">W.Writes Publisher</span></div>
+      <form id="contentForm">
+        <input type="hidden" id="contentId">
+        <div class="form-grid">
+          <div class="field-wrap"><label for="category">Category</label><select id="category" required>
+            <option value="Love">Love</option><option value="Sad">Sad Poetry</option><option value="Life">Life Reality</option><option value="Motivation">Motivation</option><option value="Poetry">Urdu Poetry</option><option value="Islamic">Islamic Words</option><option value="Stories">Stories</option><option value="Knowledge">Knowledge</option><option value="Education">Education</option><option value="Medical">Medical</option><option value="Anatomy">Anatomy</option>
+          </select></div>
+          <div class="field-wrap"><label for="language">Language</label><select id="language" required><option value="en">English</option><option value="ur">Urdu</option></select></div>
+          <div class="field-wrap full"><label for="title">Title</label><input id="title" type="text" maxlength="250" placeholder="Enter content title"></div>
+          <div class="field-wrap full"><label for="body">Content</label><textarea id="body" maxlength="50000" required placeholder="Write your content here..."></textarea></div>
+          <div class="field-wrap"><label for="status">Publishing Status</label><select id="status" required><option value="draft">Draft</option><option value="published">Published</option></select></div>
+        </div>
+        <div class="actions"><button class="btn gold" id="saveBtn" type="submit">Save Content</button><button class="btn" id="resetBtn" type="button">Clear Form</button></div>
+      </form>
+    </section>
+    <section class="panel">
+      <div class="topline"><h2>All Content</h2><button class="btn" id="refreshBtn" type="button">Refresh List</button></div>
+      <div id="contentList" class="content-list"><div class="empty">Loading content...</div></div>
+    </section>
+  </div>
+</main>
+<script>
+(() => {
+  'use strict';
+  const SUPABASE_URL = 'https://szfzkihvlshkqhbugwpk.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_LFVdebe2bhscimYCwkIv8Q_FfOU2vFH';
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  const $ = id => document.getElementById(id);
+  const loginPanel = $('loginPanel');
+  const dashboard = $('dashboard');
+  const logoutBtn = $('logoutBtn');
+  const messageBox = $('message');
+  let messageTimer;
+
+  function showMessage(message, type='success') {
+    clearTimeout(messageTimer);
+    messageBox.textContent = message;
+    messageBox.className = `message show ${type}`;
+    messageTimer = setTimeout(() => messageBox.className = 'message', 6500);
   }
-  if (result.error) throw result.error;
-  if (!result.data || result.data.length === 0) throw new Error("No record was changed. Check the admin write policy and record permissions.");
-  resetForm();
-  await loadContent();
-  message(id ? "Content updated successfully." : "Content added successfully.");
- } catch (err) {
-  console.error("Save error:", err);
-  message("Unable to save content: " + err.message, true);
- } finally { setBusy(false); $("saveBtn").textContent = $("contentId").value ? "Update Content" : "Save Content"; }
-});
-$("contentList").addEventListener("click", async event => {
- const button = event.target.closest("button[data-action]");
- if (!button || busy) return;
- const id = button.dataset.id;
- const item = contentCache.find(row => String(row.id) === String(id));
- if (!item) { message("Content not found. Refresh the list and try again.", true); return; }
- if (button.dataset.action === "edit") {
-  $("contentId").value = item.id;
-  $("category").value = item.category;
-  $("language").value = item.language;
-  $("title").value = item.title || "";
-  $("body").value = item.body || "";
-  $("status").value = item.status;
-  $("formTitle").textContent = "Edit Content";
-  $("saveBtn").textContent = "Update Content";
-  $("cancelBtn").classList.remove("hidden");
-  $("contentForm").scrollIntoView({behavior:"smooth",block:"start"});
-  return;
- }
- if (button.dataset.action === "delete") {
-  if (!confirm("Permanently delete this content? This cannot be undone.")) return;
-  setBusy(true); button.disabled = true; button.textContent = "Deleting...";
-  try {
-   const {data,error} = await db.from("content").delete().eq("id",id).select("id");
-   if (error) throw error;
-   if (!data || data.length === 0) throw new Error("No record was deleted. Check admin delete permissions.");
-   if (String($("contentId").value) === String(id)) resetForm();
-   await loadContent();
-   message("Content deleted successfully.");
-  } catch (err) {
-   console.error("Delete error:", err);
-   message("Unable to delete content: " + err.message, true);
-   button.disabled = false; button.textContent = "Delete";
-  } finally { setBusy(false); }
- }
-});
-$("cancelBtn").addEventListener("click", resetForm);
-$("refreshBtn").addEventListener("click", async () => {
- if (busy) return;
- setBusy(true);
- try { await loadContent(); message("Content list refreshed."); }
- finally { setBusy(false); }
-});
-$("logoutBtn").addEventListener("click", async () => {
- if (busy || !confirm("Are you sure you want to logout?")) return;
- setBusy(true);
- try {
-  const {error} = await db.auth.signOut();
-  if (error) throw error;
-  resetForm(); contentCache = []; setLoginVisible(true); message("You have logged out successfully.");
- } catch (err) { message("Logout failed: " + err.message, true); }
- finally { setBusy(false); }
-});
-db.auth.onAuthStateChange((event) => {
- if (event === "SIGNED_OUT") {
-  contentCache = []; resetForm(); setLoginVisible(true);
- }
-});
-(async function initialize() {
- try {
-  const authorized = await verifyAdmin();
-  if (authorized) await loadContent();
- } catch (err) {
-  console.error("Initialization error:", err);
-  setLoginVisible(true);
-  message("Admin verification could not be completed: " + err.message, true);
- }
+  function setBusy(button, busy, busyText, normalText) {
+    button.disabled = busy;
+    button.textContent = busy ? busyText : normalText;
+    button.style.opacity = busy ? '.65' : '1';
+  }
+  function showLogin() {
+    loginPanel.classList.remove('hidden');
+    dashboard.classList.add('hidden');
+    logoutBtn.classList.add('hidden');
+  }
+  function showDashboard() {
+    loginPanel.classList.add('hidden');
+    dashboard.classList.remove('hidden');
+    logoutBtn.classList.remove('hidden');
+  }
+  function resetForm() {
+    $('contentForm').reset();
+    $('contentId').value = '';
+    $('formHeading').textContent = 'Add New Content';
+    $('saveBtn').textContent = 'Save Content';
+    $('status').value = 'draft';
+    $('language').value = 'en';
+  }
+
+  async function verifyAdmin() {
+    const { data: sessionData, error: sessionError } = await db.auth.getSession();
+    if (sessionError) throw sessionError;
+    if (!sessionData.session) {
+      showLogin();
+      return false;
+    }
+    const { data, error } = await db.rpc('is_admin');
+    if (error) throw error;
+    if (data !== true) {
+      await db.auth.signOut();
+      showLogin();
+      showMessage('This account is not authorized as a W.Writes administrator.', 'error');
+      return false;
+    }
+    showDashboard();
+    return true;
+  }
+
+  async function loadContent() {
+    $('contentList').innerHTML = '<div class="empty">Loading content...</div>';
+    const { data, error } = await db.from('content')
+      .select('id,category,language,title,body,status,created_at,updated_at')
+      .order('created_at', { ascending: false });
+    if (error) {
+      $('contentList').innerHTML = '<div class="empty">Could not load content. Please refresh and try again.</div>';
+      showMessage(`Unable to load content: ${error.message}`, 'error');
+      return;
+    }
+    if (!data || data.length === 0) {
+      $('contentList').innerHTML = '<div class="empty">No content has been added yet.</div>';
+      return;
+    }
+    $('contentList').innerHTML = data.map(item => {
+      const title = escapeHTML(item.title || 'Untitled content');
+      const body = escapeHTML(item.body || '');
+      const category = escapeHTML(item.category || 'Uncategorized');
+      const status = escapeHTML(item.status || 'draft');
+      const date = item.created_at ? new Date(item.created_at).toLocaleString() : '';
+      return `<article class="item">
+        <div class="item-head"><div><h3>${title}</h3><div class="meta">${category} · ${escapeHTML(item.language || 'en')} · ${date}</div></div><span class="tag">${status}</span></div>
+        <div class="preview">${body}</div>
+        <div class="actions"><button class="btn" type="button" data-edit="${escapeHTML(item.id)}">Edit</button><button class="btn danger" type="button" data-delete="${escapeHTML(item.id)}">Delete</button></div>
+      </article>`;
+    }).join('');
+
+    $('contentList').querySelectorAll('[data-edit]').forEach(button => {
+      button.addEventListener('click', () => {
+        const item = data.find(row => row.id === button.dataset.edit);
+        if (!item) return;
+        $('contentId').value = item.id;
+        $('category').value = item.category || 'Love';
+        $('language').value = item.language || 'en';
+        $('title').value = item.title || '';
+        $('body').value = item.body || '';
+        $('status').value = item.status || 'draft';
+        $('formHeading').textContent = 'Edit Content';
+        $('saveBtn').textContent = 'Update Content';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+    $('contentList').querySelectorAll('[data-delete]').forEach(button => {
+      button.addEventListener('click', async () => {
+        if (!confirm('Delete this content permanently?')) return;
+        button.disabled = true;
+        const { error: deleteError } = await db.from('content').delete().eq('id', button.dataset.delete);
+        if (deleteError) {
+          showMessage(`Delete failed: ${deleteError.message}`, 'error');
+          button.disabled = false;
+          return;
+        }
+        showMessage('Content deleted successfully.');
+        await loadContent();
+      });
+    });
+  }
+
+  function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, ch => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    })[ch]);
+  }
+
+  $('loginForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    const button = $('loginBtn');
+    setBusy(button, true, 'Signing in...', 'Sign in');
+    const { error } = await db.auth.signInWithPassword({
+      email: $('email').value.trim(),
+      password: $('password').value
+    });
+    setBusy(button, false, 'Signing in...', 'Sign in');
+    if (error) {
+      showMessage(`Login failed: ${error.message}`, 'error');
+      return;
+    }
+    try {
+      const allowed = await verifyAdmin();
+      if (allowed) {
+        showMessage('Welcome to W.Writes Admin.');
+        resetForm();
+        await loadContent();
+      }
+    } catch (err) {
+      await db.auth.signOut();
+      showLogin();
+      showMessage(`Admin verification failed: ${err.message}`, 'error');
+    }
+  });
+
+  $('contentForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    const button = $('saveBtn');
+    const id = $('contentId').value;
+    const payload = {
+      category: $('category').value,
+      language: $('language').value,
+      title: $('title').value.trim(),
+      body: $('body').value.trim(),
+      status: $('status').value,
+      updated_at: new Date().toISOString()
+    };
+    if (!payload.body) {
+      showMessage('Please enter the content before saving.', 'error');
+      return;
+    }
+    setBusy(button, true, 'Saving...', id ? 'Update Content' : 'Save Content');
+    let result;
+    if (id) {
+      result = await db.from('content').update(payload).eq('id', id).select('id').maybeSingle();
+    } else {
+      result = await db.from('content').insert(payload).select('id').single();
+    }
+    setBusy(button, false, 'Saving...', id ? 'Update Content' : 'Save Content');
+    if (result.error) {
+      showMessage(`Save failed: ${result.error.message}`, 'error');
+      return;
+    }
+    if (id && !result.data) {
+      showMessage('No row was updated. Please refresh and try again.', 'error');
+      return;
+    }
+    showMessage(id ? 'Content updated successfully.' : 'Content published to the database successfully.');
+    resetForm();
+    await loadContent();
+  });
+
+  $('resetBtn').addEventListener('click', resetForm);
+  $('refreshBtn').addEventListener('click', loadContent);
+  logoutBtn.addEventListener('click', async () => {
+    const { error } = await db.auth.signOut();
+    if (error) {
+      showMessage(`Logout failed: ${error.message}`, 'error');
+      return;
+    }
+    showLogin();
+    resetForm();
+    $('contentList').innerHTML = '';
+    showMessage('You have been logged out.');
+  });
+
+  db.auth.onAuthStateChange((event) => {
+    if (event === 'SIGNED_OUT') {
+      showLogin();
+      resetForm();
+    }
+  });
+
+  (async function init() {
+    try {
+      const allowed = await verifyAdmin();
+      if (allowed) await loadContent();
+    } catch (error) {
+      showLogin();
+      showMessage(`Could not verify admin access: ${error.message}`, 'error');
+    }
+  })();
 })();
 </script>
 </body>
