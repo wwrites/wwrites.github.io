@@ -1,36 +1,11 @@
-
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <url>
-    <loc>https://wwrites.github.io/</loc>
-  </url>
-
-  <url>
-    <loc>https://wwrites.github.io/post.html?id=1c157193-7fa3-43cc-be69-99d6c6828eb6</loc>
-  </url>
-
-  <url>
-    <loc>https://wwrites.github.io/post.html?id=1ed0c1b6-ae7f-4df8-b7b5-dc70962c60cc</loc>
-  </url>
-
-  <url>
-    <loc>https://wwrites.github.io/post.html?id=31293537-7421-47b0-9603-e72c648caaf5</loc>
-  </url>
-
-  <url>
-    <loc>https://wwrites.github.io/post.html?id=93caf5d2-a91b-4a77-b81e-b7b58902aa14</loc>
-  </url>
-
-  <url>
-    <loc>https://wwrites.github.io/post.html?id=cb8b9c61-6d19-4927-bee6-e16473698dae</loc>
-  </url>
-
-  <url>
-    <loc>https://wwrites.github.io/post.html?id=fa3803c7-92d4-43a2-acb8-3aa611e800e3</loc>
-  </url>
-
-  <url>
-    <loc>https://wwrites.github.io/post.html?id=ff9d63b0-f64a-4781-b5a3-f715c2b655be</loc>
-  </url>
-
+  <url><loc>https://wwrites.github.io/</loc></url>
+  <url><loc>https://wwrites.github.io/post.html?id=fc05f03c-a00c-4e59-9a3e-c11965ebfbd2</loc></url>
+  <url><loc>https://wwrites.github.io/post.html?id=1ed0c1b6-ae7f-4df8-b7b5-dc70962c60cc</loc></url>
+  <url><loc>https://wwrites.github.io/post.html?id=31293537-7421-47b0-9603-e72c648caaf5</loc></url>
+  <url><loc>https://wwrites.github.io/post.html?id=1c157193-7fa3-43cc-be69-99d6c6828eb6</loc></url>
+  <url><loc>https://wwrites.github.io/post.html?id=ff9d63b0-f64a-4781-b5a3-f715c2b655be</loc></url>
+  <url><loc>https://wwrites.github.io/post.html?id=93caf5d2-a91b-4a77-b81e-b7b58902aa14</loc></url>
+  <url><loc>https://wwrites.github.io/post.html?id=cb8b9c61-6d19-4927-bee6-e16473698dae</loc></url>
+  <url><loc>https://wwrites.github.io/post.html?id=fa3803c7-92d4-43a2-acb8-3aa611e800e3</loc></url>
 </urlset>
