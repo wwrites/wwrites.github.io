@@ -318,7 +318,7 @@ async function loadArticle() {
     $('title').classList.toggle('urdu', isUrdu);
     $('body').classList.toggle('urdu', isUrdu);
 
-    $('article').dir = 'ltr';
+    $('article').dir = 'auto';
 
     if (data.created_at) {
       $('date').textContent =
