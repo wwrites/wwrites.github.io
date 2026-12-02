@@ -41,6 +41,18 @@
     .notice{font-size:11px;color:var(--muted);text-align:center;margin-top:14px}
     @media(max-width:800px){nav{display:none}.categories{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:repeat(2,1fr)}.about-grid{grid-template-columns:1fr 1fr}}
     @media(max-width:540px){.hero{padding:60px 0 35px}.nav{min-height:68px}.brand-name{font-size:17px}.brand-mark{width:40px;height:40px}.toolbar{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.about-grid{grid-template-columns:1fr}.thought{padding:24px 18px}.categories{gap:7px}.cat{padding:12px 5px;font-size:11px}}
+    .read-more{
+  display:inline-block;
+  margin-top:12px;
+  color:var(--gold2);
+  font-size:12px;
+  font-weight:700;
+  text-decoration:none;
+}
+.read-more:hover{
+  color:var(--gold);
+  text-decoration:underline;
+}
   </style>
 </head>
 <body>
@@ -104,53 +116,102 @@
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
   })[ch]);
 
-  function render() {
-    const term = searchInput.value.trim().toLocaleLowerCase();
-    const lang = languageFilter.value;
-    const filtered = allContent.filter(item => {
-      const categoryMatch = activeCategory === 'All' || item.category === activeCategory;
-      const languageMatch = lang === 'all' || item.language === lang;
-      const text = `${item.title || ''} ${item.body || ''} ${item.category || ''}`.toLocaleLowerCase();
-      return categoryMatch && languageMatch && (!term || text.includes(term));
-    });
-    if (!filtered.length) {
-      grid.innerHTML = '<div class="empty">No published content found. Please check back soon.</div>';
-      return;
-    }
-    grid.innerHTML = filtered.map(item => {
-      const title = escapeHTML(item.title || 'W.Writes');
-      const body = escapeHTML(item.body || '');
-      const isUrdu = item.language === 'ur';
-      const cat = escapeHTML(categoryNames[item.category] || item.category || 'W.Writes');
-      const langLabel = isUrdu ? 'اردو' : 'English';
-      return `<article class="card">
-        <div class="card-top"><span class="pill">${cat}</span><span class="lang">${langLabel}</span></div>
-        <h3 class="${isUrdu ? 'urdu' : ''}">${title}</h3>
-        <div class="body ${isUrdu ? 'urdu' : ''}">${body}</div>
-        <div class="card-actions">
-          <button class="btn" type="button" data-action="copy">Copy</button>
-          <button class="btn" type="button" data-action="share">Share</button>
-        </div>
-      </article>`;
-    }).join('');
-    grid.querySelectorAll('.card').forEach((card, index) => {
-      const item = filtered[index];
-      card.querySelector('[data-action="copy"]').addEventListener('click', async () => {
-        const text = `${item.title || ''}\n\n${item.body || ''}\n\nW.Writes`;
-        try { await navigator.clipboard.writeText(text); alert('Copied successfully.'); }
-        catch { alert('Copy is not available in this browser.'); }
-      });
-      card.querySelector('[data-action="share"]').addEventListener('click', async () => {
-        const text = `${item.title || ''}\n\n${item.body || ''}\n\nW.Writes`;
-        if (navigator.share) {
-          try { await navigator.share({ title: item.title || 'W.Writes', text, url: location.href }); } catch {}
-        } else {
-          try { await navigator.clipboard.writeText(`${text}\n${location.href}`); alert('Share text copied.'); }
-          catch { alert('Sharing is not available in this browser.'); }
-        }
-      });
-    });
+  
+function render() {
+  const term = searchInput.value.trim().toLocaleLowerCase();
+  const lang = languageFilter.value;
+
+  const filtered = allContent.filter(item => {
+    const categoryMatch = activeCategory === 'All' || item.category === activeCategory;
+    const languageMatch = lang === 'all' || item.language === lang;
+    const text = `${item.title || ''} ${item.body || ''} ${item.category || ''}`.toLocaleLowerCase();
+
+    return categoryMatch && languageMatch && (!term || text.includes(term));
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="empty">No published content found. Please check back soon.</div>';
+    return;
   }
+
+  grid.innerHTML = filtered.map(item => {
+    const title = escapeHTML(item.title || 'W.Writes');
+    const bodyText = String(item.body || '');
+    const isLong = bodyText.length > 280;
+
+    let previewText = bodyText;
+
+    if (isLong) {
+      let cutAt = bodyText.lastIndexOf(' ', 280);
+      if (cutAt < 180) cutAt = 280;
+      previewText = bodyText.slice(0, cutAt).trimEnd() + '…';
+    }
+
+    const body = escapeHTML(previewText);
+    const isUrdu = item.language === 'ur';
+    const cat = escapeHTML(categoryNames[item.category] || item.category || 'W.Writes');
+    const langLabel = isUrdu ? 'اردو' : 'English';
+
+    const readMore = isLong && item.id
+      ? `<a class="read-more" href="post.html?id=${encodeURIComponent(item.id)}">Read More →</a>`
+      : '';
+
+    return `<article class="card">
+      <div class="card-top">
+        <span class="pill">${cat}</span>
+        <span class="lang">${langLabel}</span>
+      </div>
+
+      <h3 class="${isUrdu ? 'urdu' : ''}">${title}</h3>
+
+      <div class="body ${isUrdu ? 'urdu' : ''}">${body}</div>
+
+      ${readMore}
+
+      <div class="card-actions">
+        <button class="btn" type="button" data-action="copy">Copy</button>
+        <button class="btn" type="button" data-action="share">Share</button>
+      </div>
+    </article>`;
+  }).join('');
+
+  grid.querySelectorAll('.card').forEach((card, index) => {
+    const item = filtered[index];
+
+    card.querySelector('[data-action="copy"]').addEventListener('click', async () => {
+      const text = `${item.title || ''}\n\n${item.body || ''}\n\nW.Writes`;
+
+      try {
+        await navigator.clipboard.writeText(text);
+        alert('Copied successfully.');
+      } catch {
+        alert('Copy is not available in this browser.');
+      }
+    });
+
+    card.querySelector('[data-action="share"]').addEventListener('click', async () => {
+      const text = `${item.title || ''}\n\n${item.body || ''}\n\nW.Writes`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: item.title || 'W.Writes',
+            text,
+            url: location.href
+          });
+        } catch {}
+      } else {
+        try {
+          await navigator.clipboard.writeText(`${text}\n${location.href}`);
+          alert('Share text copied.');
+        } catch {
+          alert('Sharing is not available in this browser.');
+        }
+      }
+    });
+  });
+}
+
 
   async function loadContent() {
     grid.innerHTML = '<div class="loading">Loading W.Writes content...</div>';
