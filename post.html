@@ -9,6 +9,17 @@
 
 <meta name="theme-color" content="#081522">
 <meta name="description" content="Explore meaningful words, stories, knowledge and ideas at W.Writes.">
+  
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="W.Writes">
+<meta property="og:title" content="W.Writes | Words That Touch the World">
+<meta property="og:description" content="Explore meaningful words, stories, knowledge and ideas at W.Writes.">
+<meta property="og:url" content="https://wwrites.github.io/">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="W.Writes | Words That Touch the World">
+<meta name="twitter:description" content="A World of Words, Knowledge & Ideas.">
+  
 <meta name="robots" content="index, follow">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -325,25 +336,89 @@ async function loadArticle() {
         new Date(data.created_at).toLocaleDateString();
     }
 
-    document.documentElement.lang = isUrdu ? 'ur' : 'en';
+    
+document.documentElement.lang = isUrdu ? 'ur' : 'en';
 
-    document.title = title + ' | W.Writes';
+const pageTitle = title + ' | W.Writes';
+document.title = pageTitle;
 
-    const description = body.replace(/\s+/g, ' ').slice(0, 155);
+const description = body
+  .replace(/\s+/g, ' ')
+  .trim()
+  .slice(0, 155) || title;
 
-    let meta = document.querySelector(
-      'meta[name="description"]'
-    );
+function setMeta(attribute, key, value) {
+  let element = document.querySelector(
+    `meta[${attribute}="${key}"]`
+  );
 
-    meta.content = description || title;
+  if (!element) {
+    element = document.createElement('meta');
+    element.setAttribute(attribute, key);
+    document.head.appendChild(element);
+  }
 
-    const canonical = document.createElement('link');
-    canonical.rel = 'canonical';
-    canonical.href = location.href;
-    document.head.appendChild(canonical);
+  element.setAttribute('content', value);
+}
 
-    $('loading').hidden = true;
-    $('article').hidden = false;
+setMeta('name', 'description', description);
+
+setMeta('property', 'og:type', 'article');
+setMeta('property', 'og:site_name', 'W.Writes');
+setMeta('property', 'og:title', pageTitle);
+setMeta('property', 'og:description', description);
+setMeta('property', 'og:url', location.href);
+
+setMeta('name', 'twitter:card', 'summary');
+setMeta('name', 'twitter:title', pageTitle);
+setMeta('name', 'twitter:description', description);
+setMeta('name', 'twitter:url', location.href);
+
+let canonical = document.querySelector(
+  'link[rel="canonical"]'
+);
+
+if (!canonical) {
+  canonical = document.createElement('link');
+  canonical.rel = 'canonical';
+  document.head.appendChild(canonical);
+}
+
+canonical.href = location.href;
+
+const oldSchema = document.querySelector(
+  'script[type="application/ld+json"]'
+);
+
+if (oldSchema) oldSchema.remove();
+
+const schema = document.createElement('script');
+schema.type = 'application/ld+json';
+
+schema.textContent = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+description: description,
+articleBody: body,
+datePublished: data.created_at || undefined,
+mainEntityOfPage: location.href,
+  author: {
+    '@type': 'Organization',
+    name: 'W.Writes'
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'W.Writes',
+    url: 'https://wwrites.github.io/'
+  }
+});
+
+document.head.appendChild(schema);
+
+$('loading').hidden = true;
+$('article').hidden = false;
+
 
     $('copyBtn').addEventListener('click', async () => {
       try {
