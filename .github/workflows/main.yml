@@ -1,105 +1,89 @@
 
-name: Generate W.Writes Sitemap
+name: Generate W.Writes SEO Pages and Sitemap
 
 on:
   workflow_dispatch:
+
   schedule:
     - cron: "17 0 * * *"
+
+  push:
+    paths:
+      - "generate-articles.js"
+      - "post.html"
+      - ".github/workflows/**"
 
 permissions:
   contents: write
 
 jobs:
-  generate-sitemap:
+  generate-seo:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      - name: Generate sitemap from Supabase
+      - name: Generate static article pages
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
         run: |
+          node generate-articles.js
+
+      - name: Generate sitemap
+        run: |
           node <<'NODE'
           const fs = require('fs');
 
-          async function main() {
-            const base = process.env.SUPABASE_URL;
-            const key = process.env.SUPABASE_PUBLISHABLE_KEY;
+          const manifest = '.generated-articles.json';
 
-            if (!base || !key) {
-              throw new Error('Supabase secrets are missing.');
-            }
-
-            const endpoint = new URL(
-              '/rest/v1/content',
-              base
-            );
-
-            endpoint.searchParams.set('select', 'id');
-            endpoint.searchParams.set('status', 'eq.published');
-
-            const response = await fetch(endpoint, {
-              headers: {
-                apikey: key,
-                Accept: 'application/json'
-              }
-            });
-
-            if (!response.ok) {
-              throw new Error(
-                `Supabase request failed: ${response.status} ${await response.text()}`
-              );
-            }
-
-            const posts = await response.json();
-
-            if (!Array.isArray(posts)) {
-              throw new Error('Unexpected Supabase response.');
-            }
-
-            const urls = [
-              'https://wwrites.github.io/',
-              ...posts.map(post => {
-                if (!post.id) {
-                  throw new Error('An article has no ID.');
-                }
-
-                return `https://wwrites.github.io/post.html?id=${encodeURIComponent(post.id)}`;
-              })
-            ];
-
-            const xml = [
-              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-              ...urls.map(url =>
-                `  <url><loc>${url}</loc></url>`
-              ),
-              '</urlset>',
-              ''
-            ].join('\n');
-
-            fs.writeFileSync('sitemap.xml', xml);
-
-            console.log(`Sitemap generated with ${urls.length} URLs.`);
+          if (!fs.existsSync(manifest)) {
+            throw new Error('Generated articles manifest is missing.');
           }
 
-          main().catch(error => {
-            console.error(error);
-            process.exit(1);
-          });
+          const ids = JSON.parse(fs.readFileSync(manifest, 'utf8'));
+
+          if (!Array.isArray(ids)) {
+            throw new Error('Invalid articles manifest.');
+          }
+
+          const urls = [
+            'https://wwrites.github.io/',
+            ...ids.map(id => {
+              if (!/^[0-9a-f-]{36}$/i.test(id)) {
+                throw new Error(`Invalid article ID: ${id}`);
+              }
+
+              return `https://wwrites.github.io/articles/${id}/`;
+            })
+          ];
+
+          const xml = [
+            '<?xml version="1.0" encoding="UTF-8"?>',
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+            ...urls.map(url =>
+              `  <url><loc>${url}</loc></url>`
+            ),
+            '</urlset>',
+            ''
+          ].join('\n');
+
+          fs.writeFileSync('sitemap.xml', xml);
+
+          console.log(`Sitemap generated with ${urls.length} URLs.`);
           NODE
 
-      - name: Commit updated sitemap
+      - name: Commit generated pages and sitemap
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sitemap.xml
+
+          git add -A -- articles .generated-articles.json sitemap.xml
 
           if git diff --cached --quiet; then
-            echo "Sitemap is already up to date."
+            echo "SEO pages and sitemap are already up to date."
           else
-            git commit -m "Update sitemap automatically"
+            git commit -m "Generate static SEO pages and update sitemap"
             git push
           fi
