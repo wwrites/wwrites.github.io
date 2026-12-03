@@ -397,6 +397,9 @@ W.Writes — الفاظ جو دل میں اتر جائیں۔</div>
 
 
 <script>
+  document.getElementById('year').textContent =
+    new Date().getFullYear();
+
   const copyButton = document.getElementById('copyBtn');
   const shareButton = document.getElementById('shareBtn');
 
@@ -406,7 +409,7 @@ W.Writes — الفاظ جو دل میں اتر جائیں۔</div>
 
     try {
       await navigator.clipboard.writeText(
-        title + '\\n\\n' + body + '\\n\\nW.Writes'
+        title + '\n\n' + body + '\n\nW.Writes'
       );
       alert('Article copied successfully.');
     } catch {
@@ -422,13 +425,15 @@ W.Writes — الفاظ جو دل میں اتر جائیں۔</div>
       try {
         await navigator.share({
           title,
-          text: title + '\\n\\n' + body,
+          text: title + '\n\n' + body,
           url: location.href
         });
       } catch {}
     } else {
       try {
-        await navigator.clipboard.writeText(title + '\\n' + location.href);
+        await navigator.clipboard.writeText(
+          title + '\n' + location.href
+        );
         alert('Article link copied.');
       } catch {
         alert('Sharing is not available.');
