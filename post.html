@@ -285,6 +285,26 @@ $('year').textContent = new Date().getFullYear();
 
 const params = new URLSearchParams(location.search);
 const postId = params.get('id');
+  // Set canonical URL immediately for Google
+const canonicalUrl = new URL(
+  'https://wwrites.github.io/post.html'
+);
+
+if (postId) {
+  canonicalUrl.searchParams.set('id', postId);
+}
+
+let earlyCanonical = document.querySelector(
+  'link[rel="canonical"]'
+);
+
+if (!earlyCanonical) {
+  earlyCanonical = document.createElement('link');
+  earlyCanonical.rel = 'canonical';
+  document.head.appendChild(earlyCanonical);
+}
+
+earlyCanonical.href = canonicalUrl.href;
 
 function showError() {
   $('loading').hidden = true;
@@ -367,7 +387,7 @@ setMeta('property', 'og:type', 'article');
 setMeta('property', 'og:site_name', 'W.Writes');
 setMeta('property', 'og:title', pageTitle);
 setMeta('property', 'og:description', description);
-setMeta('property', 'og:url', location.href);
+setMeta('property', 'og:url', canonicalUrl.href);
 
 setMeta('name', 'twitter:card', 'summary');
 setMeta('name', 'twitter:title', pageTitle);
@@ -384,7 +404,7 @@ if (!canonical) {
   document.head.appendChild(canonical);
 }
 
-canonical.href = location.href;
+canonical.href = canonicalUrl.href;
 
 const oldSchema = document.querySelector(
   'script[type="application/ld+json"]'
@@ -402,7 +422,7 @@ schema.textContent = JSON.stringify({
 description: description,
 articleBody: body,
 datePublished: data.created_at || undefined,
-mainEntityOfPage: location.href,
+mainEntityOfPage: canonicalUrl.href,
   author: {
     '@type': 'Organization',
     name: 'W.Writes'
