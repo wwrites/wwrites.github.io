@@ -39,6 +39,36 @@ function setMeta(html, attribute, key, value) {
   return html.replace('</head>', `  ${tag}\n</head>`);
 }
 
+function extractSEO(body, title) {
+  const text = String(body || '');
+
+  const titleMatch = text.match(/^\s*SEO Title:\s*(.+?)\s*$/im);
+  const descriptionMatch = text.match(/^\s*Meta Description:\s*(.+?)\s*$/im);
+
+  const seoTitle = titleMatch
+    ? titleMatch[1].trim()
+    : title.trim();
+
+  // Remove SEO-only information from the text used to create
+  // automatic descriptions. The original article body is untouched.
+  const cleanText = text
+    .split(/\r?\n/)
+    .filter(line => !/^\s*(SEO Title|Meta Description|Suggested URL Slug|Primary Keyword|Related Keywords)\s*:/i.test(line))
+    .filter(line => !/^\s*---+\s*$/.test(line))
+    .join(' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  const description = descriptionMatch
+    ? descriptionMatch[1].trim()
+    : (cleanText || title).slice(0, 155);
+
+  return {
+    seoTitle,
+    description
+  };
+}
+
 async function fetchPublishedPosts() {
   const endpoint = new URL('/rest/v1/content', SUPABASE_URL);
 
@@ -99,13 +129,14 @@ function buildArticleHTML(template, post) {
   const isUrdu = language === 'ur';
   const url = `${SITE_URL}/${OUTPUT_DIR}/${id}/`;
 
-  const description =
-    body.replace(/\s+/g, ' ').trim().slice(0, 155) || title;
+  const { seoTitle, description } = extractSEO(body, title);
+  const pageTitle = `${seoTitle} | W.Writes`;
 
   const safeTitle = escapeHTML(title);
   const safeBody = escapeHTML(body);
   const safeCategory = escapeHTML(category);
   const safeDescription = escapeHTML(description);
+  const safePageTitle = escapeHTML(pageTitle);
 
   const date = post.created_at
     ? new Date(post.created_at).toLocaleDateString(
@@ -115,7 +146,7 @@ function buildArticleHTML(template, post) {
 
   let html = template;
 
-  // Set document language and title.
+  // Document language and page title.
   html = html.replace(
     /<html\b[^>]*>/i,
     `<html lang="${language}">`
@@ -123,23 +154,23 @@ function buildArticleHTML(template, post) {
 
   html = html.replace(
     /<title>[\s\S]*?<\/title>/i,
-    `<title>${safeTitle} | W.Writes</title>`
+    `<title>${safePageTitle}</title>`
   );
 
   // SEO metadata.
   html = setMeta(html, 'name', 'description', description);
   html = setMeta(html, 'property', 'og:type', 'article');
   html = setMeta(html, 'property', 'og:site_name', 'W.Writes');
-  html = setMeta(html, 'property', 'og:title', `${title} | W.Writes`);
+  html = setMeta(html, 'property', 'og:title', pageTitle);
   html = setMeta(html, 'property', 'og:description', description);
   html = setMeta(html, 'property', 'og:url', url);
 
   html = setMeta(html, 'name', 'twitter:card', 'summary');
-  html = setMeta(html, 'name', 'twitter:title', `${title} | W.Writes`);
+  html = setMeta(html, 'name', 'twitter:title', pageTitle);
   html = setMeta(html, 'name', 'twitter:description', description);
   html = setMeta(html, 'name', 'twitter:url', url);
 
-  // Canonical URL.
+  // Canonical URL for this static article.
   const canonicalTag = `<link rel="canonical" href="${url}">`;
 
   if (/<link\s+rel="canonical"[^>]*>/i.test(html)) {
@@ -151,7 +182,7 @@ function buildArticleHTML(template, post) {
     html = html.replace('</head>', `  ${canonicalTag}\n</head>`);
   }
 
-  // Structured data.
+  // Article structured data.
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -184,27 +215,27 @@ function buildArticleHTML(template, post) {
 
   // Complete static article content.
   const articleHTML = `
-  <article class="article" id="article">
-    <div class="eyebrow">
-      W.WRITES • WORDS THAT TOUCH THE WORLD
-    </div>
+    <article class="article" id="article">
+      <div class="eyebrow">
+        W.WRITES • WORDS THAT TOUCH THE WORLD
+      </div>
 
-    <div class="meta">
-      <span>${safeCategory}</span>
-      <span>${isUrdu ? 'اردو' : 'English'}</span>
-      <span>${escapeHTML(date)}</span>
-    </div>
+      <div class="meta">
+        <span>${safeCategory}</span>
+        <span>${isUrdu ? 'اردو' : 'English'}</span>
+        <span>${escapeHTML(date)}</span>
+      </div>
 
-    <h1 class="${isUrdu ? 'urdu' : ''}">${safeTitle}</h1>
+      <h1 class="${isUrdu ? 'urdu' : ''}">${safeTitle}</h1>
 
-    <div class="article-body ${isUrdu ? 'urdu' : ''}" id="articleBody">${safeBody}</div>
+      <div class="article-body ${isUrdu ? 'urdu' : ''}" id="articleBody">${safeBody}</div>
 
-    <div class="actions">
-      <button class="btn" id="copyBtn">Copy Article</button>
-      <button class="btn gold" id="shareBtn">Share Article</button>
-      <a class="btn" href="/">Back Home</a>
-    </div>
-  </article>`;
+      <div class="actions">
+        <button class="btn" id="copyBtn">Copy Article</button>
+        <button class="btn gold" id="shareBtn">Share Article</button>
+        <a class="btn" href="/">Back Home</a>
+      </div>
+    </article>`;
 
   // Replace the complete main section.
   const mainPattern = /<main\b[^>]*>[\s\S]*?<\/main>/i;
@@ -218,7 +249,7 @@ function buildArticleHTML(template, post) {
     `<main class="wrap">\n${articleHTML}\n</main>`
   );
 
-  // Replace old dynamic Supabase script with static-page controls.
+  // Replace the dynamic Supabase script with static-page controls.
   const modulePattern =
     /<script\b(?=[^>]*\btype=["']module["'])[^>]*>[\s\S]*?<\/script>/i;
 
@@ -227,56 +258,56 @@ function buildArticleHTML(template, post) {
   }
 
   const pageScript = `
-<script>
-  document.getElementById('year').textContent =
-    new Date().getFullYear();
+  <script>
+    document.getElementById('year').textContent =
+      new Date().getFullYear();
 
-  const copyButton = document.getElementById('copyBtn');
-  const shareButton = document.getElementById('shareBtn');
+    const copyButton = document.getElementById('copyBtn');
+    const shareButton = document.getElementById('shareBtn');
 
-  copyButton.addEventListener('click', async () => {
-    const title = document.querySelector('h1').textContent;
-    const body = document.getElementById('articleBody').textContent;
+    copyButton.addEventListener('click', async () => {
+      const title = document.querySelector('h1').textContent;
+      const body = document.getElementById('articleBody').textContent;
 
-    try {
-      await navigator.clipboard.writeText(
-        title + '\\n\\n' + body + '\\n\\nW.Writes'
-      );
-      alert('Article copied successfully.');
-    } catch {
-      alert('Copy is not available in this browser.');
-    }
-  });
-
-  shareButton.addEventListener('click', async () => {
-    const title = document.querySelector('h1').textContent;
-    const body = document.getElementById('articleBody').textContent;
-
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title,
-          text: title + '\\n\\n' + body,
-          url: location.href
-        });
-      } catch {}
-    } else {
       try {
         await navigator.clipboard.writeText(
-          title + '\\n' + location.href
+          title + '\\n\\n' + body + '\\n\\nW.Writes'
         );
-        alert('Article link copied.');
+        alert('Article copied successfully.');
       } catch {
-        alert('Sharing is not available.');
+        alert('Copy is not available in this browser.');
       }
-    }
-  });
-</script>`;
+    });
+
+    shareButton.addEventListener('click', async () => {
+      const title = document.querySelector('h1').textContent;
+      const body = document.getElementById('articleBody').textContent;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title,
+            text: title + '\\n\\n' + body,
+            url: location.href
+          });
+        } catch {}
+      } else {
+        try {
+          await navigator.clipboard.writeText(
+            title + '\\n' + location.href
+          );
+          alert('Article link copied.');
+        } catch {
+          alert('Sharing is not available.');
+        }
+      }
+    });
+  </script>`;
 
   html = html.replace(modulePattern, pageScript);
 
   // Keep internal links pointing to the homepage.
-  html = html.replace(/href="index\.html"/g, 'href="/"');
+    html = html.replace(/href="index\.html"/g, 'href="/"');
 
   // Validate generated article before saving.
   if (!html.includes('id="articleBody"')) {
