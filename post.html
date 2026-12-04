@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,9 +6,9 @@
 
 <title>W.Writes | Words That Touch the World</title>
 
-<meta name="theme-color" content="#081522">
+<meta name="theme-color" content="#064B3B">
 <meta name="description" content="Explore meaningful words, stories, knowledge and ideas at W.Writes.">
-  
+
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="W.Writes">
 <meta property="og:title" content="W.Writes | Words That Touch the World">
@@ -19,176 +18,12 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="W.Writes | Words That Touch the World">
 <meta name="twitter:description" content="A World of Words, Knowledge & Ideas.">
-  
+
 <meta name="robots" content="index, follow">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;500;600&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --navy:#081522;
-  --navy2:#102438;
-  --gold:#d6b46a;
-  --text:#f3f1eb;
-  --muted:#aab6c1;
-  --border:rgba(214,180,106,.22);
-}
-
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  background:var(--navy);
-  color:var(--text);
-  font-family:Inter,sans-serif;
-  line-height:1.8;
-}
-
-.urdu {
-  font-family:'Noto Nastaliq Urdu',serif;
-  line-height:2.5;
-  direction:rtl;
-  text-align:right;
-}
-
-.wrap {
-  width:min(900px,92%);
-  margin:auto;
-}
-
-header {
-  border-bottom:1px solid var(--border);
-  background:#081522;
-}
-
-.nav {
-  min-height:85px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-}
-
-.brand {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  text-decoration:none;
-  color:white;
-}
-
-.brand-mark {
-  width:43px;
-  height:43px;
-  border:1px solid var(--gold);
-  border-radius:12px;
-  display:grid;
-  place-items:center;
-  color:var(--gold);
-  font-size:25px;
-  font-weight:800;
-}
-
-.brand-name {
-  font-weight:800;
-  letter-spacing:3px;
-}
-
-.brand-tag {
-  font-size:9px;
-  letter-spacing:1px;
-  color:var(--gold);
-}
-
-.btn {
-  display:inline-block;
-  padding:9px 17px;
-  border:1px solid var(--border);
-  border-radius:8px;
-  color:var(--gold);
-  background:transparent;
-  text-decoration:none;
-  font:inherit;
-  cursor:pointer;
-}
-
-.btn:hover {
-  background:var(--navy2);
-}
-
-main {
-  min-height:70vh;
-  padding:55px 0;
-}
-
-.article {
-  background:linear-gradient(145deg,#102438,#0b1b2a);
-  border:1px solid var(--border);
-  border-radius:18px;
-  padding:clamp(22px,5vw,48px);
-  box-shadow:0 15px 50px rgba(0,0,0,.2);
-}
-
-.eyebrow {
-  color:var(--gold);
-  font-size:12px;
-  letter-spacing:2px;
-  text-transform:uppercase;
-}
-
-.meta {
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  color:var(--muted);
-  font-size:13px;
-  margin:15px 0 25px;
-}
-
-h1 {
-  font-size:clamp(27px,5vw,42px);
-  line-height:1.4;
-  margin:15px 0;
-}
-
-.article-body {
-  font-size:17px;
-  color:#e1e7eb;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  margin-top:30px;
-}
-
-.article-body.urdu {
-  font-size:19px;
-}
-
-.actions {
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-top:35px;
-  padding-top:25px;
-  border-top:1px solid var(--border);
-}
-
-.gold { color:#081522; background:var(--gold); }
-
-.loading,.error {
-  text-align:center;
-  padding:50px 15px;
-  color:var(--muted);
-}
-
-footer {
-  border-top:1px solid var(--border);
-  padding:30px 0;
-  text-align:center;
-  color:var(--muted);
-  font-size:13px;
-}
 
 <style>
 :root {
@@ -226,7 +61,7 @@ body {
 
 header {
   border-bottom: 1px solid var(--border);
-  background: #064B3B;
+  background: var(--navy);
 }
 
 .nav {
@@ -321,7 +156,7 @@ h1 {
 
 .article-body {
   font-size: 17px;
-  color: #F5F0E6;
+  color: var(--text);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   margin-top: 30px;
@@ -366,7 +201,7 @@ footer {
   letter-spacing: 3px;
 }
 
-@media(max-width:500px) {
+@media (max-width: 500px) {
   .nav {
     min-height: 75px;
   }
@@ -447,6 +282,7 @@ footer {
 </footer>
 
 <script type="module">
+
 import { createClient } from
 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
@@ -464,7 +300,8 @@ $('year').textContent = new Date().getFullYear();
 
 const params = new URLSearchParams(location.search);
 const postId = params.get('id');
-  // Set canonical URL immediately for Google
+
+// Set canonical URL immediately.
 const canonicalUrl = new URL(
   'https://wwrites.github.io/post.html'
 );
@@ -514,7 +351,8 @@ async function loadArticle() {
     }
 
     const isUrdu = String(data.language || '')
-      .toLowerCase().startsWith('ur');
+      .toLowerCase()
+      .startsWith('ur');
 
     const title = data.title || 'W.Writes';
     const body = data.body || '';
@@ -535,102 +373,108 @@ async function loadArticle() {
         new Date(data.created_at).toLocaleDateString();
     }
 
-    
-document.documentElement.lang = isUrdu ? 'ur' : 'en';
+    document.documentElement.lang = isUrdu ? 'ur' : 'en';
 
-const pageTitle = title + ' | W.Writes';
-document.title = pageTitle;
+    const pageTitle = title + ' | W.Writes';
+    document.title = pageTitle;
 
-const description = body
-  .replace(/\s+/g, ' ')
-  .trim()
-  .slice(0, 155) || title;
+    const description = body
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 155) || title;
 
-function setMeta(attribute, key, value) {
-  let element = document.querySelector(
-    `meta[${attribute}="${key}"]`
-  );
+    function setMeta(attribute, key, value) {
 
-  if (!element) {
-    element = document.createElement('meta');
-    element.setAttribute(attribute, key);
-    document.head.appendChild(element);
-  }
+      let element = document.querySelector(
+        `meta[${attribute}="${key}"]`
+      );
 
-  element.setAttribute('content', value);
-}
+      if (!element) {
+        element = document.createElement('meta');
+        element.setAttribute(attribute, key);
+        document.head.appendChild(element);
+      }
 
-setMeta('name', 'description', description);
+      element.setAttribute('content', value);
+    }
 
-setMeta('property', 'og:type', 'article');
-setMeta('property', 'og:site_name', 'W.Writes');
-setMeta('property', 'og:title', pageTitle);
-setMeta('property', 'og:description', description);
-setMeta('property', 'og:url', canonicalUrl.href);
+    setMeta('name', 'description', description);
 
-setMeta('name', 'twitter:card', 'summary');
-setMeta('name', 'twitter:title', pageTitle);
-setMeta('name', 'twitter:description', description);
-setMeta('name', 'twitter:url', location.href);
+    setMeta('property', 'og:type', 'article');
+    setMeta('property', 'og:site_name', 'W.Writes');
+    setMeta('property', 'og:title', pageTitle);
+    setMeta('property', 'og:description', description);
+    setMeta('property', 'og:url', canonicalUrl.href);
 
-let canonical = document.querySelector(
-  'link[rel="canonical"]'
-);
+    setMeta('name', 'twitter:card', 'summary');
+    setMeta('name', 'twitter:title', pageTitle);
+    setMeta('name', 'twitter:description', description);
+    setMeta('name', 'twitter:url', location.href);
 
-if (!canonical) {
-  canonical = document.createElement('link');
-  canonical.rel = 'canonical';
-  document.head.appendChild(canonical);
-}
+    let canonical = document.querySelector(
+      'link[rel="canonical"]'
+    );
 
-canonical.href = canonicalUrl.href;
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
 
-const oldSchema = document.querySelector(
-  'script[type="application/ld+json"]'
-);
+    canonical.href = canonicalUrl.href;
 
-if (oldSchema) oldSchema.remove();
+    const oldSchema = document.querySelector(
+      'script[type="application/ld+json"]'
+    );
 
-const schema = document.createElement('script');
-schema.type = 'application/ld+json';
+    if (oldSchema) {
+      oldSchema.remove();
+    }
 
-schema.textContent = JSON.stringify({
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: title,
-description: description,
-articleBody: body,
-datePublished: data.created_at || undefined,
-mainEntityOfPage: canonicalUrl.href,
-  author: {
-    '@type': 'Organization',
-    name: 'W.Writes'
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: 'W.Writes',
-    url: 'https://wwrites.github.io/'
-  }
-});
+    const schema = document.createElement('script');
+    schema.type = 'application/ld+json';
 
-document.head.appendChild(schema);
+    schema.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: title,
+      description: description,
+      articleBody: body,
+      datePublished: data.created_at || undefined,
+      mainEntityOfPage: canonicalUrl.href,
+      author: {
+        '@type': 'Organization',
+        name: 'W.Writes'
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'W.Writes',
+        url: 'https://wwrites.github.io/'
+      }
+    });
 
-$('loading').hidden = true;
-$('article').hidden = false;
+    document.head.appendChild(schema);
 
+    $('loading').hidden = true;
+    $('article').hidden = false;
 
     $('copyBtn').addEventListener('click', async () => {
+
       try {
         await navigator.clipboard.writeText(
           title + '\n\n' + body + '\n\nW.Writes'
         );
+
         alert('Article copied successfully.');
+
       } catch {
         alert('Copy is not available in this browser.');
       }
+
     });
 
     $('shareBtn').addEventListener('click', async () => {
+
       const shareData = {
         title: title,
         text: title + '\n\n' + body,
@@ -638,30 +482,40 @@ $('article').hidden = false;
       };
 
       if (navigator.share) {
+
         try {
           await navigator.share(shareData);
         } catch {}
+
       } else {
+
         try {
           await navigator.clipboard.writeText(
             title + '\n' + location.href
           );
+
           alert('Article link copied.');
+
         } catch {
           alert('Sharing is not available.');
         }
+
       }
+
     });
 
   } catch (err) {
+
     console.error(err);
     showError();
+
   }
+
 }
 
 loadArticle();
+
 </script>
 
 </body>
 </html>
-
