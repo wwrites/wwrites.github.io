@@ -190,18 +190,197 @@ footer {
   font-size:13px;
 }
 
+<style>
+:root {
+  --navy: #064B3B;
+  --navy2: #0B5A46;
+  --gold: #C5A04A;
+  --text: #F5F0E6;
+  --muted: #D0D9D3;
+  --border: rgba(197,160,74,.30);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--navy);
+  color: var(--text);
+  font-family: Inter, sans-serif;
+  line-height: 1.8;
+}
+
+.urdu {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  line-height: 2.5;
+  direction: rtl;
+  text-align: right;
+}
+
+.wrap {
+  width: min(900px, 92%);
+  margin: auto;
+}
+
+header {
+  border-bottom: 1px solid var(--border);
+  background: #064B3B;
+}
+
+.nav {
+  min-height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: white;
+}
+
+.brand-mark {
+  width: 43px;
+  height: 43px;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.brand-name {
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.brand-tag {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--gold);
+}
+
+.btn {
+  display: inline-block;
+  padding: 9px 17px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--gold);
+  background: transparent;
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--navy2);
+}
+
+main {
+  min-height: 70vh;
+  padding: 55px 0;
+}
+
+.article {
+  background: linear-gradient(145deg, #0B5A46, #064B3B);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: clamp(22px, 5vw, 48px);
+  box-shadow: 0 15px 50px rgba(0,0,0,.2);
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.meta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 13px;
+  margin: 15px 0 25px;
+}
+
+h1 {
+  font-size: clamp(27px, 5vw, 42px);
+  line-height: 1.4;
+  margin: 15px 0;
+}
+
+.article-body {
+  font-size: 17px;
+  color: #F5F0E6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-top: 30px;
+}
+
+.article-body.urdu {
+  font-size: 19px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 35px;
+  padding-top: 25px;
+  border-top: 1px solid var(--border);
+}
+
+.gold {
+  color: #26332E;
+  background: var(--gold);
+}
+
+.loading,
+.error {
+  text-align: center;
+  padding: 50px 15px;
+  color: var(--muted);
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 30px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
 .footer-brand {
-  color:var(--gold);
-  font-weight:800;
-  letter-spacing:3px;
+  color: var(--gold);
+  font-weight: 800;
+  letter-spacing: 3px;
 }
 
 @media(max-width:500px) {
-  .nav { min-height:75px; }
-  .brand-tag { font-size:8px; }
-  .article-body { font-size:16px; }
+  .nav {
+    min-height: 75px;
+  }
+
+  .brand-tag {
+    font-size: 8px;
+  }
+
+  .article-body {
+    font-size: 16px;
+  }
 }
 </style>
+
   <meta name="twitter:url" content="https://wwrites.github.io/articles/3499f40c-2e1c-48e0-b1b4-4e17982485b4/">
   <link rel="canonical" href="https://wwrites.github.io/articles/3499f40c-2e1c-48e0-b1b4-4e17982485b4/">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Welcome to W.Writes | A World of Words, Knowledge & Ideas","description":"Welcome to W.Writes A World of Words, Knowledge & Ideas. Words That Touch the World. More Than Words. A World of Ideas. Welcome to W.Writes — a global medi","articleBody":"Welcome to W.Writes\n\nA World of Words, Knowledge & Ideas.\n\nWords That Touch the World.\n\nMore Than Words. A World of Ideas.\n\nWelcome to W.Writes — a global media, knowledge, and creative content brand built around the power of words, the value of knowledge, and the impact of ideas.\n\nWe believe words can inform minds, inspire hearts, connect people, and create meaningful change. Knowledge opens doors to understanding, while creativity gives ideas the power to reach beyond boundaries.\n\nW.Writes is a place where words, knowledge, education, creativity, and inspiration come together to create something meaningful for the world.\n\nWhat Does W.Writes Mean?\n\nThe letter W represents World, while Writes represents what the world writes, expresses, shares, and communicates.\n\nTogether, W.Writes reflects a world of expression, learning, knowledge, and ideas — bringing meaningful content and perspectives to people across cultures and communities.\n\nWhat We Share\n\nW.Writes brings together a diverse range of content designed to inform, educate, inspire, and connect people.\n\nOur content includes:\n\n- Words & Poetry: Meaningful words, poetry, emotions, and creative expression.\n- Knowledge & Education: Informative articles, educational resources, and learning opportunities.\n- Medical Education: Educational content that supports awareness and understanding through credible information.\n- Islamic Content: Thoughtful reminders, reflections, and meaningful words.\n- Stories & Inspiration: Stories, life lessons, motivation, and ideas that encourage positive thinking.\n\nOur goal is to make knowledge accessible, creativity meaningful, and information valuable.\n\nOur Mission\n\nOur mission is built around four guiding principles:\n\nINFORM — Share meaningful, reliable, and useful information.\n\nEDUCATE — Encourage learning, awareness, and understanding.\n\nINSPIRE — Promote creativity, positive thinking, and meaningful ideas.\n\nCONNECT — Bring people, perspectives, and communities closer through words and knowledge.\n\nWhat We Believe In\n\nAt W.Writes, our work is guided by values that shape everything we create and share:\n\n- Trust & Authenticity: Building trust through honesty and genuine expression.\n- Quality & Excellence: Striving for quality and meaningful content.\n- Knowledge & Accuracy: Respecting facts, learning, and reliable information.\n- Creativity & Originality: Encouraging original ideas and creative expression.\n- Respect & Inclusivity: Welcoming different perspectives with dignity and respect.\n- Transparency & Responsibility: Sharing content thoughtfully and responsibly.\n\nWe believe that meaningful content should not only attract attention but also offer value.\n\nOur Vision\n\nOur vision is to become a globally recognized digital brand that brings words, knowledge, education, and creativity to people around the world.\n\nWe aim to create a trusted platform where ideas are shared, knowledge is valued, creativity is encouraged, and positive impact grows beyond borders.\n\nBe Part of Our World\n\nW.Writes is more than a content platform. It is a growing world of words, knowledge, and ideas.\n\nWe welcome readers, learners, thinkers, and creative minds to explore, learn, share their perspectives, and become part of our journey.\n\nYour thoughts, questions, and feedback matter. Every meaningful question can open the door to new ideas and future learning.\n\nTogether, let us make knowledge stronger, words more meaningful, and ideas more powerful.\n\n---\n\nWelcome to W.Writes.\n\nA World of Words, Knowledge & Ideas.\n\nWords That Touch the World.\n\nW.Writes","mainEntityOfPage":"https://wwrites.github.io/articles/3499f40c-2e1c-48e0-b1b4-4e17982485b4/","author":{"@type":"Organization","name":"W.Writes"},"publisher":{"@type":"Organization","name":"W.Writes","url":"https://wwrites.github.io/"},"datePublished":"2026-12-04T09:51:48.44588+00:00"}</script>

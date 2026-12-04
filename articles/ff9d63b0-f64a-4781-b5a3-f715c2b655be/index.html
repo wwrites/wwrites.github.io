@@ -190,18 +190,197 @@ footer {
   font-size:13px;
 }
 
+<style>
+:root {
+  --navy: #064B3B;
+  --navy2: #0B5A46;
+  --gold: #C5A04A;
+  --text: #F5F0E6;
+  --muted: #D0D9D3;
+  --border: rgba(197,160,74,.30);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--navy);
+  color: var(--text);
+  font-family: Inter, sans-serif;
+  line-height: 1.8;
+}
+
+.urdu {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  line-height: 2.5;
+  direction: rtl;
+  text-align: right;
+}
+
+.wrap {
+  width: min(900px, 92%);
+  margin: auto;
+}
+
+header {
+  border-bottom: 1px solid var(--border);
+  background: #064B3B;
+}
+
+.nav {
+  min-height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: white;
+}
+
+.brand-mark {
+  width: 43px;
+  height: 43px;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.brand-name {
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.brand-tag {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--gold);
+}
+
+.btn {
+  display: inline-block;
+  padding: 9px 17px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--gold);
+  background: transparent;
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--navy2);
+}
+
+main {
+  min-height: 70vh;
+  padding: 55px 0;
+}
+
+.article {
+  background: linear-gradient(145deg, #0B5A46, #064B3B);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: clamp(22px, 5vw, 48px);
+  box-shadow: 0 15px 50px rgba(0,0,0,.2);
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.meta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 13px;
+  margin: 15px 0 25px;
+}
+
+h1 {
+  font-size: clamp(27px, 5vw, 42px);
+  line-height: 1.4;
+  margin: 15px 0;
+}
+
+.article-body {
+  font-size: 17px;
+  color: #F5F0E6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-top: 30px;
+}
+
+.article-body.urdu {
+  font-size: 19px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 35px;
+  padding-top: 25px;
+  border-top: 1px solid var(--border);
+}
+
+.gold {
+  color: #26332E;
+  background: var(--gold);
+}
+
+.loading,
+.error {
+  text-align: center;
+  padding: 50px 15px;
+  color: var(--muted);
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 30px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
 .footer-brand {
-  color:var(--gold);
-  font-weight:800;
-  letter-spacing:3px;
+  color: var(--gold);
+  font-weight: 800;
+  letter-spacing: 3px;
 }
 
 @media(max-width:500px) {
-  .nav { min-height:75px; }
-  .brand-tag { font-size:8px; }
-  .article-body { font-size:16px; }
+  .nav {
+    min-height: 75px;
+  }
+
+  .brand-tag {
+    font-size: 8px;
+  }
+
+  .article-body {
+    font-size: 16px;
+  }
 }
 </style>
+
   <meta name="twitter:url" content="https://wwrites.github.io/articles/ff9d63b0-f64a-4781-b5a3-f715c2b655be/">
   <link rel="canonical" href="https://wwrites.github.io/articles/ff9d63b0-f64a-4781-b5a3-f715c2b655be/">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The Power of Never Giving Up","description":"Every great journey begins with a single step. Success does not come from never falling; it comes from rising every time you fall. Stay patient, keep learn","articleBody":"Every great journey begins with a single step. Success does not come from never falling; it comes from rising every time you fall. Stay patient, keep learning, and never stop believing in yourself.\n\nYour dreams deserve your dedication. Keep moving forward.","mainEntityOfPage":"https://wwrites.github.io/articles/ff9d63b0-f64a-4781-b5a3-f715c2b655be/","author":{"@type":"Organization","name":"W.Writes"},"publisher":{"@type":"Organization","name":"W.Writes","url":"https://wwrites.github.io/"},"datePublished":"2026-12-01T12:36:34.995643+00:00"}</script>
