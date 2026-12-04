@@ -225,20 +225,20 @@ footer {
 
 <main class="wrap">
 
-  <article class="article" id="article">
-    <div class="eyebrow">
-      W.WRITES • WORDS THAT TOUCH THE WORLD
-    </div>
+    <article class="article" id="article">
+      <div class="eyebrow">
+        W.WRITES • WORDS THAT TOUCH THE WORLD
+      </div>
 
-    <div class="meta">
-      <span>Stories</span>
-      <span>اردو</span>
-      <span>27/11/2026</span>
-    </div>
+      <div class="meta">
+        <span>Stories</span>
+        <span>اردو</span>
+        <span>27/11/2026</span>
+      </div>
 
-    <h1 class="urdu">خط — ایک باپ کی خاموش محبت</h1>
+      <h1 class="urdu">خط — ایک باپ کی خاموش محبت</h1>
 
-    <div class="article-body urdu" id="articleBody">آخری خط
+      <div class="article-body urdu" id="articleBody">آخری خط
 
 ایک باپ کی خاموش محبت
 
@@ -378,12 +378,12 @@ footer {
 
 W.Writes — الفاظ جو دل میں اتر جائیں۔</div>
 
-    <div class="actions">
-      <button class="btn" id="copyBtn">Copy Article</button>
-      <button class="btn gold" id="shareBtn">Share Article</button>
-      <a class="btn" href="/">Back Home</a>
-    </div>
-  </article>
+      <div class="actions">
+        <button class="btn" id="copyBtn">Copy Article</button>
+        <button class="btn gold" id="shareBtn">Share Article</button>
+        <a class="btn" href="/">Back Home</a>
+      </div>
+    </article>
 </main>
 
 <footer>
@@ -396,51 +396,51 @@ W.Writes — الفاظ جو دل میں اتر جائیں۔</div>
 </footer>
 
 
-<script>
-  document.getElementById('year').textContent =
-    new Date().getFullYear();
+  <script>
+    document.getElementById('year').textContent =
+      new Date().getFullYear();
 
-  const copyButton = document.getElementById('copyBtn');
-  const shareButton = document.getElementById('shareBtn');
+    const copyButton = document.getElementById('copyBtn');
+    const shareButton = document.getElementById('shareBtn');
 
-  copyButton.addEventListener('click', async () => {
-    const title = document.querySelector('h1').textContent;
-    const body = document.getElementById('articleBody').textContent;
+    copyButton.addEventListener('click', async () => {
+      const title = document.querySelector('h1').textContent;
+      const body = document.getElementById('articleBody').textContent;
 
-    try {
-      await navigator.clipboard.writeText(
-        title + '\n\n' + body + '\n\nW.Writes'
-      );
-      alert('Article copied successfully.');
-    } catch {
-      alert('Copy is not available in this browser.');
-    }
-  });
-
-  shareButton.addEventListener('click', async () => {
-    const title = document.querySelector('h1').textContent;
-    const body = document.getElementById('articleBody').textContent;
-
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title,
-          text: title + '\n\n' + body,
-          url: location.href
-        });
-      } catch {}
-    } else {
       try {
         await navigator.clipboard.writeText(
-          title + '\n' + location.href
+          title + '\n\n' + body + '\n\nW.Writes'
         );
-        alert('Article link copied.');
+        alert('Article copied successfully.');
       } catch {
-        alert('Sharing is not available.');
+        alert('Copy is not available in this browser.');
       }
-    }
-  });
-</script>
+    });
+
+    shareButton.addEventListener('click', async () => {
+      const title = document.querySelector('h1').textContent;
+      const body = document.getElementById('articleBody').textContent;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title,
+            text: title + '\n\n' + body,
+            url: location.href
+          });
+        } catch {}
+      } else {
+        try {
+          await navigator.clipboard.writeText(
+            title + '\n' + location.href
+          );
+          alert('Article link copied.');
+        } catch {
+          alert('Sharing is not available.');
+        }
+      }
+    });
+  </script>
 
 </body>
 </html>
