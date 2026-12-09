@@ -68,11 +68,14 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
         run: |
           python - <<'PY'
           import os
           import re
           import json
+          import time
           import urllib.request
           import urllib.parse
           import xml.etree.ElementTree as ET
@@ -129,46 +132,97 @@ jobs:
 
               offset += batch_size
 
-          root = ET.parse("sitemap.xml").getroot()
-          ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 
-          sitemap_ids = set()
+          max_attempts = 10
+          wait_seconds = 30
+          matched = False
 
-          for item in root.findall("sm:url/sm:loc", ns):
-              url = item.text or ""
-              match = re.search(
-                  r"/articles/([0-9a-f-]{36})/?$",
-                  url,
-                  re.IGNORECASE
-              )
+          for attempt in range(1, max_attempts + 1):
 
-              if match:
-                  sitemap_ids.add(match.group(1).lower())
+              print(f"\nSitemap synchronization attempt {attempt}/{max_attempts}")
 
-          missing = published_ids - sitemap_ids
-          stale = sitemap_ids - published_ids
+              try:
+                  cache_buster = urllib.parse.urlencode({
+                      "health_check": (
+                          f"{os.environ.get('GITHUB_RUN_ID', 'manual')}-"
+                          f"{os.environ.get('GITHUB_RUN_ATTEMPT', '1')}-"
+                          f"{attempt}"
+                      )
+                  })
 
-          print(f"Supabase published articles: {len(published_ids)}")
-          print(f"Sitemap article URLs: {len(sitemap_ids)}")
+                  sitemap_url = (
+                      "https://wwrites.github.io/sitemap.xml?"
+                      + cache_buster
+                  )
 
-          if missing:
-              print("MISSING ARTICLES:")
-              for article_id in sorted(missing):
-                  print(article_id)
+                  request = urllib.request.Request(
+                      sitemap_url,
+                      headers={
+                          "User-Agent": "W.Writes-Health-Monitor",
+                          "Cache-Control": "no-cache, no-store, max-age=0",
+                          "Pragma": "no-cache"
+                      }
+                  )
 
-          if stale:
-              print("STALE SITEMAP ARTICLES:")
-              for article_id in sorted(stale):
-                  print(article_id)
+                  with urllib.request.urlopen(request, timeout=30) as response:
+                      sitemap_data = response.read()
 
-          if missing or stale:
+                  root = ET.fromstring(sitemap_data)
+
+                  sitemap_ids = set()
+
+                  for item in root.findall("sm:url/sm:loc", namespace):
+                      url = item.text or ""
+
+                      match = re.search(
+                          r"/articles/([0-9a-f-]{36})/?$",
+                          url,
+                          re.IGNORECASE
+                      )
+
+                      if match:
+                          sitemap_ids.add(match.group(1).lower())
+
+                  missing = published_ids - sitemap_ids
+                  stale = sitemap_ids - published_ids
+
+                  print(f"Supabase published articles: {len(published_ids)}")
+                  print(f"Sitemap article URLs: {len(sitemap_ids)}")
+
+                  if not missing and not stale:
+                      with open("sitemap.xml", "wb") as file:
+                          file.write(sitemap_data)
+
+                      print("\nSUCCESS: All published articles match the sitemap.")
+                      matched = True
+                      break
+
+                  if missing:
+                      print("MISSING ARTICLES:")
+                      for article_id in sorted(missing):
+                          print(article_id)
+
+                  if stale:
+                      print("STALE SITEMAP ARTICLES:")
+                      for article_id in sorted(stale):
+                          print(article_id)
+
+                  print("Sitemap and Supabase are not synchronized yet.")
+
+              except Exception as error:
+                  print(f"Sitemap check error: {error}")
+
+              if attempt < max_attempts:
+                  print(f"Waiting {wait_seconds} seconds before retry...")
+                  time.sleep(wait_seconds)
+
+          if not matched:
               raise SystemExit(
-                  "FAILED: Supabase and Sitemap do not match."
+                  "FAILED: Supabase and Sitemap did not synchronize "
+                  "after all 10 attempts."
               )
 
-          print(
-              "SUCCESS: All published articles match the sitemap."
-          )
           PY
 
       - name: Check static article pages
@@ -185,7 +239,7 @@ jobs:
           urls = [
               item.text
               for item in root.findall("sm:url/sm:loc", ns)
-              if "/articles/" in item.text
+              if item.text and "/articles/" in item.text
           ]
 
           if not urls:
