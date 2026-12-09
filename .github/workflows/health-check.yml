@@ -64,6 +64,113 @@ jobs:
           print(f"SUCCESS: Valid XML. Total URLs: {len(urls)}")
           PY
 
+      - name: Check Supabase publishing against sitemap
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          python - <<'PY'
+          import os
+          import re
+          import json
+          import urllib.request
+          import urllib.parse
+          import xml.etree.ElementTree as ET
+
+          supabase_url = os.environ.get("SUPABASE_URL", "").rstrip("/")
+          api_key = os.environ.get("SUPABASE_PUBLISHABLE_KEY", "")
+
+          if not supabase_url or not api_key:
+              raise SystemExit("ERROR: Supabase secrets are missing.")
+
+          params = urllib.parse.urlencode({
+              "select": "id",
+              "status": "eq.published",
+              "order": "created_at.desc"
+          })
+
+          endpoint = f"{supabase_url}/rest/v1/content?{params}"
+
+          published_ids = set()
+          offset = 0
+          batch_size = 500
+
+          while True:
+              request = urllib.request.Request(
+                  endpoint,
+                  headers={
+                      "apikey": api_key,
+                      "Authorization": f"Bearer {api_key}",
+                      "Accept": "application/json",
+                      "Range": f"{offset}-{offset + batch_size - 1}"
+                  }
+              )
+
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  batch = json.loads(response.read().decode("utf-8"))
+
+              if not isinstance(batch, list):
+                  raise SystemExit("ERROR: Invalid Supabase response.")
+
+              for post in batch:
+                  article_id = str(post.get("id", "")).lower()
+
+                  if not re.fullmatch(r"[0-9a-f-]{36}", article_id):
+                      raise SystemExit(
+                          f"ERROR: Invalid published article ID: {article_id}"
+                      )
+
+                  published_ids.add(article_id)
+
+              print(f"Fetched {len(published_ids)} published articles.")
+
+              if len(batch) < batch_size:
+                  break
+
+              offset += batch_size
+
+          root = ET.parse("sitemap.xml").getroot()
+          ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+
+          sitemap_ids = set()
+
+          for item in root.findall("sm:url/sm:loc", ns):
+              url = item.text or ""
+              match = re.search(
+                  r"/articles/([0-9a-f-]{36})/?$",
+                  url,
+                  re.IGNORECASE
+              )
+
+              if match:
+                  sitemap_ids.add(match.group(1).lower())
+
+          missing = published_ids - sitemap_ids
+          stale = sitemap_ids - published_ids
+
+          print(f"Supabase published articles: {len(published_ids)}")
+          print(f"Sitemap article URLs: {len(sitemap_ids)}")
+
+          if missing:
+              print("MISSING ARTICLES:")
+              for article_id in sorted(missing):
+                  print(article_id)
+
+          if stale:
+              print("STALE SITEMAP ARTICLES:")
+              for article_id in sorted(stale):
+                  print(article_id)
+
+          if missing or stale:
+              raise SystemExit(
+                  "FAILED: Supabase and Sitemap do not match."
+              )
+
+          print(
+              "SUCCESS: All published articles match the sitemap."
+          )
+          PY
+
       - name: Check static article pages
         run: |
           set -e
@@ -82,8 +189,7 @@ jobs:
           ]
 
           if not urls:
-              print("WARNING: No article URLs found.")
-              raise SystemExit(1)
+              raise SystemExit("ERROR: No article URLs found.")
 
           failures = []
 
@@ -98,7 +204,9 @@ jobs:
                       if response.status != 200:
                           failures.append(f"{url}: HTTP {response.status}")
                       else:
-                          html = response.read().decode("utf-8", errors="replace")
+                          html = response.read().decode(
+                              "utf-8", errors="replace"
+                          )
 
                           if 'id="articleBody"' not in html:
                               failures.append(f"{url}: Article body missing")
@@ -123,4 +231,3 @@ jobs:
         run: |
           echo "W.Writes Automated Health Check completed."
           echo "Check the previous steps for any failures."
-
