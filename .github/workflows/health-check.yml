@@ -1,1 +1,126 @@
 
+name: W.Writes Automated Health Check and Publishing Monitor
+
+on:
+  workflow_dispatch:
+
+  schedule:
+    - cron: "47 0 * * *"
+
+  workflow_run:
+    workflows:
+      - Generate W.Writes SEO Pages and Sitemap
+    types:
+      - completed
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check website homepage
+        run: |
+          set -e
+          STATUS=$(curl -s -L -o /dev/null -w "%{http_code}" https://wwrites.github.io/)
+          echo "Homepage HTTP Status: $STATUS"
+          test "$STATUS" = "200"
+
+      - name: Check sitemap availability
+        run: |
+          set -e
+          curl -fsSL https://wwrites.github.io/sitemap.xml -o sitemap.xml
+          test -s sitemap.xml
+          grep -q '<urlset' sitemap.xml
+          grep -q 'https://wwrites.github.io/' sitemap.xml
+          echo "Sitemap is available and contains the homepage."
+
+      - name: Validate sitemap XML
+        run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+
+          root = ET.parse("sitemap.xml").getroot()
+          namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+
+          urls = [
+              item.text
+              for item in root.findall("sm:url/sm:loc", namespace)
+          ]
+
+          if not urls:
+              raise SystemExit("ERROR: Sitemap contains no URLs.")
+
+          if len(urls) != len(set(urls)):
+              raise SystemExit("ERROR: Duplicate URLs found.")
+
+          for url in urls:
+              if not url.startswith("https://wwrites.github.io/"):
+                  raise SystemExit(f"ERROR: Invalid URL: {url}")
+
+          print(f"SUCCESS: Valid XML. Total URLs: {len(urls)}")
+          PY
+
+      - name: Check static article pages
+        run: |
+          set -e
+
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          import urllib.request
+
+          root = ET.parse("sitemap.xml").getroot()
+          ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+
+          urls = [
+              item.text
+              for item in root.findall("sm:url/sm:loc", ns)
+              if "/articles/" in item.text
+          ]
+
+          if not urls:
+              print("WARNING: No article URLs found.")
+              raise SystemExit(1)
+
+          failures = []
+
+          for url in urls:
+              try:
+                  request = urllib.request.Request(
+                      url,
+                      headers={"User-Agent": "W.Writes-Health-Monitor"}
+                  )
+
+                  with urllib.request.urlopen(request, timeout=20) as response:
+                      if response.status != 200:
+                          failures.append(f"{url}: HTTP {response.status}")
+                      else:
+                          html = response.read().decode("utf-8", errors="replace")
+
+                          if 'id="articleBody"' not in html:
+                              failures.append(f"{url}: Article body missing")
+                          elif "<h1" not in html:
+                              failures.append(f"{url}: Article heading missing")
+                          else:
+                              print(f"OK: {url}")
+
+              except Exception as error:
+                  failures.append(f"{url}: {error}")
+
+          if failures:
+              for failure in failures:
+                  print("FAILED:", failure)
+              raise SystemExit("Publishing health check failed.")
+
+          print(f"SUCCESS: All {len(urls)} article pages passed.")
+          PY
+
+      - name: Health check summary
+        if: always()
+        run: |
+          echo "W.Writes Automated Health Check completed."
+          echo "Check the previous steps for any failures."
+
