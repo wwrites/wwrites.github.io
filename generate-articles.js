@@ -39,33 +39,69 @@ function setMeta(html, attribute, key, value) {
   return html.replace('</head>', `  ${tag}\n</head>`);
 }
 
+// Read SEO information from the beginning of the article body.
+// Remove that information from the text displayed to readers.
 function extractSEO(body, title) {
-  const text = String(body || '');
+  const originalText = String(body || '');
+  const lines = originalText.split(/\r?\n/);
 
-  const titleMatch = text.match(/^\s*SEO Title:\s*(.+?)\s*$/im);
-  const descriptionMatch = text.match(/^\s*Meta Description:\s*(.+?)\s*$/im);
+  const metadata = {};
+  const metadataPattern =
+    /^\s*(SEO Title|Meta Description|Suggested URL Slug|Primary Keyword|Related Keywords)\s*:\s*(.*?)\s*$/i;
 
-  const seoTitle = titleMatch
-    ? titleMatch[1].trim()
-    : title.trim();
+  let index = 0;
 
-  // Remove SEO-only information from the text used to create
-  // automatic descriptions. The original article body is untouched.
-  const cleanText = text
-    .split(/\r?\n/)
-    .filter(line => !/^\s*(SEO Title|Meta Description|Suggested URL Slug|Primary Keyword|Related Keywords)\s*:/i.test(line))
-    .filter(line => !/^\s*---+\s*$/.test(line))
-    .join(' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+  // Ignore blank lines before the metadata block.
+  while (index < lines.length && !lines[index].trim()) {
+    index++;
+  }
 
-  const description = descriptionMatch
-    ? descriptionMatch[1].trim()
-    : (cleanText || title).slice(0, 155);
+  let foundMetadata = false;
+
+  while (index < lines.length) {
+    const match = lines[index].match(metadataPattern);
+
+    if (match) {
+      foundMetadata = true;
+      metadata[match[1].toLowerCase()] = match[2].trim();
+      index++;
+      continue;
+    }
+
+    // Allow blank lines inside the metadata block.
+    if (foundMetadata && !lines[index].trim()) {
+      index++;
+      continue;
+    }
+
+    // Allow an optional separator after the metadata block.
+    if (foundMetadata && /^\s*---+\s*$/.test(lines[index])) {
+      index++;
+      break;
+    }
+
+    break;
+  }
+
+  const cleanBody = foundMetadata
+    ? lines.slice(index).join('\n').replace(/^\s*\n+/, '')
+    : originalText;
+
+  const seoTitle =
+    metadata['seo title'] || String(title || 'W.Writes').trim();
+
+  const description =
+    metadata['meta description'] ||
+    cleanBody
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 155) ||
+    String(title || 'W.Writes');
 
   return {
     seoTitle,
-    description
+    description,
+    cleanBody
   };
 }
 
@@ -129,13 +165,17 @@ function buildArticleHTML(template, post) {
   const isUrdu = language === 'ur';
   const url = `${SITE_URL}/${OUTPUT_DIR}/${id}/`;
 
-  const { seoTitle, description } = extractSEO(body, title);
+  const {
+    seoTitle,
+    description,
+    cleanBody
+  } = extractSEO(body, title);
+
   const pageTitle = `${seoTitle} | W.Writes`;
 
   const safeTitle = escapeHTML(title);
-  const safeBody = escapeHTML(body);
+  const safeBody = escapeHTML(cleanBody);
   const safeCategory = escapeHTML(category);
-  const safeDescription = escapeHTML(description);
   const safePageTitle = escapeHTML(pageTitle);
 
   const date = post.created_at
@@ -188,7 +228,7 @@ function buildArticleHTML(template, post) {
     '@type': 'Article',
     headline: title,
     description,
-    articleBody: body,
+    articleBody: cleanBody,
     mainEntityOfPage: url,
     author: {
       '@type': 'Organization',
@@ -307,7 +347,7 @@ function buildArticleHTML(template, post) {
   html = html.replace(modulePattern, pageScript);
 
   // Keep internal links pointing to the homepage.
-    html = html.replace(/href="index\.html"/g, 'href="/"');
+  html = html.replace(/href="index\.html"/g, 'href="/"');
 
   // Validate generated article before saving.
   if (!html.includes('id="articleBody"')) {
@@ -328,6 +368,11 @@ function buildArticleHTML(template, post) {
 
   if (!html.includes(`href="${url}"`)) {
     throw new Error(`Canonical URL missing for ${id}`);
+  }
+
+  // Ensure SEO metadata is not displayed in the article.
+  if (/SEO Title:|Meta Description:/i.test(cleanBody)) {
+    throw new Error(`SEO metadata was not removed for ${id}`);
   }
 
   return html;
