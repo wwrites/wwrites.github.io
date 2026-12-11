@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>خواب ابھی زندہ ہیں | W.Writes</title>
+
+<meta name="theme-color" content="#064B3B">
+<meta name="description" content="خواب ابھی زندہ ہیں ایک نظم — امید، حوصلے اور زندگی کے نام رات کتنی بھی گہری ہو، سحر آتی ضرور ہے دل میں امید ہو تو راہ بن جاتی ضرور ہے کبھی قدم لڑکھڑائیں تو">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="W.Writes">
+<meta property="og:title" content="خواب ابھی زندہ ہیں | W.Writes">
+<meta property="og:description" content="خواب ابھی زندہ ہیں ایک نظم — امید، حوصلے اور زندگی کے نام رات کتنی بھی گہری ہو، سحر آتی ضرور ہے دل میں امید ہو تو راہ بن جاتی ضرور ہے کبھی قدم لڑکھڑائیں تو">
+<meta property="og:url" content="https://wwrites.github.io/articles/eb35b40c-0655-4642-ab48-ed4fbb09dba0/">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="خواب ابھی زندہ ہیں | W.Writes">
+<meta name="twitter:description" content="خواب ابھی زندہ ہیں ایک نظم — امید، حوصلے اور زندگی کے نام رات کتنی بھی گہری ہو، سحر آتی ضرور ہے دل میں امید ہو تو راہ بن جاتی ضرور ہے کبھی قدم لڑکھڑائیں تو">
+
+<meta name="robots" content="index, follow">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #064B3B;
+  --navy2: #0B5A46;
+  --gold: #C5A04A;
+  --text: #F5F0E6;
+  --muted: #D0D9D3;
+  --border: rgba(197,160,74,.30);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--navy);
+  color: var(--text);
+  font-family: Inter, sans-serif;
+  line-height: 1.8;
+}
+
+.urdu {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  line-height: 2.5;
+  direction: rtl;
+  text-align: right;
+}
+
+.wrap {
+  width: min(900px, 92%);
+  margin: auto;
+}
+
+header {
+  border-bottom: 1px solid var(--border);
+  background: var(--navy);
+}
+
+.nav {
+  min-height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: white;
+}
+
+.brand-mark {
+  width: 43px;
+  height: 43px;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.brand-name {
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.brand-tag {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--gold);
+}
+
+.btn {
+  display: inline-block;
+  padding: 9px 17px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--gold);
+  background: transparent;
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--navy2);
+}
+
+main {
+  min-height: 70vh;
+  padding: 55px 0;
+}
+
+.article {
+  background: linear-gradient(145deg, #0B5A46, #064B3B);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: clamp(22px, 5vw, 48px);
+  box-shadow: 0 15px 50px rgba(0,0,0,.2);
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.meta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 13px;
+  margin: 15px 0 25px;
+}
+
+h1 {
+  font-size: clamp(27px, 5vw, 42px);
+  line-height: 1.4;
+  margin: 15px 0;
+}
+
+.article-body {
+  font-size: 17px;
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-top: 30px;
+}
+
+.article-body.urdu {
+  font-size: 19px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 35px;
+  padding-top: 25px;
+  border-top: 1px solid var(--border);
+}
+
+.gold {
+  color: #26332E;
+  background: var(--gold);
+}
+
+.loading,
+.error {
+  text-align: center;
+  padding: 50px 15px;
+  color: var(--muted);
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 30px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.footer-brand {
+  color: var(--gold);
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+@media (max-width: 500px) {
+  .nav {
+    min-height: 75px;
+  }
+
+  .brand-tag {
+    font-size: 8px;
+  }
+
+  .article-body {
+    font-size: 16px;
+  }
+}
+</style>
+
+  <meta name="twitter:url" content="https://wwrites.github.io/articles/eb35b40c-0655-4642-ab48-ed4fbb09dba0/">
+  <link rel="canonical" href="https://wwrites.github.io/articles/eb35b40c-0655-4642-ab48-ed4fbb09dba0/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"خواب ابھی زندہ ہیں","description":"خواب ابھی زندہ ہیں ایک نظم — امید، حوصلے اور زندگی کے نام رات کتنی بھی گہری ہو، سحر آتی ضرور ہے دل میں امید ہو تو راہ بن جاتی ضرور ہے کبھی قدم لڑکھڑائیں تو","articleBody":"خواب ابھی زندہ ہیں\n\nایک نظم — امید، حوصلے اور زندگی کے نام\n\nرات کتنی بھی گہری ہو، سحر آتی ضرور ہے\nدل میں امید ہو تو راہ بن جاتی ضرور ہے\n\nکبھی قدم لڑکھڑائیں تو ٹھہر جانا نہیں\nمنزلیں ملتی ہیں اُن کو جو ہار مانتے نہیں\n\nکچھ خواب آنکھوں میں رہ کر بھی پکارا کرتے ہیں\nخاموش دل کے اندر بھی ستارے چمکا کرتے ہیں\n\nہر زخم یہ کہتا ہے، ابھی سفر باقی ہے\nہر مشکل کے آگے ایک نیا منظر باقی ہے\n\nنہ وقت سے شکایت، نہ قسمت سے گلہ کرنا\nجو ہاتھ میں ہے آج، اُسی سے راستہ بنانا\n\nاگر گر پڑو تو پھر سے اٹھنے کا ہنر رکھنا\nاندھیروں میں بھی اپنے خوابوں کا اثر رکھنا\n\nدنیا کبھی تمہارے حوصلے کو آزمایے گی\nکبھی تمہاری خاموشی بھی تمہیں رُلائے گی\n\nمگر یاد رکھنا، تمہاری کوشش بے اثر نہیں\nجو دل سے چل پڑے، اُس کا سفر بے ثمر نہیں\n\nنہ ہر کامیابی شور سے دنیا کو بتانا\nکبھی خاموش رہ کر بھی اپنا مقام بنانا\n\nجو آج تمہارے حصے میں محنت کی رات ہے\nممکن ہے کل اُسی کے دامن میں کامیابی کی بات ہے\n\nبس اپنے خوابوں کو مٹنے نہ دینا\nامید کے چراغ کو بجھنے نہ دینا\n\nکہ زندگی کا حسن صرف منزل پانے میں نہیں\nاصل کمال ہے، ہر حال میں آگے بڑھتے رہنے میں\n\nاختتامی پیغام\n\nخواب دیکھنا مت چھوڑو، کوشش کرنا مت چھوڑو، اور خود پر یقین رکھنا مت چھوڑو۔\n\nکیونکہ جب تک امید زندہ ہے، نئے راستوں کا امکان باقی ہے۔\n\nW.Writes — Words That Touch the World.","mainEntityOfPage":"https://wwrites.github.io/articles/eb35b40c-0655-4642-ab48-ed4fbb09dba0/","author":{"@type":"Organization","name":"W.Writes"},"publisher":{"@type":"Organization","name":"W.Writes","url":"https://wwrites.github.io/"},"datePublished":"2026-12-10T17:12:10.753883+00:00"}</script>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/">
+      <div class="brand-mark">W</div>
+      <div>
+        <div class="brand-name">W.WRITES</div>
+        <span class="brand-tag">WORDS THAT TOUCH THE WORLD</span>
+      </div>
+    </a>
+
+    <a class="btn" href="/">Home</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+    <article class="article" id="article">
+      <div class="eyebrow">
+        W.WRITES • WORDS THAT TOUCH THE WORLD
+      </div>
+
+      <div class="meta">
+        <span>Poetry</span>
+        <span>اردو</span>
+        <span>10/12/2026</span>
+      </div>
+
+      <h1 class="urdu">خواب ابھی زندہ ہیں</h1>
+
+      <div class="article-body urdu" id="articleBody">خواب ابھی زندہ ہیں
+
+ایک نظم — امید، حوصلے اور زندگی کے نام
+
+رات کتنی بھی گہری ہو، سحر آتی ضرور ہے
+دل میں امید ہو تو راہ بن جاتی ضرور ہے
+
+کبھی قدم لڑکھڑائیں تو ٹھہر جانا نہیں
+منزلیں ملتی ہیں اُن کو جو ہار مانتے نہیں
+
+کچھ خواب آنکھوں میں رہ کر بھی پکارا کرتے ہیں
+خاموش دل کے اندر بھی ستارے چمکا کرتے ہیں
+
+ہر زخم یہ کہتا ہے، ابھی سفر باقی ہے
+ہر مشکل کے آگے ایک نیا منظر باقی ہے
+
+نہ وقت سے شکایت، نہ قسمت سے گلہ کرنا
+جو ہاتھ میں ہے آج، اُسی سے راستہ بنانا
+
+اگر گر پڑو تو پھر سے اٹھنے کا ہنر رکھنا
+اندھیروں میں بھی اپنے خوابوں کا اثر رکھنا
+
+دنیا کبھی تمہارے حوصلے کو آزمایے گی
+کبھی تمہاری خاموشی بھی تمہیں رُلائے گی
+
+مگر یاد رکھنا، تمہاری کوشش بے اثر نہیں
+جو دل سے چل پڑے، اُس کا سفر بے ثمر نہیں
+
+نہ ہر کامیابی شور سے دنیا کو بتانا
+کبھی خاموش رہ کر بھی اپنا مقام بنانا
+
+جو آج تمہارے حصے میں محنت کی رات ہے
+ممکن ہے کل اُسی کے دامن میں کامیابی کی بات ہے
+
+بس اپنے خوابوں کو مٹنے نہ دینا
+امید کے چراغ کو بجھنے نہ دینا
+
+کہ زندگی کا حسن صرف منزل پانے میں نہیں
+اصل کمال ہے، ہر حال میں آگے بڑھتے رہنے میں
+
+اختتامی پیغام
+
+خواب دیکھنا مت چھوڑو، کوشش کرنا مت چھوڑو، اور خود پر یقین رکھنا مت چھوڑو۔
+
+کیونکہ جب تک امید زندہ ہے، نئے راستوں کا امکان باقی ہے۔
+
+W.Writes — Words That Touch the World.</div>
+
+      <div class="actions">
+        <button class="btn" id="copyBtn">Copy Article</button>
+        <button class="btn gold" id="shareBtn">Share Article</button>
+        <a class="btn" href="/">Back Home</a>
+      </div>
+    </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-brand">W.WRITES</div>
+    <p>Words That Touch the World.</p>
+    <p>A World of Words, Knowledge & Ideas.</p>
+    <p>© <span id="year"></span> W.Writes. All rights reserved.</p>
+  </div>
+</footer>
+
+
+  <script>
+    document.getElementById('year').textContent =
+      new Date().getFullYear();
+
+    const copyButton = document.getElementById('copyBtn');
+    const shareButton = document.getElementById('shareBtn');
+
+    copyButton.addEventListener('click', async () => {
+      const title = document.querySelector('h1').textContent;
+      const body = document.getElementById('articleBody').textContent;
+
+      try {
+        await navigator.clipboard.writeText(
+          title + '\n\n' + body + '\n\nW.Writes'
+        );
+        alert('Article copied successfully.');
+      } catch {
+        alert('Copy is not available in this browser.');
+      }
+    });
+
+    shareButton.addEventListener('click', async () => {
+      const title = document.querySelector('h1').textContent;
+      const body = document.getElementById('articleBody').textContent;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title,
+            text: title + '\n\n' + body,
+            url: location.href
+          });
+        } catch {}
+      } else {
+        try {
+          await navigator.clipboard.writeText(
+            title + '\n' + location.href
+          );
+          alert('Article link copied.');
+        } catch {
+          alert('Sharing is not available.');
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
