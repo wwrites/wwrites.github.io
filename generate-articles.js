@@ -10,6 +10,17 @@ const BATCH_SIZE = 500;
 const OUTPUT_DIR = 'articles';
 const MANIFEST = '.generated-articles.json';
 
+const UUID_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+const SEO_FIELDS = [
+  'SEO Title',
+  'Meta Description',
+  'Suggested URL Slug',
+  'Primary Keyword',
+  'Related Keywords'
+];
+
 function escapeHTML(value) {
   return String(value ?? '').replace(/[&<>"']/g, char => ({
     '&': '&amp;',
@@ -25,12 +36,15 @@ function escapeRegExp(value) {
 }
 
 function setMeta(html, attribute, key, value) {
+  const escapedKey = escapeRegExp(key);
+
   const pattern = new RegExp(
-    `<meta\\s+${attribute}="${escapeRegExp(key)}"\\s+content="[^"]*"\\s*\\/?>`,
+    `<meta\\b(?=[^>]*\\b${attribute}="${escapedKey}")[^>]*>`,
     'i'
   );
 
-  const tag = `<meta ${attribute}="${key}" content="${escapeHTML(value)}">`;
+  const tag =
+    `<meta ${attribute}="${key}" content="${escapeHTML(value)}">`;
 
   if (pattern.test(html)) {
     return html.replace(pattern, tag);
@@ -39,19 +53,19 @@ function setMeta(html, attribute, key, value) {
   return html.replace('</head>', `  ${tag}\n</head>`);
 }
 
-// Read SEO information from the beginning of the article body.
-// Remove that information from the text displayed to readers.
+// Extract SEO metadata from the beginning of the article.
+// Metadata is never displayed in the reader-facing article body.
 function extractSEO(body, title) {
   const originalText = String(body || '');
   const lines = originalText.split(/\r?\n/);
 
   const metadata = {};
+
   const metadataPattern =
     /^\s*(SEO Title|Meta Description|Suggested URL Slug|Primary Keyword|Related Keywords)\s*:\s*(.*?)\s*$/i;
 
   let index = 0;
 
-  // Ignore blank lines before the metadata block.
   while (index < lines.length && !lines[index].trim()) {
     index++;
   }
@@ -68,13 +82,11 @@ function extractSEO(body, title) {
       continue;
     }
 
-    // Allow blank lines inside the metadata block.
     if (foundMetadata && !lines[index].trim()) {
       index++;
       continue;
     }
 
-    // Allow an optional separator after the metadata block.
     if (foundMetadata && /^\s*---+\s*$/.test(lines[index])) {
       index++;
       break;
@@ -83,20 +95,21 @@ function extractSEO(body, title) {
     break;
   }
 
-  const cleanBody = foundMetadata
-    ? lines.slice(index).join('\n').replace(/^\s*\n+/, '')
-    : originalText;
+  const cleanBody = (
+    foundMetadata
+      ? lines.slice(index).join('\n')
+      : originalText
+  ).replace(/^\s*\n+/, '').trim();
 
   const seoTitle =
-    metadata['seo title'] || String(title || 'W.Writes').trim();
+    metadata['seo title'] ||
+    String(title || 'W.Writes').trim();
 
-  const description =
+  const description = (
     metadata['meta description'] ||
-    cleanBody
-      .replace(/\s+/g, ' ')
-      .trim()
-      .slice(0, 155) ||
-    String(title || 'W.Writes');
+    cleanBody.replace(/\s+/g, ' ').trim() ||
+    String(title || 'W.Writes')
+  ).slice(0, 160);
 
   return {
     seoTitle,
@@ -105,13 +118,55 @@ function extractSEO(body, title) {
   };
 }
 
+function validateUUID(id, label = 'Article ID') {
+  if (!UUID_PATTERN.test(String(id || ''))) {
+    throw new Error(`Invalid ${label}: ${id}`);
+  }
+}
+
+function readManifest() {
+  if (!fs.existsSync(MANIFEST)) {
+    return [];
+  }
+
+  let ids;
+
+  try {
+    ids = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
+  } catch {
+    throw new Error('The generated articles manifest contains invalid JSON.');
+  }
+
+  if (!Array.isArray(ids)) {
+    throw new Error('Invalid generated articles manifest: expected an array.');
+  }
+
+  const normalizedIds = ids.map(id => {
+    validateUUID(id, 'ID in manifest');
+    return String(id).toLowerCase();
+  });
+
+  if (new Set(normalizedIds).size !== normalizedIds.length) {
+    throw new Error('Duplicate article IDs found in the manifest.');
+  }
+
+  return normalizedIds;
+}
+
 async function fetchPublishedPosts() {
-  const endpoint = new URL('/rest/v1/content', SUPABASE_URL);
+  let endpoint;
+
+  try {
+    endpoint = new URL('/rest/v1/content', SUPABASE_URL);
+  } catch {
+    throw new Error('SUPABASE_URL is missing or invalid.');
+  }
 
   endpoint.searchParams.set(
     'select',
     'id,category,language,title,body,status,created_at'
   );
+
   endpoint.searchParams.set('status', 'eq.published');
   endpoint.searchParams.set('order', 'created_at.desc');
 
@@ -144,7 +199,9 @@ async function fetchPublishedPosts() {
 
     console.log(`Fetched ${posts.length} published articles...`);
 
-    if (batch.length < BATCH_SIZE) break;
+    if (batch.length < BATCH_SIZE) {
+      break;
+    }
 
     offset += BATCH_SIZE;
   }
@@ -153,16 +210,33 @@ async function fetchPublishedPosts() {
 }
 
 function buildArticleHTML(template, post) {
-  const id = String(post.id);
-  const title = String(post.title || 'W.Writes');
+  const id = String(post.id).toLowerCase();
+
+  validateUUID(id);
+
+  const title = String(post.title || '').trim();
   const body = String(post.body || '');
   const category = String(post.category || 'W.Writes');
+
+  if (!title) {
+    throw new Error(`Article title is missing for ${id}`);
+  }
+
+  if (!body.trim()) {
+    throw new Error(`Article body is empty for ${id}`);
+  }
+
+  if (post.status !== 'published') {
+    throw new Error(`Article is not published: ${id}`);
+  }
 
   const language = String(post.language || 'en')
     .toLowerCase()
     .startsWith('ur') ? 'ur' : 'en';
 
   const isUrdu = language === 'ur';
+  const direction = isUrdu ? 'rtl' : 'ltr';
+
   const url = `${SITE_URL}/${OUTPUT_DIR}/${id}/`;
 
   const {
@@ -171,6 +245,10 @@ function buildArticleHTML(template, post) {
     cleanBody
   } = extractSEO(body, title);
 
+  if (!cleanBody) {
+    throw new Error(`Reader-facing article body is empty for ${id}`);
+  }
+
   const pageTitle = `${seoTitle} | W.Writes`;
 
   const safeTitle = escapeHTML(title);
@@ -178,26 +256,40 @@ function buildArticleHTML(template, post) {
   const safeCategory = escapeHTML(category);
   const safePageTitle = escapeHTML(pageTitle);
 
-  const date = post.created_at
-    ? new Date(post.created_at).toLocaleDateString(
+  let date = '';
+
+  if (post.created_at) {
+    const parsedDate = new Date(post.created_at);
+
+    if (!Number.isNaN(parsedDate.getTime())) {
+      date = parsedDate.toLocaleDateString(
         isUrdu ? 'ur-PK' : 'en-US'
-      )
-    : '';
+      );
+    }
+  }
 
   let html = template;
 
-  // Document language and page title.
-  html = html.replace(
-    /<html\b[^>]*>/i,
-    `<html lang="${language}">`
-  );
+  // Set document language and direction while preserving other attributes.
+  html = html.replace(/<html\b[^>]*>/i, originalTag => {
+    let updatedTag = originalTag
+      .replace(/\s+lang=(["']).*?\1/i, '')
+      .replace(/\s+dir=(["']).*?\1/i, '');
+
+    updatedTag = updatedTag.replace(
+      />$/,
+      ` lang="${language}" dir="${direction}">`
+    );
+
+    return updatedTag;
+  });
 
   html = html.replace(
     /<title>[\s\S]*?<\/title>/i,
     `<title>${safePageTitle}</title>`
   );
 
-  // SEO metadata.
+  // Search and social sharing metadata.
   html = setMeta(html, 'name', 'description', description);
   html = setMeta(html, 'property', 'og:type', 'article');
   html = setMeta(html, 'property', 'og:site_name', 'W.Writes');
@@ -210,17 +302,19 @@ function buildArticleHTML(template, post) {
   html = setMeta(html, 'name', 'twitter:description', description);
   html = setMeta(html, 'name', 'twitter:url', url);
 
-  // Canonical URL for this static article.
-  const canonicalTag = `<link rel="canonical" href="${url}">`;
+  // Remove existing canonical tags and insert exactly one canonical URL.
+  html = html.replace(
+    /<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>\s*/gi,
+    ''
+  );
 
-  if (/<link\s+rel="canonical"[^>]*>/i.test(html)) {
-    html = html.replace(
-      /<link\s+rel="canonical"[^>]*>/i,
-      canonicalTag
-    );
-  } else {
-    html = html.replace('</head>', `  ${canonicalTag}\n</head>`);
-  }
+  const canonicalTag =
+    `<link rel="canonical" href="${url}">`;
+
+  html = html.replace(
+    '</head>',
+    `  ${canonicalTag}\n</head>`
+  );
 
   // Article structured data.
   const schema = {
@@ -229,6 +323,8 @@ function buildArticleHTML(template, post) {
     headline: title,
     description,
     articleBody: cleanBody,
+    inLanguage: language,
+    articleSection: category,
     mainEntityOfPage: url,
     author: {
       '@type': 'Organization',
@@ -242,20 +338,31 @@ function buildArticleHTML(template, post) {
   };
 
   if (post.created_at) {
-    schema.datePublished = post.created_at;
+    const parsedDate = new Date(post.created_at);
+
+    if (!Number.isNaN(parsedDate.getTime())) {
+      schema.datePublished = parsedDate.toISOString();
+    }
   }
 
+  // Prevent article text from breaking the JSON-LD script element.
   const schemaScript = JSON.stringify(schema)
     .replace(/</g, '\\u003c');
+
+  // Remove any old Article JSON-LD block before inserting the new one.
+  html = html.replace(
+    /<script\b(?=[^>]*type=["']application\/ld\+json["'])[^>]*>[\s\S]*?<\/script>\s*/gi,
+    ''
+  );
 
   html = html.replace(
     '</head>',
     `  <script type="application/ld+json">${schemaScript}</script>\n</head>`
   );
 
-  // Complete static article content.
+  // Reader-facing static article content.
   const articleHTML = `
-    <article class="article" id="article">
+    <article class="article" id="article" dir="${direction}">
       <div class="eyebrow">
         W.WRITES • WORDS THAT TOUCH THE WORLD
       </div>
@@ -277,7 +384,6 @@ function buildArticleHTML(template, post) {
       </div>
     </article>`;
 
-  // Replace the complete main section.
   const mainPattern = /<main\b[^>]*>[\s\S]*?<\/main>/i;
 
   if (!mainPattern.test(html)) {
@@ -289,7 +395,7 @@ function buildArticleHTML(template, post) {
     `<main class="wrap">\n${articleHTML}\n</main>`
   );
 
-  // Replace the dynamic Supabase script with static-page controls.
+  // Replace the original dynamic Supabase module with static-page controls.
   const modulePattern =
     /<script\b(?=[^>]*\btype=["']module["'])[^>]*>[\s\S]*?<\/script>/i;
 
@@ -299,8 +405,11 @@ function buildArticleHTML(template, post) {
 
   const pageScript = `
   <script>
-    document.getElementById('year').textContent =
-      new Date().getFullYear();
+    const yearElement = document.getElementById('year');
+
+    if (yearElement) {
+      yearElement.textContent = new Date().getFullYear();
+    }
 
     const copyButton = document.getElementById('copyBtn');
     const shareButton = document.getElementById('shareBtn');
@@ -313,6 +422,7 @@ function buildArticleHTML(template, post) {
         await navigator.clipboard.writeText(
           title + '\\n\\n' + body + '\\n\\nW.Writes'
         );
+
         alert('Article copied successfully.');
       } catch {
         alert('Copy is not available in this browser.');
@@ -336,6 +446,7 @@ function buildArticleHTML(template, post) {
           await navigator.clipboard.writeText(
             title + '\\n' + location.href
           );
+
           alert('Article link copied.');
         } catch {
           alert('Sharing is not available.');
@@ -346,10 +457,9 @@ function buildArticleHTML(template, post) {
 
   html = html.replace(modulePattern, pageScript);
 
-  // Keep internal links pointing to the homepage.
   html = html.replace(/href="index\.html"/g, 'href="/"');
 
-  // Validate generated article before saving.
+  // Final validation before the page is saved.
   if (!html.includes('id="articleBody"')) {
     throw new Error(`Article body missing for ${id}`);
   }
@@ -366,13 +476,21 @@ function buildArticleHTML(template, post) {
     throw new Error(`Old Supabase script remains for ${id}`);
   }
 
-  if (!html.includes(`href="${url}"`)) {
-    throw new Error(`Canonical URL missing for ${id}`);
+  const canonicalCount = (
+    html.match(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/gi) || []
+  ).length;
+
+  if (canonicalCount !== 1 || !html.includes(`href="${url}"`)) {
+    throw new Error(`Canonical URL validation failed for ${id}`);
   }
 
-  // Ensure SEO metadata is not displayed in the article.
-  if (/SEO Title:|Meta Description:/i.test(cleanBody)) {
-    throw new Error(`SEO metadata was not removed for ${id}`);
+  if (
+    new RegExp(
+      `(?:^|\\n)\\s*(${SEO_FIELDS.map(escapeRegExp).join('|')})\\s*:`,
+      'i'
+    ).test(cleanBody)
+  ) {
+    throw new Error(`SEO metadata remains in the article body for ${id}`);
   }
 
   return html;
@@ -383,55 +501,91 @@ async function main() {
     throw new Error('Supabase GitHub secrets are missing.');
   }
 
+  // Validate the existing manifest before changing any generated pages.
+  const previousIds = readManifest();
+
   const template = fs.readFileSync('post.html', 'utf8');
+
+  if (!template.includes('</head>') || !/<main\b/i.test(template)) {
+    throw new Error('The post.html template is incomplete or invalid.');
+  }
+
   const posts = await fetchPublishedPosts();
 
+  // Never delete existing pages because of an empty or unexpected response.
+  if (posts.length === 0) {
+    throw new Error(
+      'No published articles were returned. Existing generated pages and manifest have been preserved.'
+    );
+  }
+
   const currentIds = [];
+  const seenIds = new Set();
 
+  // Validate all records before writing any page.
   for (const post of posts) {
-    const id = String(post.id || '');
+    const id = String(post.id || '').toLowerCase();
 
-    if (!/^[0-9a-f-]{36}$/i.test(id)) {
-      throw new Error(`Invalid article ID: ${id}`);
+    validateUUID(id);
+
+    if (seenIds.has(id)) {
+      throw new Error(`Duplicate published article ID: ${id}`);
     }
 
-    if (!post.title) {
+    seenIds.add(id);
+
+    if (post.status !== 'published') {
+      throw new Error(`Unexpected article status for ${id}`);
+    }
+
+    if (!String(post.title || '').trim()) {
       throw new Error(`Article title is missing for ${id}`);
     }
 
-    const folder = path.join(OUTPUT_DIR, id);
-    const outputFile = path.join(folder, 'index.html');
+    if (!String(post.body || '').trim()) {
+      throw new Error(`Article body is empty for ${id}`);
+    }
 
-    fs.mkdirSync(folder, { recursive: true });
+    currentIds.push(id);
+  }
+
+  // Build and validate every page before writing any output.
+  const generatedPages = [];
+
+  for (const post of posts) {
+    const id = String(post.id).toLowerCase();
 
     const html = buildArticleHTML(template, post);
 
-    fs.writeFileSync(outputFile, html, 'utf8');
-
-    currentIds.push(id);
-
-    console.log(`Generated article: ${post.title} (${id})`);
+    generatedPages.push({
+      id,
+      html,
+      title: String(post.title)
+    });
   }
 
-  // Remove only pages previously created by this generator.
-  let previousIds = [];
+  // Write validated pages using temporary files, then rename them.
+  for (const page of generatedPages) {
+    const folder = path.join(OUTPUT_DIR, page.id);
+    const outputFile = path.join(folder, 'index.html');
+    const temporaryFile = `${outputFile}.tmp`;
 
-  if (fs.existsSync(MANIFEST)) {
-    previousIds = JSON.parse(
-      fs.readFileSync(MANIFEST, 'utf8')
+    fs.mkdirSync(folder, { recursive: true });
+
+    fs.writeFileSync(temporaryFile, page.html, 'utf8');
+    fs.renameSync(temporaryFile, outputFile);
+
+    console.log(
+      `Generated article: ${page.title} (${page.id})`
     );
-
-    if (!Array.isArray(previousIds)) {
-      throw new Error('Invalid generated articles manifest.');
-    }
   }
 
+  // Remove only old pages recorded in the previously validated manifest.
   for (const oldId of previousIds) {
-    if (
-      /^[0-9a-f-]{36}$/i.test(oldId) &&
-      !currentIds.includes(oldId)
-    ) {
-      fs.rmSync(path.join(OUTPUT_DIR, oldId), {
+    if (!seenIds.has(oldId)) {
+      const oldFolder = path.join(OUTPUT_DIR, oldId);
+
+      fs.rmSync(oldFolder, {
         recursive: true,
         force: true
       });
@@ -440,10 +594,16 @@ async function main() {
     }
   }
 
+  // Update the manifest only after successful generation and cleanup.
+  const temporaryManifest = `${MANIFEST}.tmp`;
+
   fs.writeFileSync(
-    MANIFEST,
-    JSON.stringify(currentIds, null, 2) + '\n'
+    temporaryManifest,
+    JSON.stringify(currentIds, null, 2) + '\n',
+    'utf8'
   );
+
+  fs.renameSync(temporaryManifest, MANIFEST);
 
   console.log(
     `SUCCESS: Generated ${currentIds.length} complete static article pages.`
