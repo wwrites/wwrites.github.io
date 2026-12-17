@@ -1,8 +1,7 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-EPP1H5PETB"></script>
   <script>
@@ -45,28 +44,20 @@
       --emerald-dark: #032C24;
       --emerald-soft: #0B5B47;
       --panel: #0A4034;
-
       --gold: #C5A04A;
       --gold-light: #E0C47E;
-
       --ivory: #F5F0E6;
       --white: #FFFFFF;
       --charcoal: #26332E;
-
       --text: #F5F0E6;
       --muted: #B8C8C0;
       --line: rgba(197, 160, 74, .27);
-
       --shadow: 0 18px 50px rgba(0, 0, 0, .23);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -79,23 +70,10 @@
       line-height: 1.7;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
 
-    button,
-    input,
-    select {
-      font: inherit;
-    }
-
-    .wrap {
-      width: min(1160px, 92%);
-      margin: auto;
-    }
-
-    /* HEADER */
+    .wrap { width: min(1160px, 92%); margin: auto; }
 
     header {
       position: sticky;
@@ -114,18 +92,14 @@
       gap: 20px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      flex-shrink: 0;
-    }
+    .brand { display: flex; align-items: center; flex-shrink: 0; }
 
     .brand-logo {
       display: block;
       width: 156px;
       height: 62px;
       object-fit: contain;
-      background: #081522;
+      background: var(--emerald);
       border: 1px solid rgba(197, 160, 74, .5);
       border-radius: 9px;
       padding: 3px;
@@ -139,21 +113,9 @@
       font-size: 13px;
     }
 
-    nav a {
-      transition: color .2s ease;
-    }
+    nav a:hover { color: var(--gold-light); }
 
-    nav a:hover {
-      color: var(--gold-light);
-    }
-
-    .nav-actions {
-      display: flex;
-      gap: 9px;
-      align-items: center;
-    }
-
-    /* BUTTONS */
+    .nav-actions { display: flex; gap: 9px; align-items: center; }
 
     .btn {
       border: 1px solid var(--line);
@@ -167,9 +129,7 @@
       transition: background .2s ease, transform .2s ease;
     }
 
-    .btn:hover {
-      background: rgba(197, 160, 74, .13);
-    }
+    .btn:hover { background: rgba(197, 160, 74, .13); }
 
     .btn:focus-visible,
     .cat:focus-visible,
@@ -185,16 +145,9 @@
       border: 0;
     }
 
-    .btn.gold:hover {
-      transform: translateY(-1px);
-    }
+    .btn.gold:hover { transform: translateY(-1px); }
 
-    /* HERO */
-
-    .hero {
-      padding: 84px 0 54px;
-      text-align: center;
-    }
+    .hero { padding: 84px 0 54px; text-align: center; }
 
     .eyebrow {
       color: var(--gold-light);
@@ -211,9 +164,7 @@
       letter-spacing: -2px;
     }
 
-    .hero h1 span {
-      color: var(--gold-light);
-    }
+    .hero h1 span { color: var(--gold-light); }
 
     .hero p {
       color: var(--muted);
@@ -223,7 +174,6 @@
     }
 
     .hero .urdu {
-      font-family: "Noto Nastaliq Urdu", serif;
       font-size: 20px;
       line-height: 2.2;
       color: var(--gold-light);
@@ -238,20 +188,14 @@
       margin-top: 22px;
     }
 
-    /* GENERAL SECTIONS */
-
-    .section {
-      padding: 48px 0;
-    }
+    .section { padding: 48px 0; }
 
     .section-head {
       text-align: center;
       margin-bottom: 25px;
     }
 
-    .section-head .eyebrow {
-      font-size: 10px;
-    }
+    .section-head .eyebrow { font-size: 10px; }
 
     .section-head h2 {
       font-size: clamp(25px, 4vw, 36px);
@@ -264,8 +208,6 @@
       font-size: 13px;
       margin: 0;
     }
-
-    /* DAILY THOUGHT */
 
     .thought {
       max-width: 850px;
@@ -302,13 +244,10 @@
       line-height: 2.1;
       margin: 12px 0;
       color: var(--ivory);
+      direction: rtl;
     }
 
-    .thought small {
-      color: var(--muted);
-    }
-
-    /* CATEGORIES */
+    .thought small { color: var(--muted); }
 
     .categories {
       display: grid;
@@ -328,15 +267,12 @@
       transition: .2s;
     }
 
-    .cat:hover,
-    .cat.active {
+    .cat:hover, .cat.active {
       border-color: var(--gold);
       background: rgba(197, 160, 74, .14);
       color: var(--gold-light);
       transform: translateY(-2px);
     }
-
-    /* SEARCH AND LANGUAGE FILTER */
 
     .toolbar {
       display: grid;
@@ -355,20 +291,13 @@
       outline: none;
     }
 
-    .field:focus {
-      border-color: var(--gold);
-    }
-
-    .field::placeholder {
-      color: #A6B9AF;
-    }
+    .field:focus { border-color: var(--gold); }
+    .field::placeholder { color: #A6B9AF; }
 
     .field option {
       background: var(--emerald-deep);
       color: var(--ivory);
     }
-
-    /* CONTENT CARDS */
 
     .cards {
       display: grid;
@@ -403,10 +332,7 @@
       border-radius: 30px;
     }
 
-    .lang {
-      font-size: 10px;
-      color: var(--muted);
-    }
+    .lang { font-size: 10px; color: var(--muted); }
 
     .card h3 {
       font-size: 17px;
@@ -428,10 +354,7 @@
       direction: rtl;
     }
 
-    .card .body.urdu,
-    .card h3.urdu {
-      line-height: 2.2;
-    }
+    .card .body.urdu, .card h3.urdu { line-height: 2.2; }
 
     .card-actions {
       display: flex;
@@ -440,10 +363,7 @@
       flex-wrap: wrap;
     }
 
-    .card-actions button {
-      font-size: 11px;
-      padding: 7px 11px;
-    }
+    .card-actions button { font-size: 11px; padding: 7px 11px; }
 
     .read-more {
       display: inline-block;
@@ -451,7 +371,6 @@
       color: var(--gold-light);
       font-size: 12px;
       font-weight: 700;
-      text-decoration: none;
     }
 
     .read-more:hover {
@@ -459,8 +378,7 @@
       text-decoration: underline;
     }
 
-    .empty,
-    .loading {
+    .empty, .loading {
       grid-column: 1 / -1;
       text-align: center;
       padding: 35px;
@@ -468,8 +386,6 @@
       border: 1px dashed var(--line);
       border-radius: 14px;
     }
-
-    /* ABOUT */
 
     .about-grid {
       display: grid;
@@ -496,8 +412,6 @@
       margin: 0;
     }
 
-    /* FOOTER */
-
     footer {
       border-top: 1px solid var(--line);
       padding: 30px 0;
@@ -514,8 +428,11 @@
       font-size: 19px;
     }
 
-    footer p {
-      margin: 5px;
+    footer p { margin: 5px; }
+
+    footer a:hover {
+      color: var(--gold-light);
+      text-decoration: underline;
     }
 
     .notice {
@@ -525,76 +442,37 @@
       margin-top: 14px;
     }
 
-    /* TABLET */
+    html[dir="rtl"] body { text-align: right; }
+
+    html[dir="rtl"] .section-head,
+    html[dir="rtl"] .hero,
+    html[dir="rtl"] .thought,
+    html[dir="rtl"] footer { text-align: center; }
+
+    html[dir="rtl"] .card[dir="ltr"] { text-align: left; }
+    html[dir="rtl"] .card[dir="rtl"] { text-align: right; }
 
     @media (max-width: 800px) {
-      nav {
-        display: none;
-      }
-
-      .categories {
-        grid-template-columns: repeat(3, 1fr);
-      }
-
-      .cards {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .about-grid {
-        grid-template-columns: 1fr 1fr;
-      }
+      nav { display: none; }
+      .categories { grid-template-columns: repeat(3, 1fr); }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { grid-template-columns: 1fr 1fr; }
     }
 
-    /* MOBILE */
-
     @media (max-width: 540px) {
-      .hero {
-        padding: 60px 0 35px;
-      }
-
-      .nav {
-        min-height: 68px;
-      }
-
-      .brand-logo {
-        width: 132px;
-        height: 54px;
-      }
-
-      .toolbar {
-        grid-template-columns: 1fr;
-      }
-
-      .cards {
-        grid-template-columns: 1fr;
-      }
-
-      .about-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .thought {
-        padding: 24px 18px;
-      }
-
-      .categories {
-        gap: 7px;
-      }
-
-      .cat {
-        padding: 12px 5px;
-        font-size: 11px;
-      }
+      .hero { padding: 60px 0 35px; }
+      .nav { min-height: 68px; }
+      .brand-logo { width: 132px; height: 54px; }
+      .toolbar { grid-template-columns: 1fr; }
+      .cards, .about-grid { grid-template-columns: 1fr; }
+      .thought { padding: 24px 18px; }
+      .categories { gap: 7px; }
+      .cat { padding: 12px 5px; font-size: 11px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
         transition-duration: .01ms !important;
       }
     }
@@ -605,7 +483,6 @@
 
 <header>
   <div class="wrap nav">
-
     <a class="brand" href="#home" aria-label="W.Writes home">
       <img
         class="brand-logo"
@@ -616,125 +493,78 @@
     </a>
 
     <nav>
-  <a href="#home">Home</a>
-  <a href="#explore">Explore</a>
-  <a href="#about">About</a>
-  <a href="#contact">Contact</a>
-</nav>
+      <a href="#home">Home</a>
+      <a href="#explore">Explore</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
 
     <div class="nav-actions">
       <button class="btn" id="languageToggle" type="button">اردو</button>
       <a class="btn gold" href="#explore">Explore</a>
     </div>
-
   </div>
 </header>
 
 <main>
-
-  <!-- HERO SECTION -->
-
   <section class="hero wrap" id="home">
-
-    <div
-      class="eyebrow"
+    <div class="eyebrow"
       data-en="A WORLD OF WORDS, KNOWLEDGE & IDEAS"
-      data-ur="الفاظ، علم اور خیالات کی ایک دنیا"
-    >
+      data-ur="الفاظ، علم اور خیالات کی ایک دنیا">
       A WORLD OF WORDS, KNOWLEDGE & IDEAS
     </div>
 
-    <h1>
-      Words That <span>Touch</span><br>
-      the World.
-    </h1>
+    <h1>Words That <span>Touch</span><br>the World.</h1>
 
     <p
       data-en="Discover meaningful words, thoughtful stories, knowledge and ideas that inspire the heart and enlighten the mind."
-      data-ur="ایسے الفاظ، کہانیاں، علم اور خیالات دریافت کریں جو دل کو متاثر اور ذہن کو روشن کریں۔"
-    >
+      data-ur="ایسے الفاظ، کہانیاں، علم اور خیالات دریافت کریں جو دل کو متاثر اور ذہن کو روشن کریں۔">
       Discover meaningful words, thoughtful stories, knowledge and ideas that inspire the heart and enlighten the mind.
     </p>
 
-    <div class="urdu">
-      الفاظ، علم اور خیالات کی ایک دنیا۔
-    </div>
+    <div class="urdu">الفاظ، علم اور خیالات کی ایک دنیا۔</div>
 
     <div class="hero-actions">
-      <a
-        class="btn gold"
-        href="#explore"
-        data-en="Discover Content"
-        data-ur="مواد دریافت کریں"
-      >
+      <a class="btn gold" href="#explore"
+        data-en="Discover Content" data-ur="مواد دریافت کریں">
         Discover Content
       </a>
-
-      <a
-        class="btn"
-        href="#about"
-        data-en="Our Purpose"
-        data-ur="ہمارا مقصد"
-      >
+      <a class="btn" href="#about"
+        data-en="Our Purpose" data-ur="ہمارا مقصد">
         Our Purpose
       </a>
     </div>
-
   </section>
 
-  <!-- DAILY THOUGHT -->
-
   <section class="section wrap">
-
     <div class="section-head">
       <div class="eyebrow">A THOUGHT TO REMEMBER</div>
-
-      <h2
-        data-en="Daily Thought"
-        data-ur="آج کی خوبصورت بات"
-      >
+      <h2 data-en="Daily Thought" data-ur="آج کی خوبصورت بات">
         Daily Thought
       </h2>
     </div>
 
     <div class="thought">
       <div class="label">W.Writes • DAILY THOUGHT</div>
-
-      <p>
-        زندگی خوبصورت تب بنتی ہے جب ہم دوسروں کے لیے آسانیاں پیدا کرتے ہیں۔
-      </p>
-
+      <p>زندگی خوبصورت تب بنتی ہے جب ہم دوسروں کے لیے آسانیاں پیدا کرتے ہیں۔</p>
       <small>Words That Touch the World.</small>
     </div>
-
   </section>
 
-  <!-- EXPLORE CONTENT -->
-
   <section class="section wrap" id="explore">
-
     <div class="section-head">
-
       <div class="eyebrow">EXPLORE THE WORLD OF W.WRITES</div>
-
-      <h2
-        data-en="Explore by Category"
-        data-ur="موضوعات کے لحاظ سے دریافت کریں"
-      >
+      <h2 data-en="Explore by Category" data-ur="موضوعات کے لحاظ سے دریافت کریں">
         Explore by Category
       </h2>
-
       <p
         data-en="Words, knowledge and ideas for every part of life."
-        data-ur="زندگی کے ہر پہلو کے لیے الفاظ، علم اور خیالات۔"
-      >
+        data-ur="زندگی کے ہر پہلو کے لیے الفاظ، علم اور خیالات۔">
         Words, knowledge and ideas for every part of life.
       </p>
-
     </div>
 
     <div class="categories" id="categories">
-
       <button class="cat active" data-cat="All">All</button>
       <button class="cat" data-cat="Love">Love</button>
       <button class="cat" data-cat="Sad">Sad Poetry</button>
@@ -747,28 +577,22 @@
       <button class="cat" data-cat="Education">Education</button>
       <button class="cat" data-cat="Medical">Medical</button>
       <button class="cat" data-cat="Anatomy">Anatomy</button>
-
     </div>
 
     <div class="toolbar">
-
       <input
         class="field"
         id="searchInput"
         type="search"
         placeholder="Search words, titles or content..."
+        aria-label="Search W.Writes content"
       >
 
-      <select
-        class="field"
-        id="languageFilter"
-        aria-label="Filter by language"
-      >
+      <select class="field" id="languageFilter" aria-label="Filter by language">
         <option value="all">All languages</option>
         <option value="en">English</option>
         <option value="ur">Urdu</option>
       </select>
-
     </div>
 
     <div class="cards" id="contentGrid">
@@ -778,97 +602,57 @@
     <div class="notice" id="contentNotice">
       Showing published content from W.Writes.
     </div>
-
   </section>
 
-  <!-- ABOUT W.WRITES -->
-
   <section class="section wrap" id="about">
-
     <div class="section-head">
-
       <div class="eyebrow">OUR PURPOSE</div>
-
-      <h2
-        data-en="More Than Words"
-        data-ur="الفاظ سے بڑھ کر"
-      >
+      <h2 data-en="More Than Words" data-ur="الفاظ سے بڑھ کر">
         More Than Words
       </h2>
-
       <p
         data-en="A thoughtful platform built around meaning, learning and inspiration."
-        data-ur="معنی، سیکھنے اور مثبت سوچ کے گرد قائم ایک بامقصد پلیٹ فارم۔"
-      >
+        data-ur="معنی، سیکھنے اور مثبت سوچ کے گرد قائم ایک بامقصد پلیٹ فارم۔">
         A thoughtful platform built around meaning, learning and inspiration.
       </p>
-
     </div>
 
     <div class="about-grid">
-
       <div class="about-item">
         <h3>Words &amp; Emotion</h3>
-        <p>
-          Poetry, reflections and meaningful expressions that connect with human feelings.
-        </p>
+        <p>Poetry, reflections and meaningful expressions that connect with human feelings.</p>
       </div>
 
       <div class="about-item">
         <h3>Knowledge &amp; Learning</h3>
-        <p>
-          Educational and medical knowledge presented clearly, responsibly and accessibly.
-        </p>
+        <p>Educational and medical knowledge presented clearly, responsibly and accessibly.</p>
       </div>
 
       <div class="about-item">
         <h3>Ideas &amp; Inspiration</h3>
-        <p>
-          Stories, Islamic reflections and ideas that encourage thoughtful living.
-        </p>
+        <p>Stories, Islamic reflections and ideas that encourage thoughtful living.</p>
       </div>
-
     </div>
-
   </section>
-
 </main>
-
-<!-- FOOTER -->
 
 <footer id="contact">
   <div class="wrap">
-
     <div class="footer-brand">W.Writes</div>
-
     <p>Words That Touch the World.</p>
-
     <p>A World of Words, Knowledge &amp; Ideas.</p>
 
     <div class="footer-contact">
-      <p>
-        <a href="mailto:wwrts57@gmail.com">Contact Us</a>
-      </p>
-
-      <p>
-        <a href="mailto:wwrts57@gmail.com">wwrts57@gmail.com</a>
-      </p>
+      <p><a href="mailto:wwrts57@gmail.com">Contact Us</a></p>
+      <p><a href="mailto:wwrts57@gmail.com">wwrts57@gmail.com</a></p>
     </div>
 
-    <p>
-      © <span id="year"></span> W.Writes. All rights reserved.
-    </p>
-
+    <p>© <span id="year"></span> W.Writes. All rights reserved.</p>
   </div>
 </footer>
 
-<!-- CONTENT SYSTEM -->
-
 <script type="module">
-
-  import {
-    createClient
-  } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+  import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
   const SUPABASE_URL = 'https://szfzkihvlshkqhbugwpk.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_LFVdebe2bhscimYCwkIv8Q_FfOU2vFH';
@@ -898,25 +682,84 @@
     Anatomy: 'Anatomy'
   };
 
-  const escapeHTML = value =>
-    String(value ?? '').replace(/[&<>"']/g, ch => ({
+  const SEO_LABELS = [
+    'SEO Title:',
+    'Meta Description:',
+    'Suggested URL Slug:',
+    'Primary Keyword:',
+    'Related Keywords:'
+  ];
+
+  function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, ch => ({
       '&': '&amp;',
       '<': '&lt;',
       '>': '&gt;',
       '"': '&quot;',
       "'": '&#39;'
     })[ch]);
+  }
 
+  /*
+    Read the SEO metadata only when the complete five-line
+    metadata block is at the very beginning of the article.
+    The metadata is removed from public-facing article text.
+  */
+  function extractSEO(body) {
+    const original = String(body ?? '').replace(/\r\n/g, '\n');
+    const lines = original.trimStart().split('\n');
 
-  /* RENDER CONTENT */
+    if (!lines[0] || !lines[0].trim().startsWith(SEO_LABELS[0])) {
+      return {
+        seo: {},
+        cleanBody: original.trim()
+      };
+    }
+
+    const seo = {};
+    let index = 0;
+
+    for (const label of SEO_LABELS) {
+      while (index < lines.length && !lines[index].trim()) {
+        index++;
+      }
+
+      const line = lines[index]?.trim() || '';
+
+      if (!line.startsWith(label)) {
+        return {
+          seo: {},
+          cleanBody: original.trim()
+        };
+      }
+
+      seo[label] = line.slice(label.length).trim();
+      index++;
+    }
+
+    while (index < lines.length && !lines[index].trim()) {
+      index++;
+    }
+
+    return {
+      seo,
+      cleanBody: lines.slice(index).join('\n').trim()
+    };
+  }
+
+  function articleURL(item) {
+    if (!item.id) {
+      return 'https://wwrites.github.io/';
+    }
+
+    return `https://wwrites.github.io/articles/${encodeURIComponent(item.id)}/`;
+  }
 
   function render() {
-
     const term = searchInput.value.trim().toLocaleLowerCase();
     const lang = languageFilter.value;
 
     const filtered = allContent.filter(item => {
-
       const categoryMatch =
         activeCategory === 'All' ||
         item.category === activeCategory;
@@ -925,193 +768,125 @@
         lang === 'all' ||
         item.language === lang;
 
-      const text = `
+      const searchableText = `
         ${item.title || ''}
-        ${item.body || ''}
+        ${item.cleanBody || ''}
         ${item.category || ''}
       `.toLocaleLowerCase();
 
-      return (
-        categoryMatch &&
+      return categoryMatch &&
         languageMatch &&
-        (!term || text.includes(term))
-      );
-
+        (!term || searchableText.includes(term));
     });
 
-
     if (!filtered.length) {
-
       grid.innerHTML =
         '<div class="empty">No published content found. Please check back soon.</div>';
-
       return;
     }
 
-
     grid.innerHTML = filtered.map(item => {
-
       const title = escapeHTML(item.title || 'W.Writes');
-
-      const bodyText = String(item.body || '');
-
+      const bodyText = String(item.cleanBody || '');
       const isLong = bodyText.length > 280;
 
       let previewText = bodyText;
 
       if (isLong) {
-
         let cutAt = bodyText.lastIndexOf(' ', 280);
 
         if (cutAt < 180) {
           cutAt = 280;
         }
 
-        previewText =
-          bodyText.slice(0, cutAt).trimEnd() + '…';
-
+        previewText = bodyText.slice(0, cutAt).trimEnd() + '…';
       }
 
       const body = escapeHTML(previewText);
-
       const isUrdu = item.language === 'ur';
 
       const cat = escapeHTML(
-        categoryNames[item.category] ||
-        item.category ||
-        'W.Writes'
+        categoryNames[item.category] || item.category || 'W.Writes'
       );
 
       const langLabel = isUrdu ? 'اردو' : 'English';
+      const direction = isUrdu ? 'rtl' : 'ltr';
 
       const readMore = isLong && item.id
-        ? `<a class="read-more" href="post.html?id=${encodeURIComponent(item.id)}">Read More →</a>`
+        ? `<a class="read-more" href="${articleURL(item)}">Read More →</a>`
         : '';
 
       return `
-        <article class="card">
-
+        <article class="card" dir="${direction}">
           <div class="card-top">
             <span class="pill">${cat}</span>
             <span class="lang">${langLabel}</span>
           </div>
 
-          <h3 class="${isUrdu ? 'urdu' : ''}">
-            ${title}
-          </h3>
+          <h3 class="${isUrdu ? 'urdu' : ''}">${title}</h3>
 
           <div class="body ${isUrdu ? 'urdu' : ''}">${body}</div>
 
           ${readMore}
 
           <div class="card-actions">
-
-            <button
-              class="btn"
-              type="button"
-              data-action="copy"
-            >
-              Copy
-            </button>
-
-            <button
-              class="btn"
-              type="button"
-              data-action="share"
-            >
-              Share
-            </button>
-
+            <button class="btn" type="button" data-action="copy">Copy</button>
+            <button class="btn" type="button" data-action="share">Share</button>
           </div>
-
         </article>
       `;
-
     }).join('');
 
-
     grid.querySelectorAll('.card').forEach((card, index) => {
-
       const item = filtered[index];
+
+      const shareText = `
+${item.title || ''}
+
+${item.cleanBody || ''}
+
+W.Writes
+      `.trim();
 
       card.querySelector('[data-action="copy"]')
         .addEventListener('click', async () => {
-
-          const text = `
-${item.title || ''}
-
-${item.body || ''}
-
-W.Writes
-          `.trim();
-
           try {
-
-            await navigator.clipboard.writeText(text);
-
+            await navigator.clipboard.writeText(shareText);
             alert('Copied successfully.');
-
           } catch {
-
             alert('Copy is not available in this browser.');
-
           }
-
         });
-
 
       card.querySelector('[data-action="share"]')
         .addEventListener('click', async () => {
-
-          const text = `
-${item.title || ''}
-
-${item.body || ''}
-
-W.Writes
-          `.trim();
+          const url = articleURL(item);
 
           if (navigator.share) {
-
             try {
-
               await navigator.share({
                 title: item.title || 'W.Writes',
-                text,
-                url: location.href
+                text: shareText,
+                url
               });
-
-            } catch {}
-
-          } else {
-
-            try {
-
-              await navigator.clipboard.writeText(
-                `${text}\n${location.href}`
-              );
-
-              alert('Share text copied.');
-
-            } catch {
-
-              alert('Sharing is not available in this browser.');
-
+            } catch (error) {
+              if (error.name !== 'AbortError') {
+                alert('Sharing could not be completed.');
+              }
             }
-
+          } else {
+            try {
+              await navigator.clipboard.writeText(`${shareText}\n${url}`);
+              alert('Share text and article link copied.');
+            } catch {
+              alert('Sharing is not available in this browser.');
+            }
           }
-
         });
-
     });
-
   }
 
-
-  /* LOAD PUBLISHED CONTENT */
-
   async function loadContent() {
-
     grid.innerHTML =
       '<div class="loading">Loading W.Writes content...</div>';
 
@@ -1121,13 +896,8 @@ W.Writes
       .eq('status', 'published')
       .order('created_at', { ascending: false });
 
-
     if (error) {
-
-      console.error(
-        'W.Writes content loading error:',
-        error
-      );
+      console.error('W.Writes content loading error:', error);
 
       grid.innerHTML =
         '<div class="empty">Content could not be loaded right now. Please refresh the page later.</div>';
@@ -1138,123 +908,68 @@ W.Writes
       return;
     }
 
+    allContent = (data || []).map(row => {
+      const extracted = extractSEO(row.body);
 
-    allContent = (data || []).map(row => ({
-
-      ...row,
-
-      category: categoryNames[row.category]
-        ? row.category
-        : row.category,
-
-      language: String(row.language || 'en')
-        .toLowerCase()
-        .startsWith('ur')
-          ? 'ur'
-          : 'en'
-
-    }));
-
+      return {
+        ...row,
+        seo: extracted.seo,
+        cleanBody: extracted.cleanBody,
+        language: String(row.language || 'en')
+          .toLowerCase()
+          .startsWith('ur') ? 'ur' : 'en'
+      };
+    });
 
     render();
 
     document.getElementById('contentNotice').textContent =
       `${allContent.length} published item(s) from W.Writes.`;
-
   }
 
-
-  /* CATEGORY FILTER */
-
   categories.addEventListener('click', event => {
-
     const button = event.target.closest('[data-cat]');
 
-    if (!button) {
-      return;
-    }
+    if (!button) return;
 
     activeCategory = button.dataset.cat;
 
     categories.querySelectorAll('.cat').forEach(el => {
-
-      el.classList.toggle(
-        'active',
-        el === button
-      );
-
+      el.classList.toggle('active', el === button);
     });
 
     render();
-
   });
 
-
-  /* SEARCH AND LANGUAGE FILTER */
-
   searchInput.addEventListener('input', render);
-
   languageFilter.addEventListener('change', render);
-
-
-  /* ENGLISH / URDU INTERFACE */
 
   document.getElementById('languageToggle')
     .addEventListener('click', () => {
-
       isUrduUI = !isUrduUI;
 
-      document.documentElement.lang =
-        isUrduUI ? 'ur' : 'en';
-
-      document.documentElement.dir = 'ltr';
+      document.documentElement.lang = isUrduUI ? 'ur' : 'en';
+      document.documentElement.dir = isUrduUI ? 'rtl' : 'ltr';
 
       document.getElementById('languageToggle').textContent =
         isUrduUI ? 'English' : 'اردو';
 
+      document.querySelectorAll('[data-en][data-ur]').forEach(el => {
+        el.textContent = isUrduUI ? el.dataset.ur : el.dataset.en;
+        el.classList.toggle('urdu', isUrduUI);
+      });
 
-      document.querySelectorAll('[data-en][data-ur]')
-        .forEach(el => {
-
-          el.textContent =
-            isUrduUI
-              ? el.dataset.ur
-              : el.dataset.en;
-
-          if (isUrduUI) {
-
-            el.classList.add('urdu');
-
-          } else {
-
-            el.classList.remove('urdu');
-
-          }
-
-        });
-
-
-      searchInput.placeholder =
-        isUrduUI
-          ? 'تلاش کریں...'
-          : 'Search words, titles or content...';
-
+      searchInput.placeholder = isUrduUI
+        ? 'تلاش کریں...'
+        : 'Search words, titles or content...';
 
       render();
-
     });
-
-
-  /* FOOTER YEAR */
 
   document.getElementById('year').textContent =
     new Date().getFullYear();
 
-
-  /* START */
-
   loadContent();
-
 </script>
 
 </body>
