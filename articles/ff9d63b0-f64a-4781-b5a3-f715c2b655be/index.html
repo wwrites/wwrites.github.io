@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,17 +7,17 @@
 <title>The Power of Never Giving Up | W.Writes</title>
 
 <meta name="theme-color" content="#064B3B">
-<meta name="description" content="Every great journey begins with a single step. Success does not come from never falling; it comes from rising every time you fall. Stay patient, keep learn">
+<meta name="description" content="Every great journey begins with a single step. Success does not come from never falling; it comes from rising every time you fall. Stay patient, keep learning, ">
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="W.Writes">
 <meta property="og:title" content="The Power of Never Giving Up | W.Writes">
-<meta property="og:description" content="Every great journey begins with a single step. Success does not come from never falling; it comes from rising every time you fall. Stay patient, keep learn">
+<meta property="og:description" content="Every great journey begins with a single step. Success does not come from never falling; it comes from rising every time you fall. Stay patient, keep learning, ">
 <meta property="og:url" content="https://wwrites.github.io/articles/ff9d63b0-f64a-4781-b5a3-f715c2b655be/">
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="The Power of Never Giving Up | W.Writes">
-<meta name="twitter:description" content="Every great journey begins with a single step. Success does not come from never falling; it comes from rising every time you fall. Stay patient, keep learn">
+<meta name="twitter:description" content="Every great journey begins with a single step. Success does not come from never falling; it comes from rising every time you fall. Stay patient, keep learning, ">
 
 <meta name="robots" content="index, follow">
 
@@ -218,7 +218,7 @@ footer {
 
   <meta name="twitter:url" content="https://wwrites.github.io/articles/ff9d63b0-f64a-4781-b5a3-f715c2b655be/">
   <link rel="canonical" href="https://wwrites.github.io/articles/ff9d63b0-f64a-4781-b5a3-f715c2b655be/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The Power of Never Giving Up","description":"Every great journey begins with a single step. Success does not come from never falling; it comes from rising every time you fall. Stay patient, keep learn","articleBody":"Every great journey begins with a single step. Success does not come from never falling; it comes from rising every time you fall. Stay patient, keep learning, and never stop believing in yourself.\n\nYour dreams deserve your dedication. Keep moving forward.","mainEntityOfPage":"https://wwrites.github.io/articles/ff9d63b0-f64a-4781-b5a3-f715c2b655be/","author":{"@type":"Organization","name":"W.Writes"},"publisher":{"@type":"Organization","name":"W.Writes","url":"https://wwrites.github.io/"},"datePublished":"2026-12-01T12:36:34.995643+00:00"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The Power of Never Giving Up","description":"Every great journey begins with a single step. Success does not come from never falling; it comes from rising every time you fall. Stay patient, keep learning, ","articleBody":"Every great journey begins with a single step. Success does not come from never falling; it comes from rising every time you fall. Stay patient, keep learning, and never stop believing in yourself.\n\nYour dreams deserve your dedication. Keep moving forward.","inLanguage":"en","articleSection":"Motivation","mainEntityOfPage":"https://wwrites.github.io/articles/ff9d63b0-f64a-4781-b5a3-f715c2b655be/","author":{"@type":"Organization","name":"W.Writes"},"publisher":{"@type":"Organization","name":"W.Writes","url":"https://wwrites.github.io/"},"datePublished":"2026-12-01T12:36:34.995Z"}</script>
 </head>
 
 <body>
@@ -239,7 +239,7 @@ footer {
 
 <main class="wrap">
 
-    <article class="article" id="article">
+    <article class="article" id="article" dir="ltr">
       <div class="eyebrow">
         W.WRITES • WORDS THAT TOUCH THE WORLD
       </div>
@@ -275,8 +275,11 @@ Your dreams deserve your dedication. Keep moving forward.</div>
 
 
   <script>
-    document.getElementById('year').textContent =
-      new Date().getFullYear();
+    const yearElement = document.getElementById('year');
+
+    if (yearElement) {
+      yearElement.textContent = new Date().getFullYear();
+    }
 
     const copyButton = document.getElementById('copyBtn');
     const shareButton = document.getElementById('shareBtn');
@@ -289,6 +292,7 @@ Your dreams deserve your dedication. Keep moving forward.</div>
         await navigator.clipboard.writeText(
           title + '\n\n' + body + '\n\nW.Writes'
         );
+
         alert('Article copied successfully.');
       } catch {
         alert('Copy is not available in this browser.');
@@ -312,6 +316,7 @@ Your dreams deserve your dedication. Keep moving forward.</div>
           await navigator.clipboard.writeText(
             title + '\n' + location.href
           );
+
           alert('Article link copied.');
         } catch {
           alert('Sharing is not available.');
