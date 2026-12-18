@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,90 +13,260 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root{--navy:#081522;--panel:#102638;--gold:#d7b46a;--gold2:#f0d79e;--text:#f5f2e9;--muted:#aab7c1;--line:rgba(215,180,106,.22);--red:#e17b7b;--green:#78c69b}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#18354a 0,transparent 35%),var(--navy);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.6}.wrap{width:min(1100px,94%);margin:auto}
-    header{border-bottom:1px solid var(--line);padding:17px 0}.head{display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;align-items:center;gap:12px}.mark{width:43px;height:43px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font: bold 25px Georgia}.brand strong{letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:10px}
-    main{padding:35px 0 60px}.heading h1{font-size:clamp(25px,4vw,36px);margin:0;color:var(--gold2)}.heading p{margin:4px 0 24px;color:var(--muted);font-size:13px}
-    .panel{background:linear-gradient(145deg,#132b3e,#0d1d2c);border:1px solid var(--line);border-radius:17px;padding:24px;margin-bottom:18px;box-shadow:0 14px 40px #0002}.panel h2{font-size:18px;margin:0 0 18px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field-wrap{display:flex;flex-direction:column;gap:6px}.field-wrap.full{grid-column:1/-1}label{font-size:12px;color:var(--gold2);font-weight:600}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#091a29;color:var(--text);padding:12px 13px;font:inherit;font-size:13px;outline:none}textarea{min-height:190px;resize:vertical;line-height:1.8}input:focus,select:focus,textarea:focus{border-color:var(--gold)}
-    .btn{border:1px solid var(--line);background:transparent;color:var(--gold2);padding:10px 15px;border-radius:999px;cursor:pointer;font-weight:700;font-size:12px}.btn:hover{background:#d7b46a18}.btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#152332;border:0}.btn.danger{color:#ffaaaa;border-color:#e17b7b55}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
-    .message{display:none;margin:0 0 16px;padding:11px 13px;border-radius:9px;font-size:12px}.message.show{display:block}.message.error{background:#6b292933;color:#ffb3b3;border:1px solid #e17b7b66}.message.success{background:#245b3d33;color:#a7e6c0;border:1px solid #78c69b66}
-    .topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.content-list{display:grid;gap:10px}.item{border:1px solid var(--line);border-radius:12px;padding:15px;background:#0b1c2b}.item-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.item h3{font-size:14px;margin:0 0 5px}.meta{font-size:10px;color:var(--muted)}.preview{font-size:12px;color:#c0cbd2;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:9px;max-height:75px;overflow:hidden}.tag{font-size:10px;border:1px solid var(--line);color:var(--gold2);padding:3px 8px;border-radius:20px;white-space:nowrap}.hidden{display:none!important}.login-box{max-width:440px;margin:45px auto}.hint{font-size:11px;color:var(--muted);margin-top:12px}.empty{color:var(--muted);text-align:center;padding:25px;border:1px dashed var(--line);border-radius:12px}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(circle at 85% 0%,#18354a 0,transparent 35%),var(--navy);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.6}
+    .wrap{width:min(1100px,94%);margin:auto}
+    header{border-bottom:1px solid var(--line);padding:17px 0}
+    .head{display:flex;align-items:center;justify-content:space-between;gap:15px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .mark{width:43px;height:43px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font:bold 25px Georgia}
+    .brand strong{letter-spacing:2px}
+    .brand small{display:block;color:var(--muted);font-size:10px}
+    main{padding:35px 0 60px}
+    .heading h1{font-size:clamp(25px,4vw,36px);margin:0;color:var(--gold2)}
+    .heading p{margin:4px 0 24px;color:var(--muted);font-size:13px}
+    .panel{background:linear-gradient(145deg,#132b3e,#0d1d2c);border:1px solid var(--line);border-radius:17px;padding:24px;margin-bottom:18px;box-shadow:0 14px 40px #0002}
+    .panel h2{font-size:18px;margin:0 0 18px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .field-wrap{display:flex;flex-direction:column;gap:6px}
+    .field-wrap.full{grid-column:1/-1}
+    label{font-size:12px;color:var(--gold2);font-weight:600}
+    input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#091a29;color:var(--text);padding:12px 13px;font:inherit;font-size:13px;outline:none}
+    textarea{min-height:190px;resize:vertical;line-height:1.8}
+    input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+    .btn{border:1px solid var(--line);background:transparent;color:var(--gold2);padding:10px 15px;border-radius:999px;cursor:pointer;font-weight:700;font-size:12px}
+    .btn:hover{background:#d7b46a18}
+    .btn:disabled{cursor:not-allowed}
+    .btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#152332;border:0}
+    .btn.danger{color:#ffaaaa;border-color:#e17b7b55}
+    .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+    .message{display:none;margin:0 0 16px;padding:11px 13px;border-radius:9px;font-size:12px;overflow-wrap:anywhere}
+    .message.show{display:block}
+    .message.error{background:#6b292933;color:#ffb3b3;border:1px solid #e17b7b66}
+    .message.success{background:#245b3d33;color:#a7e6c0;border:1px solid #78c69b66}
+    .topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .content-list{display:grid;gap:10px}
+    .item{border:1px solid var(--line);border-radius:12px;padding:15px;background:#0b1c2b}
+    .item-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+    .item h3{font-size:14px;margin:0 0 5px}
+    .meta{font-size:10px;color:var(--muted)}
+    .preview{font-size:12px;color:#c0cbd2;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:9px;max-height:75px;overflow:hidden}
+    .tag{font-size:10px;border:1px solid var(--line);color:var(--gold2);padding:3px 8px;border-radius:20px;white-space:nowrap}
+    .hidden{display:none!important}
+    .login-box,.mfa-box{max-width:460px;margin:35px auto}
+    .hint{font-size:11px;color:var(--muted);margin-top:12px}
+    .empty{color:var(--muted);text-align:center;padding:25px;border:1px dashed var(--line);border-radius:12px}
+    .mfa-qr{display:block;width:210px;height:210px;max-width:100%;object-fit:contain;background:#fff;border-radius:12px;padding:10px;margin:16px auto}
+    .secret{background:#091a29;border:1px solid var(--line);padding:12px;border-radius:10px;overflow-wrap:anywhere;word-break:break-all;color:var(--gold2);font-size:12px;text-align:center}
+    .mfa-note{font-size:12px;color:var(--muted);line-height:1.8}
+    .mfa-title{color:var(--gold2);font-weight:700}
     @media(max-width:600px){.form-grid{grid-template-columns:1fr}.field-wrap.full{grid-column:auto}.panel{padding:17px}.item-head{display:block}.item-head .tag{display:inline-block;margin-top:7px}}
   </style>
 </head>
 <body>
-<header><div class="wrap head"><div class="brand"><div class="mark">W</div><div><strong>W.WRITES</strong><small>ADMIN CONTENT MANAGEMENT SYSTEM</small></div></div><button class="btn hidden" id="logoutBtn" type="button">Log out</button></div></header>
+<header>
+  <div class="wrap head">
+    <div class="brand">
+      <div class="mark">W</div>
+      <div><strong>W.WRITES</strong><small>ADMIN CONTENT MANAGEMENT SYSTEM</small></div>
+    </div>
+    <button class="btn hidden" id="logoutBtn" type="button">Log out</button>
+  </div>
+</header>
+
 <main class="wrap">
-  <div class="heading"><h1>Content Management</h1><p>Manage W.Writes articles, poetry, stories and educational content.</p></div>
+  <div class="heading">
+    <h1>Content Management</h1>
+    <p>Manage W.Writes articles, poetry, stories and educational content.</p>
+  </div>
+
   <div id="message" class="message" role="status" aria-live="polite"></div>
 
   <section class="panel login-box" id="loginPanel">
     <h2>Admin Login</h2>
     <form id="loginForm">
-      <div class="field-wrap"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" required placeholder="Admin email"></div>
-      <div class="field-wrap" style="margin-top:13px"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Your password"></div>
-      <div class="actions"><button class="btn gold" id="loginBtn" type="submit">Sign in</button></div>
+      <div class="field-wrap">
+        <label for="email">Email address</label>
+        <input id="email" type="email" autocomplete="username" required placeholder="Admin email">
+      </div>
+      <div class="field-wrap" style="margin-top:13px">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required placeholder="Your password">
+      </div>
+      <div class="actions">
+        <button class="btn gold" id="loginBtn" type="submit">Sign in</button>
+      </div>
     </form>
     <p class="hint">Only an authorized W.Writes administrator can access this dashboard.</p>
   </section>
 
+  <!-- MFA SETUP AND VERIFICATION -->
+  <section class="panel mfa-box hidden" id="mfaPanel">
+    <h2 id="mfaHeading">Additional Security Verification</h2>
+    <p class="mfa-note" id="mfaDescription"></p>
+
+    <div id="qrArea" class="hidden">
+      <p class="mfa-title">Step 1 — Scan this QR code</p>
+      <img id="mfaQr" class="mfa-qr" alt="Authenticator enrollment QR code">
+      <p class="mfa-note">Open Google Authenticator, tap Add a code, choose Scan a QR code, and scan this code.</p>
+
+      <p class="mfa-title">Manual setup key</p>
+      <div id="mfaSecret" class="secret"></div>
+      <p class="hint">Keep this key private. Never share it with anyone.</p>
+    </div>
+
+    <form id="mfaForm">
+      <div class="field-wrap">
+        <label for="mfaCode">6-digit authenticator code</label>
+        <input id="mfaCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" minlength="6" required placeholder="Enter 6-digit code">
+      </div>
+      <div class="actions">
+        <button class="btn gold" id="mfaVerifyBtn" type="submit">Verify code</button>
+      </div>
+    </form>
+
+    <p class="hint">Your authenticator code changes periodically. Enter the current code shown in Google Authenticator.</p>
+  </section>
+
   <div id="dashboard" class="hidden">
     <section class="panel">
-      <div class="topline"><h2 id="formHeading">Add New Content</h2><span class="tag">W.Writes Publisher</span></div>
+      <div class="topline">
+        <h2 id="formHeading">Add New Content</h2>
+        <span class="tag">W.Writes Publisher</span>
+      </div>
+
       <form id="contentForm">
         <input type="hidden" id="contentId">
         <div class="form-grid">
-          <div class="field-wrap"><label for="category">Category</label><select id="category" required>
-            <option value="Love">Love</option><option value="Sad">Sad Poetry</option><option value="Life">Life Reality</option><option value="Motivation">Motivation</option><option value="Poetry">Urdu Poetry</option><option value="Islamic">Islamic Words</option><option value="Stories">Stories</option><option value="Knowledge">Knowledge</option><option value="Education">Education</option><option value="Medical">Medical</option><option value="Anatomy">Anatomy</option>
-          </select></div>
-          <div class="field-wrap"><label for="language">Language</label><select id="language" required><option value="en">English</option><option value="ur">Urdu</option></select></div>
-          <div class="field-wrap full"><label for="title">Title</label><input id="title" type="text" maxlength="250" placeholder="Enter content title"></div>
-          <div class="field-wrap full"><label for="body">Content</label><textarea id="body" maxlength="50000" required placeholder="Write your content here..."></textarea></div>
-          <div class="field-wrap"><label for="status">Publishing Status</label><select id="status" required><option value="draft">Draft</option><option value="published">Published</option></select></div>
+          <div class="field-wrap">
+            <label for="category">Category</label>
+            <select id="category" required>
+              <option value="Love">Love</option>
+              <option value="Sad">Sad Poetry</option>
+              <option value="Life">Life Reality</option>
+              <option value="Motivation">Motivation</option>
+              <option value="Poetry">Urdu Poetry</option>
+              <option value="Islamic">Islamic Words</option>
+              <option value="Stories">Stories</option>
+              <option value="Knowledge">Knowledge</option>
+              <option value="Education">Education</option>
+              <option value="Medical">Medical</option>
+              <option value="Anatomy">Anatomy</option>
+            </select>
+          </div>
+
+          <div class="field-wrap">
+            <label for="language">Language</label>
+            <select id="language" required>
+              <option value="en">English</option>
+              <option value="ur">Urdu</option>
+            </select>
+          </div>
+
+          <div class="field-wrap full">
+            <label for="title">Title</label>
+            <input id="title" type="text" maxlength="250" placeholder="Enter content title">
+          </div>
+
+          <div class="field-wrap full">
+            <label for="body">Content</label>
+            <textarea id="body" maxlength="50000" required placeholder="Write your content here..."></textarea>
+          </div>
+
+          <div class="field-wrap">
+            <label for="status">Publishing Status</label>
+            <select id="status" required>
+              <option value="draft">Draft</option>
+              <option value="published">Published</option>
+            </select>
+          </div>
         </div>
-        <div class="actions"><button class="btn gold" id="saveBtn" type="submit">Save Content</button><button class="btn" id="resetBtn" type="button">Clear Form</button></div>
+
+        <div class="actions">
+          <button class="btn gold" id="saveBtn" type="submit">Save Content</button>
+          <button class="btn" id="resetBtn" type="button">Clear Form</button>
+        </div>
       </form>
     </section>
+
     <section class="panel">
-      <div class="topline"><h2>All Content</h2><button class="btn" id="refreshBtn" type="button">Refresh List</button></div>
-      <div id="contentList" class="content-list"><div class="empty">Loading content...</div></div>
+      <div class="topline">
+        <h2>All Content</h2>
+        <button class="btn" id="refreshBtn" type="button">Refresh List</button>
+      </div>
+      <div id="contentList" class="content-list">
+        <div class="empty">Loading content...</div>
+      </div>
     </section>
   </div>
 </main>
+
 <script>
 (() => {
   'use strict';
+
   const SUPABASE_URL = 'https://szfzkihvlshkqhbugwpk.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_LFVdebe2bhscimYCwkIv8Q_FfOU2vFH';
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
   const $ = id => document.getElementById(id);
+
   const loginPanel = $('loginPanel');
+  const mfaPanel = $('mfaPanel');
   const dashboard = $('dashboard');
   const logoutBtn = $('logoutBtn');
   const messageBox = $('message');
+
   let messageTimer;
+  let currentFactorId = null;
+  let mfaMode = null;
 
   function showMessage(message, type='success') {
     clearTimeout(messageTimer);
     messageBox.textContent = message;
     messageBox.className = `message show ${type}`;
-    messageTimer = setTimeout(() => messageBox.className = 'message', 6500);
+    messageTimer = setTimeout(() => {
+      messageBox.className = 'message';
+    }, 6500);
   }
+
   function setBusy(button, busy, busyText, normalText) {
     button.disabled = busy;
     button.textContent = busy ? busyText : normalText;
     button.style.opacity = busy ? '.65' : '1';
   }
+
   function showLogin() {
     loginPanel.classList.remove('hidden');
+    mfaPanel.classList.add('hidden');
     dashboard.classList.add('hidden');
     logoutBtn.classList.add('hidden');
   }
+
+  function showMfaPanel() {
+    loginPanel.classList.add('hidden');
+    mfaPanel.classList.remove('hidden');
+    dashboard.classList.add('hidden');
+    logoutBtn.classList.remove('hidden');
+  }
+
   function showDashboard() {
     loginPanel.classList.add('hidden');
+    mfaPanel.classList.add('hidden');
     dashboard.classList.remove('hidden');
     logoutBtn.classList.remove('hidden');
   }
+
+  function resetMfaUi() {
+    currentFactorId = null;
+    mfaMode = null;
+    $('mfaCode').value = '';
+    $('mfaQr').removeAttribute('src');
+    $('mfaSecret').textContent = '';
+    $('qrArea').classList.add('hidden');
+    $('mfaPanel').classList.add('hidden');
+  }
+
   function resetForm() {
     $('contentForm').reset();
     $('contentId').value = '';
@@ -105,49 +276,189 @@
     $('language').value = 'en';
   }
 
-  async function verifyAdmin() {
-    const { data: sessionData, error: sessionError } = await db.auth.getSession();
-    if (sessionError) throw sessionError;
-    if (!sessionData.session) {
-      showLogin();
-      return false;
-    }
+  function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, ch => ({
+      '&':'&amp;',
+      '<':'&lt;',
+      '>':'&gt;',
+      '"':'&quot;',
+      "'":'&#39;'
+    })[ch]);
+  }
+
+  async function isAuthorizedAdmin() {
     const { data, error } = await db.rpc('is_admin');
+
     if (error) throw error;
+
     if (data !== true) {
       await db.auth.signOut();
       showLogin();
       showMessage('This account is not authorized as a W.Writes administrator.', 'error');
       return false;
     }
-    showDashboard();
+
+    return true;
+  }
+
+  async function beginEnrollment() {
+    $('mfaHeading').textContent = 'Set Up Authenticator Security';
+    $('mfaDescription').textContent =
+      'Your administrator account does not have a verified authenticator yet. Set it up now to protect W.Writes Admin.';
+
+    $('qrArea').classList.add('hidden');
+    $('mfaCode').value = '';
+    showMfaPanel();
+
+    const { data, error } = await db.auth.mfa.enroll({
+      factorType: 'totp',
+      friendlyName: 'W.Writes Admin'
+    });
+
+    if (error) throw error;
+
+    if (!data || !data.id || !data.totp || !data.totp.qr_code || !data.totp.secret) {
+      throw new Error('Supabase did not return the required authenticator setup details.');
+    }
+
+    currentFactorId = data.id;
+    mfaMode = 'enroll';
+
+    $('mfaQr').src = data.totp.qr_code;
+    $('mfaSecret').textContent = data.totp.secret;
+    $('qrArea').classList.remove('hidden');
+    $('mfaVerifyBtn').textContent = 'Enable Authenticator';
+    $('mfaCode').focus();
+
+    showMessage('Authenticator setup is ready. Scan the QR code using Google Authenticator.');
+  }
+
+  function showChallenge(factor) {
+    currentFactorId = factor.id;
+    mfaMode = 'challenge';
+
+    $('mfaHeading').textContent = 'Verify Your Identity';
+    $('mfaDescription').textContent =
+      'Your authenticator is already registered. Open Google Authenticator and enter the current 6-digit code.';
+    $('qrArea').classList.add('hidden');
+    $('mfaCode').value = '';
+    $('mfaVerifyBtn').textContent = 'Verify and Continue';
+
+    showMfaPanel();
+    $('mfaCode').focus();
+  }
+
+  async function routeAuthenticatedSession() {
+    const { data: sessionData, error: sessionError } = await db.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    if (!sessionData.session) {
+      showLogin();
+      return false;
+    }
+
+    // Verify administrator identity before allowing MFA enrollment.
+    const allowed = await isAuthorizedAdmin();
+    if (!allowed) return false;
+
+    const { data: factorData, error: factorError } = await db.auth.mfa.listFactors();
+
+    if (factorError) throw factorError;
+
+    const totpFactors = factorData?.totp || [];
+    const verifiedFactors = totpFactors.filter(factor => factor.status === 'verified');
+
+    if (verifiedFactors.length === 0) {
+      // Remove abandoned, unverified enrollment attempts before starting again.
+      const pendingFactors = totpFactors.filter(factor => factor.status !== 'verified');
+
+      for (const factor of pendingFactors) {
+        const { error: removeError } = await db.auth.mfa.unenroll({
+          factorId: factor.id
+        });
+
+        if (removeError) {
+          throw new Error('An unfinished authenticator setup could not be cleared. Please contact the administrator before continuing.');
+        }
+      }
+
+      await beginEnrollment();
+      return false;
+    }
+
+    const { data: aalData, error: aalError } =
+      await db.auth.mfa.getAuthenticatorAssuranceLevel();
+
+    if (aalError) throw aalError;
+
+    if (aalData?.currentLevel === 'aal2') {
+      resetMfaUi();
+      showDashboard();
+      return true;
+    }
+
+    showChallenge(verifiedFactors[0]);
+    return false;
+  }
+
+  async function ensureAAL2() {
+    const { data, error } = await db.auth.mfa.getAuthenticatorAssuranceLevel();
+
+    if (error) {
+      showMessage(`Security verification failed: ${error.message}`, 'error');
+      return false;
+    }
+
+    if (data?.currentLevel !== 'aal2') {
+      showMessage('Please complete authenticator verification before using the dashboard.', 'error');
+      dashboard.classList.add('hidden');
+      return false;
+    }
+
     return true;
   }
 
   async function loadContent() {
+    if (!(await ensureAAL2())) return;
+
     $('contentList').innerHTML = '<div class="empty">Loading content...</div>';
+
     const { data, error } = await db.from('content')
       .select('id,category,language,title,body,status,created_at,updated_at')
       .order('created_at', { ascending: false });
+
     if (error) {
       $('contentList').innerHTML = '<div class="empty">Could not load content. Please refresh and try again.</div>';
       showMessage(`Unable to load content: ${error.message}`, 'error');
       return;
     }
+
     if (!data || data.length === 0) {
       $('contentList').innerHTML = '<div class="empty">No content has been added yet.</div>';
       return;
     }
+
     $('contentList').innerHTML = data.map(item => {
       const title = escapeHTML(item.title || 'Untitled content');
       const body = escapeHTML(item.body || '');
       const category = escapeHTML(item.category || 'Uncategorized');
       const status = escapeHTML(item.status || 'draft');
       const date = item.created_at ? new Date(item.created_at).toLocaleString() : '';
+
       return `<article class="item">
-        <div class="item-head"><div><h3>${title}</h3><div class="meta">${category} · ${escapeHTML(item.language || 'en')} · ${date}</div></div><span class="tag">${status}</span></div>
+        <div class="item-head">
+          <div>
+            <h3>${title}</h3>
+            <div class="meta">${category} · ${escapeHTML(item.language || 'en')} · ${date}</div>
+          </div>
+          <span class="tag">${status}</span>
+        </div>
         <div class="preview">${body}</div>
-        <div class="actions"><button class="btn" type="button" data-edit="${escapeHTML(item.id)}">Edit</button><button class="btn danger" type="button" data-delete="${escapeHTML(item.id)}">Delete</button></div>
+        <div class="actions">
+          <button class="btn" type="button" data-edit="${escapeHTML(item.id)}">Edit</button>
+          <button class="btn danger" type="button" data-delete="${escapeHTML(item.id)}">Delete</button>
+        </div>
       </article>`;
     }).join('');
 
@@ -155,6 +466,7 @@
       button.addEventListener('click', () => {
         const item = data.find(row => row.id === button.dataset.edit);
         if (!item) return;
+
         $('contentId').value = item.id;
         $('category').value = item.category || 'Love';
         $('language').value = item.language || 'en';
@@ -163,62 +475,139 @@
         $('status').value = item.status || 'draft';
         $('formHeading').textContent = 'Edit Content';
         $('saveBtn').textContent = 'Update Content';
+
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     });
+
     $('contentList').querySelectorAll('[data-delete]').forEach(button => {
       button.addEventListener('click', async () => {
         if (!confirm('Delete this content permanently?')) return;
+
+        if (!(await ensureAAL2())) return;
+
         button.disabled = true;
-        const { error: deleteError } = await db.from('content').delete().eq('id', button.dataset.delete);
-        if (deleteError) {
-          showMessage(`Delete failed: ${deleteError.message}`, 'error');
+
+        try {
+          const { error: deleteError } = await db.from('content')
+            .delete()
+            .eq('id', button.dataset.delete);
+
+          if (deleteError) {
+            showMessage(`Delete failed: ${deleteError.message}`, 'error');
+            button.disabled = false;
+            return;
+          }
+
+          showMessage('Content deleted successfully.');
+          await loadContent();
+        } catch (error) {
+          showMessage(`Delete failed: ${error.message}`, 'error');
           button.disabled = false;
-          return;
         }
-        showMessage('Content deleted successfully.');
-        await loadContent();
       });
     });
-  }
-
-  function escapeHTML(value) {
-    return String(value ?? '').replace(/[&<>"']/g, ch => ({
-      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-    })[ch]);
   }
 
   $('loginForm').addEventListener('submit', async event => {
     event.preventDefault();
+
     const button = $('loginBtn');
     setBusy(button, true, 'Signing in...', 'Sign in');
-    const { error } = await db.auth.signInWithPassword({
-      email: $('email').value.trim(),
-      password: $('password').value
-    });
-    setBusy(button, false, 'Signing in...', 'Sign in');
-    if (error) {
-      showMessage(`Login failed: ${error.message}`, 'error');
-      return;
-    }
+
     try {
-      const allowed = await verifyAdmin();
-      if (allowed) {
+      const { error } = await db.auth.signInWithPassword({
+        email: $('email').value.trim(),
+        password: $('password').value
+      });
+
+      if (error) {
+        showMessage(`Login failed: ${error.message}`, 'error');
+        return;
+      }
+
+      const ready = await routeAuthenticatedSession();
+
+      if (ready) {
         showMessage('Welcome to W.Writes Admin.');
         resetForm();
         await loadContent();
       }
-    } catch (err) {
-      await db.auth.signOut();
+    } catch (error) {
+      showMessage(`Admin verification failed: ${error.message}`, 'error');
       showLogin();
-      showMessage(`Admin verification failed: ${err.message}`, 'error');
+    } finally {
+      setBusy(button, false, 'Signing in...', 'Sign in');
+    }
+  });
+
+  $('mfaForm').addEventListener('submit', async event => {
+    event.preventDefault();
+
+    const code = $('mfaCode').value.trim();
+    const button = $('mfaVerifyBtn');
+
+    if (!/^[0-9]{6}$/.test(code)) {
+      showMessage('Please enter a valid 6-digit authenticator code.', 'error');
+      return;
+    }
+
+    if (!currentFactorId || !mfaMode) {
+      showMessage('Authenticator session is not ready. Please sign in again.', 'error');
+      return;
+    }
+
+    const normalText = mfaMode === 'enroll' ? 'Enable Authenticator' : 'Verify and Continue';
+    setBusy(button, true, 'Verifying...', normalText);
+
+    try {
+      const { error } = await db.auth.mfa.challengeAndVerify({
+        factorId: currentFactorId,
+        code
+      });
+
+      if (error) {
+        showMessage(`Verification failed: ${error.message}`, 'error');
+        $('mfaCode').value = '';
+        $('mfaCode').focus();
+        return;
+      }
+
+      const { data: aalData, error: aalError } =
+        await db.auth.mfa.getAuthenticatorAssuranceLevel();
+
+      if (aalError) throw aalError;
+
+      if (aalData?.currentLevel !== 'aal2') {
+        throw new Error('Authenticator was verified, but the session has not reached AAL2. Please sign in again.');
+      }
+
+      resetMfaUi();
+
+      const ready = await routeAuthenticatedSession();
+
+      if (ready) {
+        showMessage('Authenticator verified. Welcome to W.Writes Admin.');
+        resetForm();
+        await loadContent();
+      }
+    } catch (error) {
+      showMessage(`Security verification failed: ${error.message}`, 'error');
+    } finally {
+      if (mfaPanel.classList.contains('hidden') === false) {
+        setBusy(button, false, 'Verifying...', normalText);
+      }
     }
   });
 
   $('contentForm').addEventListener('submit', async event => {
     event.preventDefault();
+
+    if (!(await ensureAAL2())) return;
+
     const button = $('saveBtn');
     const id = $('contentId').value;
+
     const payload = {
       category: $('category').value,
       language: $('language').value,
@@ -227,42 +616,67 @@
       status: $('status').value,
       updated_at: new Date().toISOString()
     };
+
     if (!payload.body) {
       showMessage('Please enter the content before saving.', 'error');
       return;
     }
-    setBusy(button, true, 'Saving...', id ? 'Update Content' : 'Save Content');
-    let result;
-    if (id) {
-      result = await db.from('content').update(payload).eq('id', id).select('id').maybeSingle();
-    } else {
-      result = await db.from('content').insert(payload).select('id').single();
+
+    const normalText = id ? 'Update Content' : 'Save Content';
+    setBusy(button, true, 'Saving...', normalText);
+
+    try {
+      let result;
+
+      if (id) {
+        result = await db.from('content')
+          .update(payload)
+          .eq('id', id)
+          .select('id')
+          .maybeSingle();
+      } else {
+        result = await db.from('content')
+          .insert(payload)
+          .select('id')
+          .single();
+      }
+
+      if (result.error) {
+        showMessage(`Save failed: ${result.error.message}`, 'error');
+        return;
+      }
+
+      if (id && !result.data) {
+        showMessage('No row was updated. Please refresh and try again.', 'error');
+        return;
+      }
+
+      showMessage(id ? 'Content updated successfully.' : 'Content saved to the database successfully.');
+      resetForm();
+      await loadContent();
+    } catch (error) {
+      showMessage(`Save failed: ${error.message}`, 'error');
+    } finally {
+      setBusy(button, false, 'Saving...', normalText);
     }
-    setBusy(button, false, 'Saving...', id ? 'Update Content' : 'Save Content');
-    if (result.error) {
-      showMessage(`Save failed: ${result.error.message}`, 'error');
-      return;
-    }
-    if (id && !result.data) {
-      showMessage('No row was updated. Please refresh and try again.', 'error');
-      return;
-    }
-    showMessage(id ? 'Content updated successfully.' : 'Content published to the database successfully.');
-    resetForm();
-    await loadContent();
   });
 
   $('resetBtn').addEventListener('click', resetForm);
   $('refreshBtn').addEventListener('click', loadContent);
+
   logoutBtn.addEventListener('click', async () => {
     const { error } = await db.auth.signOut();
+
     if (error) {
       showMessage(`Logout failed: ${error.message}`, 'error');
       return;
     }
+
     showLogin();
     resetForm();
+    resetMfaUi();
     $('contentList').innerHTML = '';
+    $('password').value = '';
     showMessage('You have been logged out.');
   });
 
@@ -270,13 +684,17 @@
     if (event === 'SIGNED_OUT') {
       showLogin();
       resetForm();
+      resetMfaUi();
     }
   });
 
   (async function init() {
     try {
-      const allowed = await verifyAdmin();
-      if (allowed) await loadContent();
+      const ready = await routeAuthenticatedSession();
+
+      if (ready) {
+        await loadContent();
+      }
     } catch (error) {
       showLogin();
       showMessage(`Could not verify admin access: ${error.message}`, 'error');
