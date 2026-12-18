@@ -1,1 +1,192 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#064B3B">
+<meta name="robots" content="noindex, nofollow">
+<title>W.Writes | Control Center</title>
+
+<style>
+:root {
+  --green: #064B3B;
+  --gold: #C5A04A;
+  --ivory: #F5F0E6;
+  --white: #FFFFFF;
+  --dark: #26332E;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: var(--ivory);
+  color: var(--dark);
+}
+
+.container {
+  max-width: 650px;
+  margin: 35px auto;
+}
+
+header {
+  text-align: center;
+  background: var(--green);
+  color: white;
+  padding: 35px 20px;
+  border-radius: 18px;
+  border-bottom: 4px solid var(--gold);
+}
+
+.logo {
+  font-size: 35px;
+  font-weight: bold;
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+
+header h1 {
+  margin: 12px 0 5px;
+  font-size: 25px;
+}
+
+header p {
+  color: var(--ivory);
+  font-size: 14px;
+}
+
+.section-title {
+  margin: 30px 0 15px;
+  font-size: 18px;
+  color: var(--green);
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.card {
+  display: block;
+  text-decoration: none;
+  background: white;
+  padding: 22px 12px;
+  border-radius: 13px;
+  border: 1px solid #e5dfd2;
+  border-left: 4px solid var(--gold);
+  color: var(--dark);
+  transition: 0.2s;
+}
+
+.card:active {
+  transform: scale(0.97);
+}
+
+.card .icon {
+  font-size: 27px;
+}
+
+.card h3 {
+  font-size: 15px;
+  margin: 12px 0 6px;
+  color: var(--green);
+}
+
+.card p {
+  font-size: 12px;
+  margin: 0;
+  color: #65716b;
+  line-height: 1.5;
+}
+
+.notice {
+  margin-top: 25px;
+  padding: 17px;
+  background: white;
+  border-radius: 12px;
+  border-left: 4px solid var(--gold);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+footer {
+  text-align: center;
+  margin-top: 35px;
+  font-size: 12px;
+  color: #68736d;
+}
+
+footer strong {
+  color: var(--green);
+}
+
+@media (max-width: 380px) {
+  body { padding: 12px; }
+  .dashboard { gap: 9px; }
+  .card { padding: 17px 9px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="logo">W.Writes</div>
+  <h1>Control Center</h1>
+  <p>A World of Words, Knowledge & Ideas.</p>
+</header>
+
+<h2 class="section-title">Management Dashboard</h2>
+
+<div class="dashboard">
+
+  <a class="card" href="https://wwrites.github.io/">
+    <div class="icon">🌍</div>
+    <h3>Public Website</h3>
+    <p>Visit the official W.Writes website.</p>
+  </a>
+
+  <a class="card" href="https://wwrites.github.io/admin.html">
+    <div class="icon">📝</div>
+    <h3>Admin Panel</h3>
+    <p>Manage articles and publishing.</p>
+  </a>
+
+  <a class="card" href="https://supabase.com/dashboard/projects">
+    <div class="icon">🗄️</div>
+    <h3>Supabase</h3>
+    <p>Database and project management.</p>
+  </a>
+
+  <a class="card" href="https://search.google.com/search-console">
+    <div class="icon">🔎</div>
+    <h3>Search Console</h3>
+    <p>Website indexing and search performance.</p>
+  </a>
+
+</div>
+
+<div class="notice">
+  <strong>Security Reminder</strong><br>
+  Keep passwords, API keys, secret tokens and database credentials private.
+  Always sign in through official dashboards.
+</div>
+
+<footer>
+  <strong>W.Writes</strong><br>
+  Words That Touch the World.<br>
+  © 2026 W.Writes. All Rights Reserved.
+</footer>
+
+</div>
+</body>
+</html>
+
