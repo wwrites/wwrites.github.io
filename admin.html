@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#081522">
+<meta name="theme-color" content="#064B3B">
 <title>W.Writes Admin | Content Management</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,9 +13,9 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root{--navy:#081522;--panel:#102638;--gold:#d7b46a;--gold2:#f0d79e;--text:#f5f2e9;--muted:#aab7c1;--line:rgba(215,180,106,.22);--red:#e17b7b;--green:#78c69b}
+:root{--navy:#04372D;--panel:#0A4034;--gold:#C5A04A;--gold2:#E0C47E;--text:#F5F0E6;--muted:#B8C8C0;--line:rgba(197,160,74,.27);--red:#e17b7b;--green:#78c69b}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 85% 0%,#18354a 0,transparent 35%),var(--navy);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.6}
+body{margin:0;background:radial-gradient(circle at 85% 0%,#0B5B47 0,transparent 35%),var(--navy);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.6}
 .wrap{width:min(1100px,94%);margin:auto}
 header{border-bottom:1px solid var(--line);padding:17px 0}
 .head{display:flex;align-items:center;justify-content:space-between;gap:15px}
@@ -26,13 +26,13 @@ header{border-bottom:1px solid var(--line);padding:17px 0}
 main{padding:35px 0 60px}
 .heading h1{font-size:clamp(25px,4vw,36px);margin:0;color:var(--gold2)}
 .heading p{margin:4px 0 24px;color:var(--muted);font-size:13px}
-.panel{background:linear-gradient(145deg,#132b3e,#0d1d2c);border:1px solid var(--line);border-radius:17px;padding:24px;margin-bottom:18px;box-shadow:0 14px 40px #0002}
+.panel{background:linear-gradient(145deg,#0A4034,#04372D);border:1px solid var(--line);border-radius:17px;padding:24px;margin-bottom:18px;box-shadow:0 14px 40px #0002}
 .panel h2{font-size:18px;margin:0 0 18px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .field-wrap{display:flex;flex-direction:column;gap:6px}
 .field-wrap.full{grid-column:1/-1}
 label{font-size:12px;color:var(--gold2);font-weight:600}
-input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#091a29;color:var(--text);padding:12px 13px;font:inherit;font-size:13px;outline:none}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#032C24;color:var(--text);padding:12px 13px;font:inherit;font-size:13px;outline:none}
 textarea{min-height:190px;resize:vertical;line-height:1.8}
 input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 .btn{border:1px solid var(--line);background:transparent;color:var(--gold2);padding:10px 15px;border-radius:999px;cursor:pointer;font-weight:700;font-size:12px}
@@ -47,7 +47,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 .message.success{background:#245b3d33;color:#a7e6c0;border:1px solid #78c69b66}
 .topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .content-list{display:grid;gap:10px}
-.item{border:1px solid var(--line);border-radius:12px;padding:15px;background:#0b1c2b}
+.item{border:1px solid var(--line);border-radius:12px;padding:15px;background:#04372D}
 .item-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .item h3{font-size:14px;margin:0 0 5px}
 .meta{font-size:10px;color:var(--muted)}
@@ -58,7 +58,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 .hint{font-size:11px;color:var(--muted);margin-top:12px}
 .empty{color:var(--muted);text-align:center;padding:25px;border:1px dashed var(--line);border-radius:12px}
 .mfa-qr{display:block;width:210px;height:210px;max-width:100%;object-fit:contain;background:#fff;border-radius:12px;padding:10px;margin:16px auto}
-.secret{background:#091a29;border:1px solid var(--line);padding:12px;border-radius:10px;overflow-wrap:anywhere;word-break:break-all;color:var(--gold2);font-size:12px;text-align:center}
+.secret{background:#032C24;border:1px solid var(--line);padding:12px;border-radius:10px;overflow-wrap:anywhere;word-break:break-all;color:var(--gold2);font-size:12px;text-align:center}
 .mfa-note{font-size:12px;color:var(--muted);line-height:1.8}
 .mfa-title{color:var(--gold2);font-weight:700}
 @media(max-width:600px){
