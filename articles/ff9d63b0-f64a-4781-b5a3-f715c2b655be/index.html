@@ -253,9 +253,8 @@ footer {
 
       <h1 class="">The Power of Never Giving Up</h1>
 
-      <div class="article-body " id="articleBody">Every great journey begins with a single step. Success does not come from never falling; it comes from rising every time you fall. Stay patient, keep learning, and never stop believing in yourself.
-
-Your dreams deserve your dedication. Keep moving forward.</div>
+      <div class="article-body " id="articleBody"></div>
+      <script type="application/json" id="articleSource">"Every great journey begins with a single step. Success does not come from never falling; it comes from rising every time you fall. Stay patient, keep learning, and never stop believing in yourself.\n\nYour dreams deserve your dedication. Keep moving forward."</script>
 
       <div class="actions">
         <button class="btn" id="copyBtn">Copy Article</button>
@@ -275,8 +274,22 @@ Your dreams deserve your dedication. Keep moving forward.</div>
 </footer>
 
 
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
   <script>
     const yearElement = document.getElementById('year');
+
+    // Sanitize editor-authored HTML before rendering it. Images and safe
+    // formatting tags remain available; scripts and unsafe attributes are removed.
+    const articleBodyElement = document.getElementById('articleBody');
+    const articleSourceElement = document.getElementById('articleSource');
+    if (articleBodyElement && articleSourceElement && window.DOMPurify) {
+      const articleSource = JSON.parse(articleSourceElement.textContent || '""');
+      articleBodyElement.innerHTML = DOMPurify.sanitize(articleSource, {
+        USE_PROFILES: { html: true }
+      });
+    } else if (articleBodyElement) {
+      articleBodyElement.textContent = 'Article content could not be safely loaded. Please refresh the page.';
+    }
 
     if (yearElement) {
       yearElement.textContent = new Date().getFullYear();

@@ -253,9 +253,8 @@ footer {
 
       <h1 class="">W.Writes Publishing Test</h1>
 
-      <div class="article-body " id="articleBody">This is a temporary technical test article created to verify the W.Writes automated publishing, static page generation, sitemap synchronization, and health monitoring system.
-
-This content is for testing purposes only.</div>
+      <div class="article-body " id="articleBody"></div>
+      <script type="application/json" id="articleSource">"This is a temporary technical test article created to verify the W.Writes automated publishing, static page generation, sitemap synchronization, and health monitoring system.\n\nThis content is for testing purposes only."</script>
 
       <div class="actions">
         <button class="btn" id="copyBtn">Copy Article</button>
@@ -275,8 +274,22 @@ This content is for testing purposes only.</div>
 </footer>
 
 
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
   <script>
     const yearElement = document.getElementById('year');
+
+    // Sanitize editor-authored HTML before rendering it. Images and safe
+    // formatting tags remain available; scripts and unsafe attributes are removed.
+    const articleBodyElement = document.getElementById('articleBody');
+    const articleSourceElement = document.getElementById('articleSource');
+    if (articleBodyElement && articleSourceElement && window.DOMPurify) {
+      const articleSource = JSON.parse(articleSourceElement.textContent || '""');
+      articleBodyElement.innerHTML = DOMPurify.sanitize(articleSource, {
+        USE_PROFILES: { html: true }
+      });
+    } else if (articleBodyElement) {
+      articleBodyElement.textContent = 'Article content could not be safely loaded. Please refresh the page.';
+    }
 
     if (yearElement) {
       yearElement.textContent = new Date().getFullYear();
