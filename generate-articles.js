@@ -252,7 +252,9 @@ function buildArticleHTML(template, post) {
   const pageTitle = `${seoTitle} | W.Writes`;
 
   const safeTitle = escapeHTML(title);
-  const safeBody = escapeHTML(cleanBody);
+  // Keep article HTML as inert JSON until DOMPurify sanitizes it in the browser.
+  // This preserves legitimate formatting and images without trusting raw HTML.
+  const articleSourceJSON = JSON.stringify(cleanBody).replace(/</g, '\\u003c');
   const safeCategory = escapeHTML(category);
   const safePageTitle = escapeHTML(pageTitle);
 
@@ -375,7 +377,8 @@ function buildArticleHTML(template, post) {
 
       <h1 class="${isUrdu ? 'urdu' : ''}">${safeTitle}</h1>
 
-      <div class="article-body ${isUrdu ? 'urdu' : ''}" id="articleBody">${safeBody}</div>
+      <div class="article-body ${isUrdu ? 'urdu' : ''}" id="articleBody"></div>
+      <script type="application/json" id="articleSource">${articleSourceJSON}</script>
 
       <div class="actions">
         <button class="btn" id="copyBtn">Copy Article</button>
@@ -404,8 +407,22 @@ function buildArticleHTML(template, post) {
   }
 
   const pageScript = `
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
   <script>
     const yearElement = document.getElementById('year');
+
+    // Sanitize editor-authored HTML before rendering it. Images and safe
+    // formatting tags remain available; scripts and unsafe attributes are removed.
+    const articleBodyElement = document.getElementById('articleBody');
+    const articleSourceElement = document.getElementById('articleSource');
+    if (articleBodyElement && articleSourceElement && window.DOMPurify) {
+      const articleSource = JSON.parse(articleSourceElement.textContent || '""');
+      articleBodyElement.innerHTML = DOMPurify.sanitize(articleSource, {
+        USE_PROFILES: { html: true }
+      });
+    } else if (articleBodyElement) {
+      articleBodyElement.textContent = 'Article content could not be safely loaded. Please refresh the page.';
+    }
 
     if (yearElement) {
       yearElement.textContent = new Date().getFullYear();
