@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 
 <style>
 :root{--navy:#04372D;--panel:#0A4034;--gold:#C5A04A;--gold2:#E0C47E;--text:#F5F0E6;--muted:#B8C8C0;--line:rgba(197,160,74,.27);--red:#e17b7b;--green:#78c69b}
@@ -177,6 +178,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 <div class="field-wrap full">
 <label for="body">Content</label>
 <textarea id="body" maxlength="50000" required placeholder="Write your content here..."></textarea>
+<div class="actions"><button class="btn" id="previewBtn" type="button">Preview Article</button></div>
+<p class="hint">Preview opens the current editor content in a separate tab. It does not publish or change the saved draft.</p>
 </div>
 
 <div class="field-wrap">
@@ -706,6 +709,65 @@ showMessage(`Save failed: ${error.message}`, 'error');
 
 } finally {
 setBusy(button, false, 'Saving...', normalText);
+}
+});
+
+// SAFE ARTICLE PREVIEW — does not publish or save content
+$('previewBtn').addEventListener('click', async () => {
+const previewWindow = window.open('', '_blank');
+if (!previewWindow) {
+showMessage('Please allow pop-ups for the Admin Panel to open the article preview.', 'error');
+return;
+}
+
+try {
+if (!(await ensureAAL2())) {
+previewWindow.close();
+return;
+}
+
+if (!window.DOMPurify) {
+previewWindow.close();
+showMessage('Preview security library could not load. Please refresh the Admin Panel and try again.', 'error');
+return;
+}
+
+const articleTitle = $('title').value.trim() || 'W.Writes Article Preview';
+const safeTitle = escapeHTML(articleTitle);
+const safeBody = window.DOMPurify.sanitize($('body').value, {
+USE_PROFILES: { html: true }
+});
+
+previewWindow.document.open();
+previewWindow.document.write(`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${safeTitle} | W.Writes Preview</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F5F0E6;color:#26332E;font-family:Arial,sans-serif;line-height:1.8}
+.preview-header{background:#064B3B;color:#F5F0E6;padding:18px 20px;border-bottom:4px solid #C5A04A}
+.preview-header strong{color:#C5A04A;letter-spacing:1px}
+.preview-note{max-width:900px;margin:18px auto 0;padding:10px 15px;background:#fff3cd;color:#594814;border:1px solid #e8d28a;border-radius:8px;font-size:13px}
+#articlePreview{max-width:940px;margin:20px auto;padding:22px;background:#fff;border-radius:12px;box-shadow:0 8px 30px #00000010;overflow-wrap:anywhere}
+#articlePreview img{max-width:100%;height:auto}
+#articlePreview table{max-width:100%}
+@media(max-width:600px){#articlePreview{margin:12px;padding:15px;border-radius:8px}.preview-note{margin:12px}}
+</style>
+</head>
+<body>
+<header class="preview-header"><strong>W.Writes</strong> — Draft Preview</header>
+<div class="preview-note">Private preview only. This article has not been published.</div>
+<main id="articlePreview">${safeBody}</main>
+</body>
+</html>`);
+previewWindow.document.close();
+previewWindow.focus();
+} catch (error) {
+previewWindow.close();
+showMessage('Could not open preview: ' + error.message, 'error');
 }
 });
 
